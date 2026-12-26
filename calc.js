@@ -168,13 +168,13 @@
   }
 
   function getEquipmentBonusesForDefense(character, defenseKey, activeConditions, equippedState, equippedKinds) {
-    const equipped = getEquippedItems(character, equippedState);
     const out = [];
 
-    for (const item of equipped) {
+    for (const item of character.equipment || []) {
+      const equipped = isItemEquipped(item, equippedState);
       const enh = Number(item.enhancement || 0);
       // Slot rule: Armor enhancement applies to AC only
-      if (item.slot === "armor" && defenseKey === "ac" && enh !== 0) {
+      if (equipped && item.slot === "armor" && defenseKey === "ac" && enh !== 0) {
         out.push({
           id: `${item.id || item.name}-enh`,
           label: item.name,
@@ -184,7 +184,7 @@
         });
       }
       // Slot rule: Neck enhancement applies to Fortitude, Reflex, and Will
-      if (item.slot === "neck" && ["fortitude", "reflex", "will"].includes(defenseKey) && enh !== 0) {
+      if (equipped && item.slot === "neck" && ["fortitude", "reflex", "will"].includes(defenseKey) && enh !== 0) {
         out.push({
           id: `${item.id || item.name}-enh`,
           label: item.name,
@@ -193,10 +193,10 @@
           value: enh
         });
       }
-      // Explicit item bonuses (static or conditional) targeting this defense
+      // Explicit item bonuses (static or conditional; ignoreEquipped skips equipped check)
       for (const b of item.bonuses || []) {
         if (String(b.target || "").toLowerCase() !== defenseKey) continue;
-        if (!bonusAppliesNow(b, activeConditions, equippedKinds, true)) continue;
+        if (!bonusAppliesNow(b, activeConditions, equippedKinds, equipped || Boolean(b.ignoreEquipped))) continue;
         out.push({
           id: `${item.id || item.name}-${b.type || "bonus"}-${b.condition || "static"}`,
           label: b.label || item.name,
@@ -259,7 +259,7 @@
     for (const item of character.equipment || []) {
       const equipped = isItemEquipped(item, equippedState);
       for (const b of item.bonuses || []) {
-        if (b.condition || b.requiresEquippedKind) register(item.name, b, equipped);
+        if (b.condition || b.requiresEquippedKind) register(item.name, b, equipped || Boolean(b.ignoreEquipped));
       }
     }
     for (const feat of character.feats || []) {
@@ -417,21 +417,24 @@
     };
   }
 
-  function getOriginNotesForTarget(character, targetKey, equippedState) {
+  function getOriginNotesForTarget(character, targetKey, equippedState, activeConditions) {
     const out = [];
-    const pushFrom = (obj) => {
+    const pushFrom = (obj, requireEquipped) => {
       for (const n of (obj && obj.notes) || []) {
-        if (String(n.target || "").toLowerCase() === targetKey && n.text) {
-          out.push(n.text);
-        }
+        if (String(n.target || "").toLowerCase() !== targetKey || !n.text) continue;
+        if (requireEquipped && !n.ignoreEquipped) continue;
+        if (n.condition && !(activeConditions && activeConditions[n.condition])) continue;
+        out.push(n.text);
       }
     };
-    if (character.race && typeof character.race === "object") pushFrom(character.race);
+    if (character.race && typeof character.race === "object") pushFrom(character.race, false);
     if (character.class && typeof character.class === "object") {
-      for (const comp of character.class.components || []) pushFrom(comp);
+      for (const comp of character.class.components || []) pushFrom(comp, false);
     }
-    for (const feat of character.feats || []) pushFrom(feat);
-    for (const item of getEquippedItems(character, equippedState)) pushFrom(item);
+    for (const feat of character.feats || []) pushFrom(feat, false);
+    for (const item of character.equipment || []) {
+      pushFrom(item, !isItemEquipped(item, equippedState));
+    }
     return out;
   }
 
@@ -470,11 +473,104 @@
       })
       .join(" ");
 
-    const notes = getOriginNotesForTarget(character, "initiative", equippedState);
+    const notes = getOriginNotesForTarget(character, "initiative", equippedState, activeConditions);
     return {
       ...result,
       formatted: result.total >= 0 ? `+${result.total}` : String(result.total),
       breakdown: fmtBreakdown,
+      note: notes.join(" • ")
+    };
+  }
+
+  function computeSkill(character, skill, activeConditions, equippedState) {
+    const skillKey = `skill:${String(skill.name || "").toLowerCase().trim()}`;
+    const equippedKinds = getEquippedKinds(character, equippedState);
+
+    // Core D&D 4E rules hardcoded: half-level + ability mod + trained (+5)
+    const entries = [
+      {
+        id: "half-level",
+        label: "Metade do nível",
+        type: "untyped",
+        computed: "halfLevel",
+        source: "Level"
+      },
+      {
+        id: `ability-${skill.ability}`,
+        label: String(skill.ability || "").toUpperCase(),
+        type: "untyped",
+        value: getAbilityMod(character, skill.ability),
+        source: "Ability Mod"
+      }
+    ];
+
+    if (skill.trained) {
+      entries.push({
+        id: "trained",
+        label: "Treinada",
+        type: "untyped",
+        value: 5,
+        source: "Trained"
+      });
+    }
+
+    const pushFromTarget = (target) => {
+      entries.push(...getRaceBonusesForDefense(character, target, activeConditions, equippedKinds));
+      entries.push(...getClassBonusesForDefense(character, target, activeConditions, equippedKinds));
+      entries.push(...getFeatBonusesForDefense(character, target, activeConditions, equippedKinds));
+      entries.push(...getEquipmentBonusesForDefense(character, target, activeConditions, equippedState, equippedKinds));
+    };
+
+    pushFromTarget(skillKey);
+    if (!skill.trained) {
+      pushFromTarget("skill:untrained");
+    }
+
+    const result = resolveBonuses(0, entries, character);
+    const breakdown = result.applied
+      .map((x) => {
+        const sign = x.value >= 0 ? "+" : "";
+        const typeSuffix = x.type && x.type !== "untyped" && x.type !== "unnamed" ? ` ${TYPE_LABELS[x.type] || x.type}` : "";
+        return `${sign}${x.value}${typeSuffix} (${x.label})`;
+      })
+      .join(" ");
+
+    return {
+      ...skill,
+      total: result.total,
+      formatted: result.total >= 0 ? `+${result.total}` : String(result.total),
+      breakdown,
+      overridden: result.overridden
+    };
+  }
+
+  function computeAllSkills(character, activeConditions, equippedState) {
+    return (character.skills || []).map((s) => computeSkill(character, s, activeConditions, equippedState));
+  }
+
+  function computeSpeed(character, activeConditions, equippedState) {
+    const equippedKinds = getEquippedKinds(character, equippedState);
+    const raceSpeed =
+      character.race && typeof character.race === "object" && character.race.speed !== undefined
+        ? Number(character.race.speed)
+        : 6;
+    const raceName =
+      character.race && typeof character.race === "object" && character.race.name
+        ? character.race.name
+        : "Race";
+
+    const entries = [];
+    entries.push(...getRaceBonusesForDefense(character, "speed", activeConditions, equippedKinds));
+    entries.push(...getClassBonusesForDefense(character, "speed", activeConditions, equippedKinds));
+    entries.push(...getFeatBonusesForDefense(character, "speed", activeConditions, equippedKinds));
+    entries.push(...getEquipmentBonusesForDefense(character, "speed", activeConditions, equippedState, equippedKinds));
+
+    const result = resolveBonuses(raceSpeed, entries, character);
+    const notes = getOriginNotesForTarget(character, "speed", equippedState, activeConditions);
+    return {
+      ...result,
+      baseLabel: `Base (${raceName})`,
+      formatted: `${result.total} squares`,
       note: notes.join(" • ")
     };
   }
@@ -485,9 +581,13 @@
     isItemEquipped,
     getEquippedItems,
     hasArmorProficiency,
+    getOriginNotesForTarget,
     resolveBonuses,
     computeDefense,
     computeAllDefenses,
-    computeInitiative
+    computeInitiative,
+    computeSpeed,
+    computeSkill,
+    computeAllSkills
   };
 })();

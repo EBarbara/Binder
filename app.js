@@ -72,6 +72,59 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
   }
 
+  function openModal(title, subtitle, bodyHtml) {
+    const backdrop = document.getElementById("modalBackdrop");
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalSubtitle").textContent = subtitle || "";
+    document.getElementById("modalBody").innerHTML = bodyHtml;
+    backdrop.hidden = false;
+  }
+
+  function closeModal() {
+    const backdrop = document.getElementById("modalBackdrop");
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  function renderBreakdownHtml(calc, options) {
+    const opts = options || {};
+    const rows = [];
+    if (opts.includeBase && calc.base !== undefined) {
+      rows.push(`<div class="bd-row"><span class="bd-label">${esc(opts.baseLabel || calc.baseLabel || "Base")}</span><span class="bd-val">${calc.base}</span></div>`);
+    }
+    for (const x of calc.applied || []) {
+      const sign = x.value >= 0 ? "+" : "";
+      const typeLabel = x.type && x.type !== "untyped" && x.type !== "unnamed" ? x.type : "";
+      rows.push(
+        `<div class="bd-row ${x.value < 0 ? "penalty" : ""}">
+          <span class="bd-label">${esc(x.label)}${typeLabel ? `<span class="bd-type">(${esc(typeLabel)})</span>` : ""}</span>
+          <span class="bd-val">${sign}${x.value}</span>
+        </div>`
+      );
+    }
+    let html = `<div class="bd-list">${rows.join("")}</div>`;
+    if (opts.totalLabel !== null) {
+      const totalDisplay = opts.signed && calc.total >= 0 ? `+${calc.total}` : String(calc.total);
+      html += `<div class="bd-total"><span>${esc(opts.totalLabel || "Total")}</span><span>${esc(totalDisplay)}</span></div>`;
+    }
+    if (calc.overridden && calc.overridden.length > 0) {
+      html += `<div class="bd-section-label">Ignorados (não acumula)</div><div class="bd-list">`;
+      html += calc.overridden
+        .map(
+          (o) =>
+            `<div class="bd-row ignored">
+              <span class="bd-label">${esc(o.label)} <span class="bd-type">(${esc(o.type)})</span></span>
+              <span class="bd-val">+${o.value}</span>
+            </div>`
+        )
+        .join("");
+      html += `</div>`;
+    }
+    if (opts.note) {
+      html += `<div class="bd-note">${esc(opts.note)}</div>`;
+    }
+    return html;
+  }
+
   function updateHeader() {
     const c = getChar();
     document.documentElement.style.setProperty("--accent", c.accent);
@@ -95,11 +148,13 @@
     if (activeTab === "sheet") {
       content.innerHTML = renderSheet(c);
       bindSheetEvents(c);
+      bindTriggerLinks(c);
     } else if (activeTab === "powers") {
       content.innerHTML = renderPowers(c);
       bindPowerEvents(c);
     } else if (activeTab === "attacks") {
       content.innerHTML = renderAttacks(c);
+      bindTriggerLinks(c);
     } else {
       content.innerHTML = renderMore(c);
       bindMoreEvents(c);
@@ -116,6 +171,12 @@
     const liveAll = window.calc4E ? window.calc4E.computeAllDefenses(c, cs.conditions, cs.equipped) : null;
     const baseAll = window.calc4E ? window.calc4E.computeAllDefenses(c, {}, cs.equipped) : null;
     const initCalc = window.calc4E ? window.calc4E.computeInitiative(c, cs.conditions, cs.equipped) : null;
+    const speedCalc = window.calc4E ? window.calc4E.computeSpeed(c, cs.conditions, cs.equipped) : null;
+    const skillsCalc = window.calc4E ? window.calc4E.computeAllSkills(c, cs.conditions, cs.equipped) : null;
+    const percSkill = skillsCalc ? skillsCalc.find((s) => s.name.toLowerCase() === "perception") : null;
+    const insightSkill = skillsCalc ? skillsCalc.find((s) => s.name.toLowerCase() === "insight") : null;
+    const passivePerc = percSkill ? 10 + percSkill.total : c.stats.passivePerception;
+    const passiveIns = insightSkill ? 10 + insightSkill.total : c.stats.passiveInsight;
     const sharedConditions = liveAll ? liveAll.conditions : [];
     const DEFENSE_ORDER = ["AC", "Fortitude", "Reflex", "Will"];
     const legacyDefMap = Object.fromEntries((c.defenses || []).map((d) => [d.name, d]));
@@ -161,7 +222,7 @@
           <button class="mini-btn heal" data-hp="10">+10</button>
         </div>
 
-        <div class="counters-grid">
+        <div class="counters-grid" style="${c.stats.maxPowerPoints > 0 ? "" : "grid-template-columns:1fr"}">
           <div class="counter-box">
             <div class="counter-top">
               <span>Surges (cura +${c.stats.surgeValue})</span>
@@ -187,30 +248,14 @@
                 <button data-pp="1">+</button>
               </div>
             </div>`
-              : `
-            <div class="counter-box">
-              <div class="counter-top">
-                <span>Temp HP</span>
-                <span class="counter-val">${cs.tempHp}</span>
-              </div>
-              <div class="counter-actions">
-                <button data-temp="6">+6</button>
-                <button data-temp="50">+50</button>
-                <button data-temp="clear">Zerar</button>
-              </div>
-            </div>`
+              : ""
           }
         </div>
 
-        ${
-          c.stats.maxPowerPoints > 0
-            ? `
-          <div class="rest-row" style="margin-top:8px">
-            <button class="rest-btn" data-temp="prompt">Temp HP: ${cs.tempHp}</button>
-            <button class="rest-btn" data-temp="clear">Zerar Temp HP</button>
-          </div>`
-            : ""
-        }
+        <div class="rest-row" style="margin-top:8px">
+          <button class="rest-btn" data-temp="prompt">Temp HP: ${cs.tempHp}</button>
+          <button class="rest-btn" data-temp="clear">Zerar Temp HP</button>
+        </div>
 
         <div class="rest-row">
           <button class="rest-btn" data-rest="short">Short Rest</button>
@@ -227,7 +272,7 @@
           ${defensesToRender
             .map(
               (d, i) => `
-            <button class="def-box ${d.live ? "live" : ""} ${d.boosted ? "boosted" : ""}" data-def="${i}" type="button" style="${selectedDefenseIdx === i ? "border-color:var(--accent)" : ""}">
+            <button class="def-box ${d.live ? "live" : ""} ${d.boosted ? "boosted" : ""}" data-def="${i}" type="button">
               <div class="label">${esc(d.name)}${d.live ? " ●" : ""}</div>
               <div class="value">${d.total}</div>
             </button>`
@@ -250,32 +295,26 @@
               </div>`
             : ""
         }
-        ${
-          defDetail
-            ? `<div class="def-detail">
-                <strong>${esc(defDetail.name)} ${defDetail.total}:</strong> ${esc(defDetail.breakdown)}
-                ${
-                  defDetail.overridden && defDetail.overridden.length > 0
-                    ? `<div style="margin-top:4px;color:var(--text-muted)">Ignorados (não acumula): ${defDetail.overridden
-                        .map((o) => `+${o.value} ${esc(o.type)} (${esc(o.label)})`)
-                        .join(", ")}</div>`
-                    : ""
-                }
-                ${defDetail.note ? `<div style="margin-top:4px;color:var(--text)">${esc(defDetail.note)}</div>` : ""}
-              </div>`
-            : ""
-        }
 
         <div class="quick-stats">
-          <div class="qstat" title="${initCalc ? esc(initCalc.breakdown) : ""}">
+          <button class="qstat" data-modal="initiative" type="button">
             <div class="k">Iniciativa${initCalc ? " ●" : ""}</div>
             <div class="v">${esc(initCalc ? initCalc.formatted : c.stats.initiative)}${initCalc && initCalc.note ? `<div style="font-size:0.68rem;font-weight:500;color:var(--text-muted);margin-top:2px">${esc(initCalc.note)}</div>` : ""}</div>
-          </div>
-          <div class="qstat"><div class="k">Speed</div><div class="v">${esc(c.stats.speed)}</div></div>
-          <div class="qstat"><div class="k">Percepção / Insight</div><div class="v">${c.stats.passivePerception} / ${c.stats.passiveInsight}</div></div>
+          </button>
+          <button class="qstat" data-modal="speed" type="button">
+            <div class="k">Speed${speedCalc ? " ●" : ""}</div>
+            <div class="v">${esc(speedCalc ? speedCalc.formatted : c.stats.speed)}</div>
+          </button>
+          <button class="qstat" data-modal="passives" type="button">
+            <div class="k">Perception / Insight${skillsCalc ? " ●" : ""}</div>
+            <div class="v">${passivePerc} / ${passiveIns}</div>
+          </button>
           <div class="qstat"><div class="k">Visão</div><div class="v">${esc(c.stats.vision)}</div></div>
         </div>
         ${c.stats.resistances ? `<div class="def-detail" style="margin-top:8px"><strong>Resistência:</strong> ${esc(c.stats.resistances)}</div>` : ""}
+        ${(window.calc4E ? window.calc4E.getOriginNotesForTarget(c, "sheet", cs.equipped, cs.conditions) : [])
+          .map((n) => `<div class="bd-note" style="margin-top:8px">${esc(n)}</div>`)
+          .join("")}
       </section>
 
       <section class="card">
@@ -296,17 +335,108 @@
 
       <section class="card">
         <div class="card-title">Triggers Rápidos</div>
-        ${c.triggers
-          .map(
-            (t) => `
-          <div class="trigger-item">
-            <strong>${esc(t.power)}</strong>
-            ${esc(t.when)}
-          </div>`
-          )
-          .join("")}
+        ${renderTriggerButtons(c)}
       </section>
     `;
+  }
+
+  function resolveTriggerTarget(c, rawName) {
+    const clean = String(rawName || "")
+      .replace(/\s*\([^)]*\)\s*/g, " ")
+      .trim()
+      .toLowerCase();
+    const words = clean.split(/\s+/).filter((w) => w.length >= 3);
+
+    // 1) Powers (exact or prefix match)
+    const power = (c.powers || []).find((p) => {
+      const pn = p.name.toLowerCase();
+      return pn === clean || pn.includes(clean) || clean.includes(pn);
+    });
+    if (power) return { tab: "powers", type: "power", id: power.id };
+
+    // 2) Equipment (exact/partial or shared significant words, e.g. "Dilatory Armor" -> "Dilatory Scale Armor +3")
+    const eq = (c.equipment || []).find((e) => {
+      const en = e.name.toLowerCase();
+      if (en === clean || en.includes(clean) || clean.includes(en)) return true;
+      return words.length >= 2 && words.every((w) => en.includes(w));
+    });
+    if (eq) return { tab: "more", type: "equip", id: eq.id || eq.name };
+
+    // 3) Feats
+    const feat = (c.feats || []).find((f) => {
+      const fn = f.name.toLowerCase();
+      return fn === clean || fn.includes(clean) || clean.includes(fn);
+    });
+    if (feat) return { tab: "more", type: "feat", id: feat.name };
+
+    // 4) Extras (match name or body text, e.g. "Virtue of Cunning" -> "Bardic Virtue")
+    const extra = (c.extras || []).find((ex) => {
+      const en = ex.name.toLowerCase();
+      const et = String(ex.text || "").toLowerCase();
+      return en === clean || en.includes(clean) || clean.includes(en) || (words.length >= 2 && words.every((w) => en.includes(w) || et.includes(w)));
+    });
+    if (extra) return { tab: "more", type: "extra", id: extra.name };
+
+    return null;
+  }
+
+  function renderTriggerButtons(c) {
+    return (c.triggers || [])
+      .map((t, i) => {
+        const target = resolveTriggerTarget(c, t.power);
+        if (target) {
+          return `<button class="trigger-item trigger-link" data-trigger-idx="${i}" type="button">
+            <strong>${esc(t.power)}</strong>
+            ${esc(t.when)}
+          </button>`;
+        }
+        return `<div class="trigger-item">
+          <strong>${esc(t.power)}</strong>
+          ${esc(t.when)}
+        </div>`;
+      })
+      .join("");
+  }
+
+  function bindTriggerLinks(c) {
+    document.querySelectorAll("[data-trigger-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = c.triggers[Number(btn.dataset.triggerIdx)];
+        if (!t) return;
+        const target = resolveTriggerTarget(c, t.power);
+        if (!target) return;
+
+        if (target.tab === "powers") {
+          powerFilter = "all";
+          powerQuery = "";
+          openPowers.add(target.id);
+          activeTab = "powers";
+          render();
+          requestAnimationFrame(() => {
+            const el = document.querySelector(`[data-power-card="${CSS.escape(target.id)}"]`);
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.classList.add("flash-target");
+              setTimeout(() => el.classList.remove("flash-target"), 950);
+            }
+          });
+        } else if (target.tab === "more") {
+          activeTab = "more";
+          render();
+          requestAnimationFrame(() => {
+            const attr = target.type === "equip" ? "data-equip-card" : target.type === "feat" ? "data-feat-card" : "data-extra-card";
+            const el = document.querySelector(`[${attr}="${CSS.escape(target.id)}"]`);
+            if (el) {
+              const details = el.closest("details");
+              if (details) details.open = true;
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.classList.add("flash-target");
+              setTimeout(() => el.classList.remove("flash-target"), 950);
+            }
+          });
+        }
+      });
+    });
   }
 
   function bindSheetEvents(c) {
@@ -394,10 +524,70 @@
     document.querySelectorAll("[data-def]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.def);
-        selectedDefenseIdx = selectedDefenseIdx === idx ? null : idx;
-        render();
+        const order = ["AC", "Fortitude", "Reflex", "Will"];
+        const name = order[idx];
+        const liveAll = window.calc4E ? window.calc4E.computeAllDefenses(c, cs.conditions, cs.equipped) : null;
+        const calc = liveAll && liveAll.defenses[name];
+        if (!calc) return;
+        openModal(
+          `${name} ${calc.total}`,
+          "Defesa • cálculo em tempo real",
+          renderBreakdownHtml(calc, { includeBase: true, totalLabel: name })
+        );
       });
     });
+
+    const initBtn = document.querySelector('[data-modal="initiative"]');
+    if (initBtn) {
+      initBtn.addEventListener("click", () => {
+        if (!window.calc4E) return;
+        const calc = window.calc4E.computeInitiative(c, cs.conditions, cs.equipped);
+        openModal(
+          `Iniciativa ${calc.formatted}`,
+          "Cálculo em tempo real",
+          renderBreakdownHtml(calc, { includeBase: false, signed: true, totalLabel: "Total", note: calc.note })
+        );
+      });
+    }
+
+    const speedBtn = document.querySelector('[data-modal="speed"]');
+    if (speedBtn) {
+      speedBtn.addEventListener("click", () => {
+        if (!window.calc4E) return;
+        const calc = window.calc4E.computeSpeed(c, cs.conditions, cs.equipped);
+        openModal(
+          `Speed ${calc.formatted}`,
+          "Cálculo em tempo real",
+          renderBreakdownHtml(calc, { includeBase: true, totalLabel: "Total", note: calc.note })
+        );
+      });
+    }
+
+    const passivesBtn = document.querySelector('[data-modal="passives"]');
+    if (passivesBtn) {
+      passivesBtn.addEventListener("click", () => {
+        if (!window.calc4E) return;
+        const skills = window.calc4E.computeAllSkills(c, cs.conditions, cs.equipped);
+        const perc = skills.find((s) => s.name.toLowerCase() === "perception");
+        const ins = skills.find((s) => s.name.toLowerCase() === "insight");
+        let html = "";
+        if (perc) {
+          html += `<div class="bd-section-label">Passive Perception (${10 + perc.total})</div>`;
+          html += renderBreakdownHtml(
+            { base: 10, applied: perc.applied, overridden: perc.overridden, total: 10 + perc.total },
+            { includeBase: true, totalLabel: "Passive Perception" }
+          );
+        }
+        if (ins) {
+          html += `<div class="bd-section-label" style="margin-top:10px">Passive Insight (${10 + ins.total})</div>`;
+          html += renderBreakdownHtml(
+            { base: 10, applied: ins.applied, overridden: ins.overridden, total: 10 + ins.total },
+            { includeBase: true, totalLabel: "Passive Insight" }
+          );
+        }
+        openModal("Perception / Insight", "Valores passivos (10 + skill)", html);
+      });
+    }
 
     document.querySelectorAll("[data-cond]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -621,15 +811,7 @@
 
       <section class="card">
         <div class="card-title">Power Triggers</div>
-        ${c.triggers
-          .map(
-            (t) => `
-          <div class="trigger-item">
-            <strong>${esc(t.power)}</strong>
-            ${esc(t.when)}
-          </div>`
-          )
-          .join("")}
+        ${renderTriggerButtons(c)}
       </section>
     `;
   }
@@ -650,13 +832,13 @@
         <summary>Skills (${c.skills.length})</summary>
         <div class="section-body">
           <div class="skill-grid">
-            ${c.skills
+            ${(window.calc4E ? window.calc4E.computeAllSkills(c, cs.conditions, cs.equipped) : c.skills)
               .map(
                 (s) => `
-              <div class="skill-row ${s.trained ? "trained" : ""}">
+              <button class="skill-row ${s.trained ? "trained" : ""}" data-skill="${esc(s.name)}" type="button">
                 <span>${esc(s.name)} <small style="color:var(--text-muted)">(${s.ability})${s.trained ? " ★" : ""}</small></span>
-                <span class="tot">+${s.total}</span>
-              </div>`
+                <span class="tot">${s.total >= 0 ? `+${s.total}` : s.total}</span>
+              </button>`
               )
               .join("")}
           </div>
@@ -672,7 +854,7 @@
               const isEq = window.calc4E ? window.calc4E.isItemEquipped(eq, cs.equipped) : eq.equipped !== false;
               const slotLabel = eq.slot ? slotLabels[eq.slot] || eq.slot : "";
               return `
-            <div class="list-item equip-item ${isEq ? "" : "unequipped"}">
+            <div class="list-item equip-item ${isEq ? "" : "unequipped"}" data-equip-card="${esc(id)}">
               <div class="title"><span>${esc(eq.name)}</span><span class="subtag">${esc(eq.tag)}</span></div>
               <div class="equip-controls">
                 <button class="equip-toggle ${isEq ? "equipped" : ""}" data-equip-id="${esc(id)}" type="button">
@@ -693,7 +875,7 @@
           ${c.feats
             .map(
               (f) => `
-            <div class="list-item">
+            <div class="list-item" data-feat-card="${esc(f.name)}">
               <div class="title"><span>${esc(f.name)}</span></div>
               ${f.text ? `<p>${esc(f.text)}</p>` : ""}
             </div>`
@@ -708,7 +890,7 @@
           ${c.extras
             .map(
               (ex) => `
-            <div class="list-item">
+            <div class="list-item" data-extra-card="${esc(ex.name)}">
               <div class="title"><span>${esc(ex.name)}</span></div>
               ${ex.text ? `<p>${esc(ex.text)}</p>` : ""}
             </div>`
@@ -747,6 +929,19 @@
   function bindMoreEvents(c) {
     const cs = getCharState(c);
     if (!cs.equipped) cs.equipped = {};
+    document.querySelectorAll("[data-skill]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!window.calc4E) return;
+        const name = btn.dataset.skill;
+        const skill = window.calc4E.computeAllSkills(c, cs.conditions, cs.equipped).find((s) => s.name === name);
+        if (!skill) return;
+        openModal(
+          `${skill.name} ${skill.formatted}`,
+          `${skill.ability}${skill.trained ? " • Treinada ★" : " • Não treinada"}`,
+          renderBreakdownHtml(skill, { includeBase: false, signed: true, totalLabel: "Total" })
+        );
+      });
+    });
     document.querySelectorAll("[data-equip-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.equipId;
@@ -830,6 +1025,18 @@
         </section>`;
     }
   }
+
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalClose = document.getElementById("modalClose");
+  if (modalClose) modalClose.addEventListener("click", closeModal);
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
 
   const reloadBtn = document.getElementById("reloadBtn");
   if (reloadBtn) {

@@ -9,8 +9,24 @@
     "size": "Medium",
     "origin": "Immortal",
     "vision": "Low-light",
-    "speed": 5,
-    "bonuses": [],
+    "speed": 6,
+    "bonuses": [
+      {
+        "target": "skill:arcana",
+        "type": "racial",
+        "value": 2
+      },
+      {
+        "target": "skill:endurance",
+        "type": "racial",
+        "value": 2
+      },
+      {
+        "target": "skill:perception",
+        "type": "racial",
+        "value": 2
+      }
+    ],
     "extras": [
       "Telepathy: can communicate telepathically with any creature within 5 squares that has a language.",
       "Crystalline Mind: You have resist 10 psychic.",
@@ -28,13 +44,21 @@
       {
         "name": "Battlemind",
         "bonuses": [
-          { "target": "will", "type": "class", "value": 1 }
+          {
+            "target": "will",
+            "type": "class",
+            "value": 1
+          }
         ]
       },
       {
         "name": "Warlock",
         "bonuses": [
-          { "target": "reflex", "type": "class", "value": 1 }
+          {
+            "target": "reflex",
+            "type": "class",
+            "value": 1
+          }
         ]
       }
     ]
@@ -91,7 +115,15 @@
   ],
   "proficiencies": {
     "weapons": "Simple melee, military melee, simple ranged",
-    "armor": ["cloth", "leather", "hide", "chainmail", "scale", "light shield", "heavy shield"],
+    "armor": [
+      "cloth",
+      "leather",
+      "hide",
+      "chainmail",
+      "scale",
+      "light shield",
+      "heavy shield"
+    ],
     "implements": "Rods, wands HL\tDEX\tFEAT Initiative\t12\t= \t7\t1\t4"
   },
   "triggers": [
@@ -871,103 +903,86 @@
     {
       "name": "Acrobatics",
       "ability": "Dex",
-      "total": 8,
       "trained": false
     },
     {
       "name": "Arcana",
       "ability": "Int",
-      "total": 17,
       "trained": true
     },
     {
       "name": "Athletics",
       "ability": "Str",
-      "total": 7,
       "trained": false
     },
     {
       "name": "Bluff",
       "ability": "Cha",
-      "total": 9,
       "trained": false
     },
     {
       "name": "Diplomacy",
       "ability": "Cha",
-      "total": 9,
       "trained": false
     },
     {
       "name": "Dungeoneering",
       "ability": "Wis",
-      "total": 8,
       "trained": false
     },
     {
       "name": "Endurance",
       "ability": "Con",
-      "total": 15,
       "trained": false
     },
     {
       "name": "Heal",
       "ability": "Wis",
-      "total": 8,
       "trained": false
     },
     {
       "name": "History",
       "ability": "Int",
-      "total": 15,
       "trained": true
     },
     {
       "name": "Insight",
       "ability": "Wis",
-      "total": 13,
       "trained": true
     },
     {
       "name": "Intimidate",
       "ability": "Cha",
-      "total": 9,
       "trained": false
     },
     {
       "name": "Nature",
       "ability": "Wis",
-      "total": 8,
       "trained": false
     },
     {
       "name": "Perception",
       "ability": "Wis",
-      "total": 10,
       "trained": false
     },
     {
       "name": "Religion",
       "ability": "Int",
-      "total": 10,
       "trained": false
     },
     {
       "name": "Stealth",
       "ability": "Dex",
-      "total": 8,
       "trained": false
     },
     {
       "name": "Streetwise",
       "ability": "Cha",
-      "total": 9,
       "trained": false
     },
     {
       "name": "Thievery",
       "ability": "Dex",
-      "total": 8,
       "trained": false
     }
   ],
@@ -1004,6 +1019,11 @@
           "target": "ac",
           "type": "armor",
           "value": 7
+        },
+        {
+          "target": "speed",
+          "type": "untyped",
+          "value": -1
         }
       ],
       "tag": "Item",
@@ -1015,8 +1035,20 @@
       "slot": "feet",
       "equipped": true,
       "bonuses": [
-        { "target": "ac", "type": "item", "value": 1, "condition": "shifted", "conditionLabel": "Shift (EONT)" },
-        { "target": "reflex", "type": "item", "value": 1, "condition": "shifted", "conditionLabel": "Shift (EONT)" }
+        {
+          "target": "ac",
+          "type": "item",
+          "value": 1,
+          "condition": "shifted",
+          "conditionLabel": "Shift (EONT)"
+        },
+        {
+          "target": "reflex",
+          "type": "item",
+          "value": 1,
+          "condition": "shifted",
+          "conditionLabel": "Shift (EONT)"
+        }
       ],
       "tag": "Item",
       "text": "Utility Power (Encounter) Minor Action. Shift 2 squares."
@@ -1059,8 +1091,20 @@
       "equipped": true,
       "enhancement": 3,
       "bonuses": [
-        { "target": "ac", "type": "untyped", "value": 2, "condition": "teleported", "conditionLabel": "Teleporte (EONT)" },
-        { "target": "reflex", "type": "untyped", "value": 2, "condition": "teleported", "conditionLabel": "Teleporte (EONT)" }
+        {
+          "target": "ac",
+          "type": "untyped",
+          "value": 2,
+          "condition": "teleported",
+          "conditionLabel": "Teleporte (EONT)"
+        },
+        {
+          "target": "reflex",
+          "type": "untyped",
+          "value": 2,
+          "condition": "teleported",
+          "conditionLabel": "Teleporte (EONT)"
+        }
       ],
       "tag": "Daily",
       "text": "When you use a teleportation power, you gain a +2 bonus to AC and Reflex until the end of your next turn. Minor Action. You regain the use of an encounter teleportation power that you have already used during this encounter."
@@ -1078,17 +1122,56 @@
     {
       "name": "Improved Defenses",
       "bonuses": [
-        { "target": "fortitude", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3] },
-        { "target": "reflex", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3] },
-        { "target": "will", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3] }
+        {
+          "target": "fortitude",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "target": "reflex",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "target": "will",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        }
       ],
       "text": "You gain a +1 feat bonus to Fortitude, Reflex, and Will. This bonus increases to +2 at 11th level and +3 at 21st level."
     },
     {
       "name": "Rod Expertise",
       "bonuses": [
-        { "target": "ac", "type": "shield", "value": 1, "requiresEquippedKind": "rod", "conditionLabel": "Rod equipado" },
-        { "target": "reflex", "type": "shield", "value": 1, "requiresEquippedKind": "rod", "conditionLabel": "Rod equipado" }
+        {
+          "target": "ac",
+          "type": "shield",
+          "value": 1,
+          "requiresEquippedKind": "rod",
+          "conditionLabel": "Rod equipado"
+        },
+        {
+          "target": "reflex",
+          "type": "shield",
+          "value": 1,
+          "requiresEquippedKind": "rod",
+          "conditionLabel": "Rod equipado"
+        }
       ],
       "text": "You gain a +1 feat bonus to implement attack rolls that you make with a rod. When you hold a rod, you gain a +1 shield bonus to AC and Reflex. The bonus to attack rolls increases to +2 at 11th level and +3 at 21st level."
     },
@@ -1099,7 +1182,11 @@
     {
       "name": "Improved Initiative",
       "bonuses": [
-        { "target": "initiative", "type": "feat", "value": 4 }
+        {
+          "target": "initiative",
+          "type": "feat",
+          "value": 4
+        }
       ],
       "text": "You gain a +4 feat bonus to initiative."
     },
@@ -1114,7 +1201,16 @@
     {
       "name": "Superior Will",
       "bonuses": [
-        { "target": "will", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4] }
+        {
+          "target": "will",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        }
       ],
       "text": "You gain a +2 feat bonus to Will. This bonus increases to +3 at 11th level and +4 at 21st level. In addition, if you are dazed or stunned, you can make a saving throw at the start of your turn to end that effect, even if the effect doesn't normally end on a save."
     },

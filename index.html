@@ -54,6 +54,19 @@
     </nav>
   </div>
 
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <div id="modalTitle" class="modal-title"></div>
+          <div id="modalSubtitle" class="modal-subtitle"></div>
+        </div>
+        <button id="modalClose" class="icon-btn" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./calc.js"></script>

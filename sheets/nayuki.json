@@ -9,7 +9,7 @@
     "size": "Medium",
     "origin": "Natural",
     "vision": "Normal",
-    "speed": 5,
+    "speed": 6,
     "bonuses": [
       {
         "target": "fortitude",
@@ -109,7 +109,13 @@
   ],
   "proficiencies": {
     "weapons": "Simple melee, longsword, scimitar, short sword, simple ranged, military ranged",
-    "armor": ["cloth", "leather", "hide", "chainmail", "light shield"],
+    "armor": [
+      "cloth",
+      "leather",
+      "hide",
+      "chainmail",
+      "light shield"
+    ],
     "implements": "Wands HL\tDEX\tFEAT Initiative\t14\t= \t8\t+2\t4\t\t(Roll twice, uses better)"
   },
   "triggers": [
@@ -750,103 +756,86 @@
     {
       "name": "Acrobatics",
       "ability": "Dex",
-      "total": 13,
       "trained": false
     },
     {
       "name": "Arcana",
       "ability": "Int",
-      "total": 18,
       "trained": true
     },
     {
       "name": "Athletics",
       "ability": "Str",
-      "total": 10,
       "trained": false
     },
     {
       "name": "Bluff",
       "ability": "Cha",
-      "total": 19,
       "trained": true
     },
     {
       "name": "Diplomacy",
       "ability": "Cha",
-      "total": 19,
       "trained": true
     },
     {
       "name": "Dungeoneering",
       "ability": "Wis",
-      "total": 11,
       "trained": false
     },
     {
       "name": "Endurance",
       "ability": "Con",
-      "total": 13,
       "trained": false
     },
     {
       "name": "Heal",
       "ability": "Wis",
-      "total": 11,
       "trained": false
     },
     {
       "name": "History",
       "ability": "Int",
-      "total": 16,
       "trained": false
     },
     {
       "name": "Insight",
       "ability": "Wis",
-      "total": 13,
       "trained": true
     },
     {
       "name": "Intimidate",
       "ability": "Cha",
-      "total": 17,
       "trained": false
     },
     {
       "name": "Nature",
       "ability": "Wis",
-      "total": 13,
       "trained": false
     },
     {
       "name": "Perception",
       "ability": "Wis",
-      "total": 13,
       "trained": true
     },
     {
       "name": "Religion",
       "ability": "Int",
-      "total": 16,
       "trained": false
     },
     {
       "name": "Stealth",
       "ability": "Dex",
-      "total": 13,
       "trained": false
     },
     {
       "name": "Streetwise",
       "ability": "Cha",
-      "total": 19,
       "trained": true
     },
     {
       "name": "Thievery",
       "ability": "Dex",
-      "total": 13,
       "trained": false
     }
   ],
@@ -866,6 +855,13 @@
       "slot": "off-hand",
       "equipped": true,
       "enhancement": 3,
+      "bonuses": [
+        { "target": "speed", "type": "power", "value": 2, "condition": "war-drums", "conditionLabel": "War Drums", "ignoreEquipped": true }
+      ],
+      "notes": [
+        { "target": "speed", "condition": "war-drums", "ignoreEquipped": true, "text": "Movimento forçado pode aumentar ou diminuir em 1 square (Rhytmic War Drums)." },
+        { "target": "sheet", "condition": "war-drums", "ignoreEquipped": true, "text": "War Drums: +2 speed e movimento forçado ±1 square." }
+      ],
       "tag": "Daily",
       "text": "Standard Action. Use this power during a rest. At the end of the rest, you and each ally who remained within 20 squares of you during the rest are affected by this power. Until the end of each affected character's next short rest or extended rest, he or she gains a +2 power bonus to speed and can increase or decrease any forced movement by 1 square. (Song of Rest)."
     },
@@ -882,6 +878,11 @@
           "target": "ac",
           "type": "armor",
           "value": 6
+        },
+        {
+          "target": "speed",
+          "type": "untyped",
+          "value": -1
         }
       ],
       "tag": "Item",
@@ -901,6 +902,34 @@
       "name": "Headband of Intellect",
       "slot": "head",
       "equipped": true,
+      "bonuses": [
+        {
+          "target": "skill:arcana",
+          "type": "item",
+          "value": 2
+        },
+        {
+          "target": "skill:history",
+          "type": "item",
+          "value": 2
+        },
+        {
+          "target": "skill:nature",
+          "type": "item",
+          "value": 2
+        },
+        {
+          "target": "skill:religion",
+          "type": "item",
+          "value": 2
+        }
+      ],
+      "bonuses": [
+        { "target": "skill:arcana", "type": "item", "value": 2 },
+        { "target": "skill:history", "type": "item", "value": 2 },
+        { "target": "skill:nature", "type": "item", "value": 2 },
+        { "target": "skill:religion", "type": "item", "value": 2 }
+      ],
       "tag": "Daily",
       "text": "Gain a +2 item bonus to knowledge or monster knowledge checks, and a +1 item bonus to attack rolls on powers that have the psychic keyword. No applicable targets"
     },
@@ -975,12 +1004,26 @@
     },
     {
       "name": "Bard of All Trades",
+      "bonuses": [
+        {
+          "target": "skill:untrained",
+          "type": "feat",
+          "value": 3
+        }
+      ],
+      "bonuses": [
+        { "target": "skill:untrained", "type": "feat", "value": 3 }
+      ],
       "text": ""
     },
     {
       "name": "Improved Initiative",
       "bonuses": [
-        { "target": "initiative", "type": "feat", "value": 4 }
+        {
+          "target": "initiative",
+          "type": "feat",
+          "value": 4
+        }
       ],
       "text": ""
     },
@@ -1027,7 +1070,10 @@
     {
       "name": "Danger Sense",
       "notes": [
-        { "target": "initiative", "text": "Rolar 2× e usar o maior (Danger Sense)" }
+        {
+          "target": "initiative",
+          "text": "Rolar 2× e usar o maior (Danger Sense)"
+        }
       ],
       "text": "When you make an initiative check, roll twice and take the higher of the two rolls."
     }
