@@ -426,6 +426,52 @@ html, body {
   color: var(--text);
 }
 
+.cond-chip.auto {
+  cursor: default;
+  border-style: dashed;
+}
+
+.cond-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.equip-item.unequipped {
+  opacity: 0.58;
+}
+
+.equip-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.equip-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.equip-toggle.equipped {
+  border-color: var(--accent);
+  background: rgba(124, 92, 255, 0.18);
+  color: var(--text);
+}
+
+.slot-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .def-box.live {
   border-color: rgba(124, 92, 255, 0.45);
 }

@@ -4,10 +4,41 @@
   "alias": "Louisa",
   "subtitle": "Level 15 Shardmind • Hybrid (Battlemind/Warlock)",
   "level": 15,
-  "race": "Shardmind",
+  "race": {
+    "name": "Shardmind",
+    "size": "Medium",
+    "origin": "Immortal",
+    "vision": "Low-light",
+    "speed": 5,
+    "bonuses": [],
+    "extras": [
+      "Telepathy: can communicate telepathically with any creature within 5 squares that has a language.",
+      "Crystalline Mind: You have resist 10 psychic.",
+      "Living Construct: Don't need to eat, drink, breathe, or sleep. Never have to make Endurance checks to resist starvation, thirst, or suffocation.",
+      "Immortal Origin: Considered an immortal creature for the purpose of effects that relate to creature origin."
+    ]
+  },
   "size": "Medium",
   "gender": "female",
   "alignment": "Unaligned/Chaotic Neutral",
+  "class": {
+    "name": "Hybrid (Battlemind/Warlock)",
+    "hybrid": true,
+    "components": [
+      {
+        "name": "Battlemind",
+        "bonuses": [
+          { "target": "will", "type": "class", "value": 1 }
+        ]
+      },
+      {
+        "name": "Warlock",
+        "bonuses": [
+          { "target": "reflex", "type": "class", "value": 1 }
+        ]
+      }
+    ]
+  },
   "className": "Hybrid (Battlemind/Warlock)",
   "paragonPath": "Shard Disciple",
   "epicDestiny": "???",
@@ -58,105 +89,9 @@
       "mod": "+2"
     }
   ],
-  "calculations": {
-    "conditions": [
-      {
-        "id": "shifted",
-        "label": "Shift (EONT)",
-        "type": "item",
-        "value": 1,
-        "source": "Boots of the Fencing Master",
-        "appliesTo": ["ac", "reflex"],
-        "default": false
-      },
-      {
-        "id": "teleported",
-        "label": "Teleporte (EONT)",
-        "type": "untyped",
-        "value": 2,
-        "source": "Cloak of Translocation",
-        "appliesTo": ["ac", "reflex"],
-        "default": false
-      },
-      {
-        "id": "holding-rod",
-        "label": "Rod equipado",
-        "type": "shield",
-        "value": 1,
-        "source": "Rod Expertise",
-        "appliesTo": ["ac", "reflex"],
-        "default": false
-      }
-    ],
-    "ac": {
-      "base": 10,
-      "bonuses": [
-        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
-        { "id": "armor-base", "label": "Dilatory Scale Armor", "type": "armor", "value": 7, "source": "Dilatory Scale Armor +3" },
-        { "id": "armor-enh", "label": "Dilatory Scale Armor", "type": "enhancement", "value": 3, "source": "Dilatory Scale Armor +3" }
-      ]
-    },
-    "fortitude": {
-      "base": 10,
-      "bonuses": [
-        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
-        { "id": "ability", "label": "STR/CON", "type": "untyped", "computed": "bestAbility", "abilities": ["STR", "CON"], "source": "Ability Mod" },
-        { "id": "neck-enh", "label": "Cloak of Translocation", "type": "enhancement", "value": 3, "source": "Cloak of Translocation +3" },
-        { "id": "improved-defenses", "label": "Improved Defenses", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3], "source": "Improved Defenses" },
-        { "id": "diamond-cincture", "label": "Diamond Cincture", "type": "item", "value": 1, "source": "Diamond Cincture" }
-      ]
-    },
-    "reflex": {
-      "base": 10,
-      "bonuses": [
-        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
-        { "id": "ability", "label": "DEX/INT", "type": "untyped", "computed": "bestAbility", "abilities": ["DEX", "INT"], "source": "Ability Mod" },
-        { "id": "class-warlock", "label": "Hybrid Warlock", "type": "class", "value": 1, "source": "Hybrid Warlock" },
-        { "id": "neck-enh", "label": "Cloak of Translocation", "type": "enhancement", "value": 3, "source": "Cloak of Translocation +3" },
-        { "id": "improved-defenses", "label": "Improved Defenses", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3], "source": "Improved Defenses" }
-      ]
-    },
-    "will": {
-      "base": 10,
-      "bonuses": [
-        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
-        { "id": "ability", "label": "WIS/CHA", "type": "untyped", "computed": "bestAbility", "abilities": ["WIS", "CHA"], "source": "Ability Mod" },
-        { "id": "class-battlemind", "label": "Hybrid Battlemind", "type": "class", "value": 1, "source": "Hybrid Battlemind" },
-        { "id": "neck-enh", "label": "Cloak of Translocation", "type": "enhancement", "value": 3, "source": "Cloak of Translocation +3" },
-        { "id": "improved-defenses", "label": "Improved Defenses", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3], "source": "Improved Defenses" },
-        { "id": "superior-will", "label": "Superior Will", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4], "source": "Superior Will" }
-      ]
-    }
-  },
-  "defenses": [
-    {
-      "name": "AC",
-      "total": 27,
-      "breakdown": "10 + 7 + 7 + 3",
-      "note": "+1 Item until EONT when shifts; +2 Item until EONT when teleports; +1 Shield when holding a rod;"
-    },
-    {
-      "name": "Fortitude",
-      "total": 29,
-      "breakdown": "10 + 7 + 6 + 3 + 2 + 1",
-      "note": ""
-    },
-    {
-      "name": "Reflex",
-      "total": 26,
-      "breakdown": "10 + 7 + 3 + 1 + 3 + 2",
-      "note": "+1 Item until EONT when shifts; +2 Item until EONT when teleports; +1 Shield when holding a rod;"
-    },
-    {
-      "name": "Will",
-      "total": 26,
-      "breakdown": "10 + 7 + 2 + 1 + 3 + 3",
-      "note": ""
-    }
-  ],
   "proficiencies": {
     "weapons": "Simple melee, military melee, simple ranged",
-    "armor": "Cloth, leather, hide armor, chainmail, scale armor, light shields, and heavy shields.",
+    "armor": ["cloth", "leather", "hide", "chainmail", "scale", "light shield", "heavy shield"],
     "implements": "Rods, wands HL\tDEX\tFEAT Initiative\t12\t= \t7\t1\t4"
   },
   "triggers": [
@@ -1038,61 +973,123 @@
   ],
   "equipment": [
     {
+      "id": "withering-warhammer",
       "name": "Withering Warhammer +3",
+      "slot": "main-hand",
+      "equipped": true,
+      "enhancement": 3,
       "tag": "Item",
       "text": "Each time you hit with this weapon in melee, your target takes a cumulative –1 penalty to AC. The target can make a saving throw to end the entire penalty, but it can receive the penalty again with future attacks."
     },
     {
+      "id": "accurate-rod-of-mindbending",
       "name": "Accurate Rod of Mindbending +3",
+      "slot": "off-hand",
+      "kind": "rod",
+      "equipped": true,
+      "enhancement": 3,
       "tag": "Item",
       "text": "When you place your Warlock's Curse on a target, it gains vulnerability to psychic damage equal to the rod's enhancement bonus until the end of your next turn"
     },
     {
+      "id": "dilatory-scale-armor",
       "name": "Dilatory Scale Armor +3",
+      "slot": "armor",
+      "category": "heavy",
+      "armorType": "scale",
+      "equipped": true,
+      "enhancement": 3,
+      "bonuses": [
+        {
+          "target": "ac",
+          "type": "armor",
+          "value": 7
+        }
+      ],
       "tag": "Item",
       "text": "Utility Power (Encounter) No Action. Trigger: An attack hits or misses you. Effect: You delay all effects of the attack on you (save ends). You can choose to fail this saving throw."
     },
     {
+      "id": "boots-of-the-fencing-master",
       "name": "Boots of the Fencing Master",
+      "slot": "feet",
+      "equipped": true,
+      "bonuses": [
+        { "target": "ac", "type": "item", "value": 1, "condition": "shifted", "conditionLabel": "Shift (EONT)" },
+        { "target": "reflex", "type": "item", "value": 1, "condition": "shifted", "conditionLabel": "Shift (EONT)" }
+      ],
       "tag": "Item",
       "text": "Utility Power (Encounter) Minor Action. Shift 2 squares."
     },
     {
+      "id": "diamond-cincture",
       "name": "Diamond Cincture",
+      "slot": "waist",
+      "equipped": true,
+      "bonuses": [
+        {
+          "target": "fortitude",
+          "type": "item",
+          "value": 1
+        }
+      ],
       "tag": "Item",
       "text": "Utility Power (At-Will * Healing) Minor Action. Effect: You spend a healing surge. One diamond on the belt cracks and darkens, becoming worthless. Each time a diamond is expended in this way, the belt's item bonus is reduced by 1 (to a minimum of 0). If there are no unexpended diamonds on the belt, you can't use this power. After an extended rest, each expended diamond is restored."
     },
     {
+      "id": "antipathy-gloves",
       "name": "Antipathy Gloves",
+      "slot": "hands",
+      "equipped": true,
       "tag": "Daily",
       "text": "An enemy must spend 1 extra square of movement to enter a square adjacent to you. An enemy that is pulled, pushed, or slid moves through those squares as normal. Standard Action. Make an attack: Ranged 10; +13 vs. Reflex; on a hit, the target is restrained (save ends)."
     },
     {
+      "id": "iron-armbands-of-power",
       "name": "Iron Armbands of Power",
+      "slot": "arms",
+      "equipped": true,
       "tag": "Item",
       "text": "Gain a +2 item bonus to melee damage rolls."
     },
     {
+      "id": "cloak-of-translocation",
       "name": "Cloak of Translocation +3",
+      "slot": "neck",
+      "equipped": true,
+      "enhancement": 3,
+      "bonuses": [
+        { "target": "ac", "type": "untyped", "value": 2, "condition": "teleported", "conditionLabel": "Teleporte (EONT)" },
+        { "target": "reflex", "type": "untyped", "value": 2, "condition": "teleported", "conditionLabel": "Teleporte (EONT)" }
+      ],
       "tag": "Daily",
       "text": "When you use a teleportation power, you gain a +2 bonus to AC and Reflex until the end of your next turn. Minor Action. You regain the use of an encounter teleportation power that you have already used during this encounter."
     }
   ],
   "feats": [
     {
-      "name": "Hybrid Talent (Battlemind",
-      "text": "Psionic Study)"
+      "name": "Hybrid Talent (Battlemind)",
+      "text": "Psionic Study"
     },
     {
-      "name": "Hybrid Talent (Warlock",
-      "text": "Shadow Walk)"
+      "name": "Hybrid Talent (Warlock)",
+      "text": "Shadow Walk"
     },
     {
       "name": "Improved Defenses",
+      "bonuses": [
+        { "target": "fortitude", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3] },
+        { "target": "reflex", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3] },
+        { "target": "will", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3] }
+      ],
       "text": "You gain a +1 feat bonus to Fortitude, Reflex, and Will. This bonus increases to +2 at 11th level and +3 at 21st level."
     },
     {
       "name": "Rod Expertise",
+      "bonuses": [
+        { "target": "ac", "type": "shield", "value": 1, "requiresEquippedKind": "rod", "conditionLabel": "Rod equipado" },
+        { "target": "reflex", "type": "shield", "value": 1, "requiresEquippedKind": "rod", "conditionLabel": "Rod equipado" }
+      ],
       "text": "You gain a +1 feat bonus to implement attack rolls that you make with a rod. When you hold a rod, you gain a +1 shield bonus to AC and Reflex. The bonus to attack rolls increases to +2 at 11th level and +3 at 21st level."
     },
     {
@@ -1101,6 +1098,9 @@
     },
     {
       "name": "Improved Initiative",
+      "bonuses": [
+        { "target": "initiative", "type": "feat", "value": 4 }
+      ],
       "text": "You gain a +4 feat bonus to initiative."
     },
     {
@@ -1113,6 +1113,9 @@
     },
     {
       "name": "Superior Will",
+      "bonuses": [
+        { "target": "will", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4] }
+      ],
       "text": "You gain a +2 feat bonus to Will. This bonus increases to +3 at 11th level and +4 at 21st level. In addition, if you are dazed or stunned, you can make a saving throw at the start of your turn to end that effect, even if the effect doesn't normally end on a save."
     },
     {

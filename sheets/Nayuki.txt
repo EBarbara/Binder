@@ -128,7 +128,7 @@ Equipment:
 			Standard Action. 
 			Use this power during a rest. At the end of the rest, you and each ally who remained within 20 squares of you during the rest are affected by this power. 
 			Until the end of each affected character's next short rest or extended rest, he or she gains a +2 power bonus to speed and can increase or decrease any forced movement by 1 square. (Song of Rest).
-	Chainmail of Shared Health +3 
+	Chainmail of Shared Health +6 
 		When you use a healing power that benefits an ally, you also regain hit points equal to one-half the hit points that ally regains.
 	Healer's Brooch +3
 		+3 Fortitude, Reflex, and Will

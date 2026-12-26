@@ -12,6 +12,24 @@
     proficiency: "proficiency"
   };
 
+  const BASE_DEFENSE_ABILITIES = {
+    fortitude: ["STR", "CON"],
+    reflex: ["DEX", "INT"],
+    will: ["WIS", "CHA"]
+  };
+
+  const SLOT_LABELS = {
+    "main-hand": "Main-hand",
+    "off-hand": "Off-hand",
+    armor: "Armor",
+    head: "Head",
+    neck: "Neck",
+    arms: "Arms",
+    hands: "Hands",
+    waist: "Waist",
+    feet: "Feet"
+  };
+
   function getAbilityMod(character, key) {
     const ab = (character.abilities || []).find((a) => a.key.toUpperCase() === key.toUpperCase());
     if (!ab) return 0;
@@ -48,6 +66,221 @@
       return bestKey;
     }
     return entry.label || entry.source || "";
+  }
+
+  function isItemEquipped(item, equippedState) {
+    const key = item.id || item.name;
+    if (equippedState && equippedState[key] !== undefined) {
+      return Boolean(equippedState[key]);
+    }
+    return item.equipped !== false;
+  }
+
+  function getEquippedItems(character, equippedState) {
+    return (character.equipment || []).filter((item) => isItemEquipped(item, equippedState));
+  }
+
+  function getEquippedKinds(character, equippedState) {
+    return new Set(getEquippedItems(character, equippedState).map((i) => i.kind).filter(Boolean));
+  }
+
+  function hasArmorProficiency(character, armorItem) {
+    if (!armorItem || !armorItem.armorType) return true;
+    const list = character && character.proficiencies && character.proficiencies.armor;
+    if (!Array.isArray(list)) return true;
+    const normalized = new Set(list.map((x) => String(x).toLowerCase().trim()));
+    return normalized.has(String(armorItem.armorType).toLowerCase().trim());
+  }
+
+  function bonusAppliesNow(b, activeConditions, equippedKinds, itemIsEquipped) {
+    if (!itemIsEquipped) return false;
+    if (b.requiresEquippedKind && !equippedKinds.has(b.requiresEquippedKind)) return false;
+    if (b.condition && !(activeConditions && activeConditions[b.condition])) return false;
+    return true;
+  }
+
+  function getRaceBonusesForDefense(character, defenseKey, activeConditions, equippedKinds) {
+    const race = character.race;
+    if (!race || typeof race !== "object") return [];
+    const out = [];
+    for (const b of race.bonuses || []) {
+      if (String(b.target || "").toLowerCase() !== defenseKey) continue;
+      if (!bonusAppliesNow(b, activeConditions, equippedKinds, true)) continue;
+      out.push({
+        id: `race-${race.name || "racial"}-${b.type || "racial"}`,
+        label: b.label || race.name || "Race",
+        source: race.name || "Race",
+        type: b.type || "racial",
+        value: Number(b.value || 0),
+        computed: b.computed,
+        values: b.values
+      });
+    }
+    return out;
+  }
+
+  function getClassBonusesForDefense(character, defenseKey, activeConditions, equippedKinds) {
+    const cls = character.class;
+    if (!cls || typeof cls !== "object") return [];
+    const isHybrid = Boolean(cls.hybrid);
+    const components = Array.isArray(cls.components) && cls.components.length > 0
+      ? cls.components
+      : [{ name: cls.name || "Class", bonuses: cls.bonuses || [] }];
+
+    const out = [];
+    for (const comp of components) {
+      for (const b of comp.bonuses || []) {
+        if (String(b.target || "").toLowerCase() !== defenseKey) continue;
+        if (!bonusAppliesNow(b, activeConditions, equippedKinds, true)) continue;
+        out.push({
+          id: `class-${comp.name || "comp"}-${defenseKey}`,
+          label: isHybrid ? `Hybrid ${comp.name}` : (b.label || comp.name || "Class"),
+          source: isHybrid ? `Hybrid ${comp.name}` : (comp.name || "Class"),
+          // Hybrid class components always sum together even if targeting the same defense
+          type: isHybrid ? "untyped" : (b.type || "class"),
+          value: Number(b.value || 0),
+          computed: b.computed,
+          values: b.values
+        });
+      }
+    }
+    return out;
+  }
+
+  function getFeatBonusesForDefense(character, defenseKey, activeConditions, equippedKinds) {
+    const out = [];
+    for (const feat of character.feats || []) {
+      for (const b of feat.bonuses || []) {
+        if (String(b.target || "").toLowerCase() !== defenseKey) continue;
+        if (!bonusAppliesNow(b, activeConditions, equippedKinds, true)) continue;
+        out.push({
+          id: `${feat.name}-${b.type || "feat"}`,
+          label: b.label || feat.name,
+          source: feat.name,
+          type: b.type || "feat",
+          value: Number(b.value || 0),
+          computed: b.computed,
+          values: b.values
+        });
+      }
+    }
+    return out;
+  }
+
+  function getEquipmentBonusesForDefense(character, defenseKey, activeConditions, equippedState, equippedKinds) {
+    const equipped = getEquippedItems(character, equippedState);
+    const out = [];
+
+    for (const item of equipped) {
+      const enh = Number(item.enhancement || 0);
+      // Slot rule: Armor enhancement applies to AC only
+      if (item.slot === "armor" && defenseKey === "ac" && enh !== 0) {
+        out.push({
+          id: `${item.id || item.name}-enh`,
+          label: item.name,
+          source: item.name,
+          type: "enhancement",
+          value: enh
+        });
+      }
+      // Slot rule: Neck enhancement applies to Fortitude, Reflex, and Will
+      if (item.slot === "neck" && ["fortitude", "reflex", "will"].includes(defenseKey) && enh !== 0) {
+        out.push({
+          id: `${item.id || item.name}-enh`,
+          label: item.name,
+          source: item.name,
+          type: "enhancement",
+          value: enh
+        });
+      }
+      // Explicit item bonuses (static or conditional) targeting this defense
+      for (const b of item.bonuses || []) {
+        if (String(b.target || "").toLowerCase() !== defenseKey) continue;
+        if (!bonusAppliesNow(b, activeConditions, equippedKinds, true)) continue;
+        out.push({
+          id: `${item.id || item.name}-${b.type || "bonus"}-${b.condition || "static"}`,
+          label: b.label || item.name,
+          source: item.name,
+          type: b.type || "untyped",
+          value: Number(b.value || 0),
+          computed: b.computed,
+          values: b.values
+        });
+      }
+    }
+
+    return out;
+  }
+
+  /**
+   * Auto-discovers interactive condition chips and automatic equipped-kind chips
+   * directly from their origin objects (equipment, feats, race, class).
+   */
+  function getSharedConditions(character, activeConditions, equippedState) {
+    const condMap = activeConditions || {};
+    const equippedKinds = getEquippedKinds(character, equippedState);
+    const chipMap = new Map();
+
+    const register = (sourceName, b, available) => {
+      if (b.condition) {
+        const id = b.condition;
+        if (!chipMap.has(id)) {
+          chipMap.set(id, {
+            id,
+            label: b.conditionLabel || id,
+            type: b.type || "untyped",
+            value: Number(b.value || 0),
+            source: sourceName,
+            auto: false,
+            available,
+            active: available && Boolean(condMap[id])
+          });
+        } else if (available) {
+          chipMap.get(id).available = true;
+          chipMap.get(id).active = Boolean(condMap[id]);
+        }
+      } else if (b.requiresEquippedKind) {
+        const id = `auto-kind-${b.requiresEquippedKind}-${sourceName}`;
+        if (!chipMap.has(id)) {
+          chipMap.set(id, {
+            id,
+            label: b.conditionLabel || `${b.requiresEquippedKind} equipado`,
+            type: b.type || "untyped",
+            value: Number(b.value || 0),
+            source: sourceName,
+            auto: true,
+            available: true,
+            active: equippedKinds.has(b.requiresEquippedKind)
+          });
+        }
+      }
+    };
+
+    for (const item of character.equipment || []) {
+      const equipped = isItemEquipped(item, equippedState);
+      for (const b of item.bonuses || []) {
+        if (b.condition || b.requiresEquippedKind) register(item.name, b, equipped);
+      }
+    }
+    for (const feat of character.feats || []) {
+      for (const b of feat.bonuses || []) {
+        if (b.condition || b.requiresEquippedKind) register(feat.name, b, true);
+      }
+    }
+    if (character.race && typeof character.race === "object") {
+      for (const b of character.race.bonuses || []) {
+        if (b.condition || b.requiresEquippedKind) register(character.race.name || "Race", b, true);
+      }
+    }
+    if (character.class && typeof character.class === "object") {
+      for (const comp of character.class.components || []) {
+        for (const b of comp.bonuses || []) {
+          if (b.condition || b.requiresEquippedKind) register(comp.name || "Class", b, true);
+        }
+      }
+    }
+
+    return Array.from(chipMap.values());
   }
 
   /**
@@ -107,36 +340,67 @@
     return { total, base: Number(base || 0), applied, overridden, breakdown };
   }
 
-  function getSharedConditions(character, activeConditions) {
-    const calcs = (character && character.calculations) || {};
-    const condMap = activeConditions || {};
-    const raw = Array.isArray(calcs.conditions)
-      ? calcs.conditions
-      : (calcs.ac && Array.isArray(calcs.ac.conditions) ? calcs.ac.conditions : []);
-    return raw.map((c) => ({
-      ...c,
-      active: condMap[c.id] !== undefined ? Boolean(condMap[c.id]) : Boolean(c.default)
-    }));
-  }
+  function computeDefense(character, defenseKey, activeConditions, equippedState) {
+    const equippedKinds = getEquippedKinds(character, equippedState);
 
-  function computeDefense(character, defenseKey, activeConditions) {
-    const calcs = (character && character.calculations) || {};
-    const cfg = calcs[defenseKey];
-    if (!cfg) return null;
+    // Core D&D 4E rules hardcoded: base 10, half-level, and best ability mod
+    const entries = [
+      {
+        id: "half-level",
+        label: "Metade do nível",
+        type: "untyped",
+        computed: "halfLevel",
+        source: "Level"
+      }
+    ];
 
-    const entries = [...(cfg.bonuses || [])];
-    const shared = getSharedConditions(character, activeConditions);
-    for (const c of shared) {
-      if (!c.active) continue;
-      if (!Array.isArray(c.appliesTo) || c.appliesTo.includes(defenseKey)) {
-        entries.push(c);
+    if (BASE_DEFENSE_ABILITIES[defenseKey]) {
+      entries.push({
+        id: "ability",
+        type: "untyped",
+        computed: "bestAbility",
+        abilities: BASE_DEFENSE_ABILITIES[defenseKey],
+        source: "Ability Mod"
+      });
+    } else if (defenseKey === "ac") {
+      // D&D 4E rule: AC adds best of DEX/INT when unarmored or wearing light armor
+      const equippedArmor = getEquippedItems(character, equippedState).find((i) => i.slot === "armor");
+      const isLightOrNone = !equippedArmor || String(equippedArmor.category || "").toLowerCase() === "light";
+      if (isLightOrNone) {
+        entries.push({
+          id: "ability",
+          type: "untyped",
+          computed: "bestAbility",
+          abilities: ["DEX", "INT"],
+          source: equippedArmor ? "Light Armor (DEX/INT)" : "Unarmored (DEX/INT)"
+        });
       }
     }
 
-    return resolveBonuses(cfg.base ?? 10, entries, character);
+    // All character-specific bonuses come purely from their origins
+    entries.push(...getRaceBonusesForDefense(character, defenseKey, activeConditions, equippedKinds));
+    entries.push(...getClassBonusesForDefense(character, defenseKey, activeConditions, equippedKinds));
+    entries.push(...getFeatBonusesForDefense(character, defenseKey, activeConditions, equippedKinds));
+    entries.push(...getEquipmentBonusesForDefense(character, defenseKey, activeConditions, equippedState, equippedKinds));
+
+    // D&D 4E rule: non-proficient armor imposes a -2 penalty to Reflex (and attacks)
+    if (defenseKey === "reflex") {
+      const equippedArmor = getEquippedItems(character, equippedState).find((i) => i.slot === "armor");
+      if (equippedArmor && !hasArmorProficiency(character, equippedArmor)) {
+        entries.push({
+          id: "armor-nonprof",
+          label: `Sem proficiência: ${equippedArmor.name}`,
+          source: "Armor Proficiency",
+          type: "untyped",
+          value: -2
+        });
+      }
+    }
+
+    return resolveBonuses(10, entries, character);
   }
 
-  function computeAllDefenses(character, activeConditions) {
+  function computeAllDefenses(character, activeConditions, equippedState) {
     const keys = [
       { key: "ac", name: "AC" },
       { key: "fortitude", name: "Fortitude" },
@@ -145,29 +409,85 @@
     ];
     const results = {};
     for (const { key, name } of keys) {
-      const calc = computeDefense(character, key, activeConditions);
-      if (calc) results[name] = calc;
+      results[name] = computeDefense(character, key, activeConditions, equippedState);
     }
     return {
       defenses: results,
-      conditions: getSharedConditions(character, activeConditions)
+      conditions: getSharedConditions(character, activeConditions, equippedState)
     };
   }
 
-  function computeAC(character, activeConditions) {
-    const calc = computeDefense(character, "ac", activeConditions);
-    if (!calc) return null;
-    const conditions = getSharedConditions(character, activeConditions).filter(
-      (c) => !Array.isArray(c.appliesTo) || c.appliesTo.includes("ac")
-    );
-    return { ...calc, conditions };
+  function getOriginNotesForTarget(character, targetKey, equippedState) {
+    const out = [];
+    const pushFrom = (obj) => {
+      for (const n of (obj && obj.notes) || []) {
+        if (String(n.target || "").toLowerCase() === targetKey && n.text) {
+          out.push(n.text);
+        }
+      }
+    };
+    if (character.race && typeof character.race === "object") pushFrom(character.race);
+    if (character.class && typeof character.class === "object") {
+      for (const comp of character.class.components || []) pushFrom(comp);
+    }
+    for (const feat of character.feats || []) pushFrom(feat);
+    for (const item of getEquippedItems(character, equippedState)) pushFrom(item);
+    return out;
+  }
+
+  function computeInitiative(character, activeConditions, equippedState) {
+    const equippedKinds = getEquippedKinds(character, equippedState);
+
+    // Core D&D 4E rules hardcoded: half-level + DEX mod
+    const entries = [
+      {
+        id: "half-level",
+        label: "Metade do nível",
+        type: "untyped",
+        computed: "halfLevel",
+        source: "Level"
+      },
+      {
+        id: "ability-dex",
+        label: "DEX",
+        type: "untyped",
+        value: getAbilityMod(character, "DEX"),
+        source: "Ability Mod"
+      }
+    ];
+
+    entries.push(...getRaceBonusesForDefense(character, "initiative", activeConditions, equippedKinds));
+    entries.push(...getClassBonusesForDefense(character, "initiative", activeConditions, equippedKinds));
+    entries.push(...getFeatBonusesForDefense(character, "initiative", activeConditions, equippedKinds));
+    entries.push(...getEquipmentBonusesForDefense(character, "initiative", activeConditions, equippedState, equippedKinds));
+
+    const result = resolveBonuses(0, entries, character);
+    const fmtBreakdown = result.applied
+      .map((x) => {
+        const sign = x.value >= 0 ? "+" : "";
+        const typeSuffix = x.type && x.type !== "untyped" && x.type !== "unnamed" ? ` ${TYPE_LABELS[x.type] || x.type}` : "";
+        return `${sign}${x.value}${typeSuffix} (${x.label})`;
+      })
+      .join(" ");
+
+    const notes = getOriginNotesForTarget(character, "initiative", equippedState);
+    return {
+      ...result,
+      formatted: result.total >= 0 ? `+${result.total}` : String(result.total),
+      breakdown: fmtBreakdown,
+      note: notes.join(" • ")
+    };
   }
 
   window.calc4E = {
+    SLOT_LABELS,
     getAbilityMod,
+    isItemEquipped,
+    getEquippedItems,
+    hasArmorProficiency,
     resolveBonuses,
     computeDefense,
     computeAllDefenses,
-    computeAC
+    computeInitiative
   };
 })();

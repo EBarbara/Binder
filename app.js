@@ -23,7 +23,8 @@
       surges: c.stats.maxSurges,
       pp: c.stats.maxPowerPoints || 0,
       usedPowers: {},
-      conditions: {}
+      conditions: {},
+      equipped: {}
     };
   }
 
@@ -101,6 +102,7 @@
       content.innerHTML = renderAttacks(c);
     } else {
       content.innerHTML = renderMore(c);
+      bindMoreEvents(c);
     }
   }
 
@@ -111,15 +113,18 @@
     const bloodiedPct = (c.stats.bloodied / c.stats.maxHp) * 100;
     const isBloodied = cs.hp <= c.stats.bloodied;
 
-    const liveAll = window.calc4E ? window.calc4E.computeAllDefenses(c, cs.conditions) : null;
-    const baseAll = window.calc4E ? window.calc4E.computeAllDefenses(c, {}) : null;
+    const liveAll = window.calc4E ? window.calc4E.computeAllDefenses(c, cs.conditions, cs.equipped) : null;
+    const baseAll = window.calc4E ? window.calc4E.computeAllDefenses(c, {}, cs.equipped) : null;
+    const initCalc = window.calc4E ? window.calc4E.computeInitiative(c, cs.conditions, cs.equipped) : null;
     const sharedConditions = liveAll ? liveAll.conditions : [];
-    const defensesToRender = c.defenses.map((d) => {
-      const calc = liveAll && liveAll.defenses[d.name];
+    const DEFENSE_ORDER = ["AC", "Fortitude", "Reflex", "Will"];
+    const legacyDefMap = Object.fromEntries((c.defenses || []).map((d) => [d.name, d]));
+    const defensesToRender = DEFENSE_ORDER.map((name) => {
+      const calc = liveAll && liveAll.defenses[name];
       if (calc) {
-        const baseVal = baseAll && baseAll.defenses[d.name] ? baseAll.defenses[d.name].total : calc.total;
+        const baseVal = baseAll && baseAll.defenses[name] ? baseAll.defenses[name].total : calc.total;
         return {
-          name: d.name,
+          name,
           total: calc.total,
           breakdown: calc.breakdown,
           note: "",
@@ -128,7 +133,8 @@
           boosted: calc.total > baseVal
         };
       }
-      return { ...d, live: false, boosted: false, overridden: [] };
+      const fallback = legacyDefMap[name] || { name, total: "—", breakdown: "", note: "" };
+      return { ...fallback, live: false, boosted: false, overridden: [] };
     });
 
     const defDetail =
@@ -232,10 +238,14 @@
           sharedConditions.length > 0
             ? `<div class="cond-row">
                 ${sharedConditions
-                  .map(
-                    (cond) =>
-                      `<button class="cond-chip ${cond.active ? "active" : ""}" data-cond="${esc(cond.id)}" type="button" title="${esc(cond.source)}">${esc(cond.label)} (+${cond.value}${cond.type !== "untyped" ? " " + esc(cond.type) : ""})</button>`
-                  )
+                  .map((cond) => {
+                    const classes = ["cond-chip"];
+                    if (cond.active) classes.push("active");
+                    if (cond.auto) classes.push("auto");
+                    const suffix = cond.auto ? " • auto" : "";
+                    const disabled = cond.auto || !cond.available ? "disabled" : "";
+                    return `<button class="${classes.join(" ")}" ${cond.auto ? "" : `data-cond="${esc(cond.id)}"`} ${disabled} type="button" title="${esc(cond.source)}">${esc(cond.label)} (+${cond.value}${cond.type !== "untyped" ? " " + esc(cond.type) : ""}${suffix})</button>`;
+                  })
                   .join("")}
               </div>`
             : ""
@@ -257,7 +267,10 @@
         }
 
         <div class="quick-stats">
-          <div class="qstat"><div class="k">Iniciativa</div><div class="v">${esc(c.stats.initiative)}</div></div>
+          <div class="qstat" title="${initCalc ? esc(initCalc.breakdown) : ""}">
+            <div class="k">Iniciativa${initCalc ? " ●" : ""}</div>
+            <div class="v">${esc(initCalc ? initCalc.formatted : c.stats.initiative)}${initCalc && initCalc.note ? `<div style="font-size:0.68rem;font-weight:500;color:var(--text-muted);margin-top:2px">${esc(initCalc.note)}</div>` : ""}</div>
+          </div>
           <div class="qstat"><div class="k">Speed</div><div class="v">${esc(c.stats.speed)}</div></div>
           <div class="qstat"><div class="k">Percepção / Insight</div><div class="v">${c.stats.passivePerception} / ${c.stats.passiveInsight}</div></div>
           <div class="qstat"><div class="k">Visão</div><div class="v">${esc(c.stats.vision)}</div></div>
@@ -622,6 +635,9 @@
   }
 
   function renderMore(c) {
+    const cs = getCharState(c);
+    if (!cs.equipped) cs.equipped = {};
+    const slotLabels = (window.calc4E && window.calc4E.SLOT_LABELS) || {};
     return `
       <details class="section" open>
         <summary>Algoritmo (Tática)</summary>
@@ -647,17 +663,26 @@
         </div>
       </details>
 
-      <details class="section">
+      <details class="section" open>
         <summary>Equipamentos (${c.equipment.length})</summary>
         <div class="section-body">
           ${c.equipment
-            .map(
-              (eq) => `
-            <div class="list-item">
+            .map((eq) => {
+              const id = eq.id || eq.name;
+              const isEq = window.calc4E ? window.calc4E.isItemEquipped(eq, cs.equipped) : eq.equipped !== false;
+              const slotLabel = eq.slot ? slotLabels[eq.slot] || eq.slot : "";
+              return `
+            <div class="list-item equip-item ${isEq ? "" : "unequipped"}">
               <div class="title"><span>${esc(eq.name)}</span><span class="subtag">${esc(eq.tag)}</span></div>
+              <div class="equip-controls">
+                <button class="equip-toggle ${isEq ? "equipped" : ""}" data-equip-id="${esc(id)}" type="button">
+                  ${isEq ? "Equipado" : "Desequipado"}
+                </button>
+                ${slotLabel ? `<span class="slot-badge">${esc(slotLabel)}</span>` : ""}
+              </div>
               ${eq.text ? `<p>${esc(eq.text)}</p>` : ""}
-            </div>`
-            )
+            </div>`;
+            })
             .join("")}
         </div>
       </details>
@@ -711,12 +736,39 @@
           <div class="list-item"><strong>Paragon Path:</strong> ${esc(c.paragonPath)}</div>
           <div class="list-item"><strong>Epic Destiny:</strong> ${esc(c.epicDestiny)}</div>
           <div class="list-item"><strong>Armas:</strong> ${esc(c.proficiencies.weapons)}</div>
-          <div class="list-item"><strong>Armaduras:</strong> ${esc(c.proficiencies.armor)}</div>
+          <div class="list-item"><strong>Armaduras:</strong> ${esc(Array.isArray(c.proficiencies.armor) ? c.proficiencies.armor.join(", ") : c.proficiencies.armor)}</div>
           <div class="list-item"><strong>Implements:</strong> ${esc(c.proficiencies.implements)}</div>
           <div class="list-item"><strong>Alinhamento:</strong> ${esc(c.alignment)}</div>
         </div>
       </details>
     `;
+  }
+
+  function bindMoreEvents(c) {
+    const cs = getCharState(c);
+    if (!cs.equipped) cs.equipped = {};
+    document.querySelectorAll("[data-equip-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.equipId;
+        const item = c.equipment.find((e) => (e.id || e.name) === id);
+        if (!item) return;
+        const currentlyEq = window.calc4E ? window.calc4E.isItemEquipped(item, cs.equipped) : item.equipped !== false;
+        const nextEq = !currentlyEq;
+        // One item per slot rule
+        if (nextEq && item.slot) {
+          c.equipment.forEach((other) => {
+            const oid = other.id || other.name;
+            if (oid !== id && other.slot === item.slot) {
+              cs.equipped[oid] = false;
+            }
+          });
+        }
+        cs.equipped[id] = nextEq;
+        saveState();
+        render();
+        showToast(`${item.name}: ${nextEq ? "equipado" : "desequipado"}`);
+      });
+    });
   }
 
   document.querySelectorAll(".switch-btn").forEach((btn) => {

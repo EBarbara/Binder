@@ -4,10 +4,59 @@
   "alias": "Lieyasu-chan",
   "subtitle": "Level 16 Human • Bard",
   "level": 16,
-  "race": "Human",
+  "race": {
+    "name": "Human",
+    "size": "Medium",
+    "origin": "Natural",
+    "vision": "Normal",
+    "speed": 5,
+    "bonuses": [
+      {
+        "target": "fortitude",
+        "type": "racial",
+        "value": 1
+      },
+      {
+        "target": "reflex",
+        "type": "racial",
+        "value": 1
+      },
+      {
+        "target": "will",
+        "type": "racial",
+        "value": 1
+      }
+    ],
+    "extras": [
+      "Bonus Feat: Humans gain one extra feat at 1st level.",
+      "Bonus Trained Skill: Humans gain one extra trained skill.",
+      "Bonus At-Will: Humans gain one extra at-will power from their class."
+    ]
+  },
   "size": "Medium",
   "gender": "female",
   "alignment": "Unaligned/True Neutral",
+  "class": {
+    "name": "Bard",
+    "hybrid": false,
+    "components": [
+      {
+        "name": "Bard",
+        "bonuses": [
+          {
+            "target": "reflex",
+            "type": "class",
+            "value": 1
+          },
+          {
+            "target": "will",
+            "type": "class",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
   "className": "Bard",
   "paragonPath": "Summer Rhymer",
   "epicDestiny": "Fatesinger",
@@ -58,79 +107,9 @@
       "mod": "+6"
     }
   ],
-  "calculations": {
-    "conditions": [],
-    "ac": {
-      "base": 10,
-      "bonuses": [
-        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
-        { "id": "armor-base", "label": "Chainmail of Shared Health", "type": "armor", "value": 6, "source": "Chainmail of Shared Health +3" },
-        { "id": "armor-enh", "label": "Chainmail of Shared Health", "type": "enhancement", "value": 3, "source": "Chainmail of Shared Health +3" }
-      ]
-    },
-    "fortitude": {
-      "base": 10,
-      "bonuses": [
-        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
-        { "id": "ability", "label": "STR/CON", "type": "untyped", "computed": "bestAbility", "abilities": ["STR", "CON"], "source": "Ability Mod" },
-        { "id": "racial-human", "label": "Human", "type": "racial", "value": 1, "source": "Human" },
-        { "id": "neck-enh", "label": "Healer's Brooch", "type": "enhancement", "value": 3, "source": "Healer's Brooch +3" },
-        { "id": "superior-fortitude", "label": "Superior Fortitude", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4], "source": "Superior Fortitude" }
-      ]
-    },
-    "reflex": {
-      "base": 10,
-      "bonuses": [
-        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
-        { "id": "ability", "label": "DEX/INT", "type": "untyped", "computed": "bestAbility", "abilities": ["DEX", "INT"], "source": "Ability Mod" },
-        { "id": "racial-human", "label": "Human", "type": "racial", "value": 1, "source": "Human" },
-        { "id": "class-bard", "label": "Bard", "type": "class", "value": 1, "source": "Bard" },
-        { "id": "neck-enh", "label": "Healer's Brooch", "type": "enhancement", "value": 3, "source": "Healer's Brooch +3" },
-        { "id": "superior-reflexes", "label": "Superior Reflexes", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4], "source": "Superior Reflexes" },
-        { "id": "boots-quickness", "label": "Boots of Quickness", "type": "untyped", "value": 2, "source": "Boots of Quickness" }
-      ]
-    },
-    "will": {
-      "base": 10,
-      "bonuses": [
-        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
-        { "id": "ability", "label": "WIS/CHA", "type": "untyped", "computed": "bestAbility", "abilities": ["WIS", "CHA"], "source": "Ability Mod" },
-        { "id": "racial-human", "label": "Human", "type": "racial", "value": 1, "source": "Human" },
-        { "id": "class-bard", "label": "Bard", "type": "class", "value": 1, "source": "Bard" },
-        { "id": "neck-enh", "label": "Healer's Brooch", "type": "enhancement", "value": 3, "source": "Healer's Brooch +3" },
-        { "id": "superior-will", "label": "Superior Will", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4], "source": "Superior Will" }
-      ]
-    }
-  },
-  "defenses": [
-    {
-      "name": "AC",
-      "total": 30,
-      "breakdown": "10 + 8 + 6 + 6",
-      "note": ""
-    },
-    {
-      "name": "Fortitude",
-      "total": 27,
-      "breakdown": "10 + 8 + 2 + 1 + 3 + 3",
-      "note": ""
-    },
-    {
-      "name": "Reflex",
-      "total": 31,
-      "breakdown": "10 + 8 + 3 + 1 + 1 + 3 + 2 + 3",
-      "note": ""
-    },
-    {
-      "name": "Will",
-      "total": 32,
-      "breakdown": "10 + 8 + 6 + 1 + 1 + 3 + 3",
-      "note": ""
-    }
-  ],
   "proficiencies": {
     "weapons": "Simple melee, longsword, scimitar, short sword, simple ranged, military ranged",
-    "armor": "Cloth, leather, hide, chainmail; light shield.",
+    "armor": ["cloth", "leather", "hide", "chainmail", "light shield"],
     "implements": "Wands HL\tDEX\tFEAT Initiative\t14\t= \t8\t+2\t4\t\t(Roll twice, uses better)"
   },
   "triggers": [
@@ -873,42 +852,86 @@
   ],
   "equipment": [
     {
+      "id": "desert-eagle",
       "name": "Desert Eagle +4",
+      "slot": "main-hand",
+      "equipped": true,
+      "enhancement": 4,
       "tag": "Item",
       "text": ""
     },
     {
+      "id": "rhythmic-war-drums",
       "name": "Rhytmic War Drums +3",
+      "slot": "off-hand",
+      "equipped": true,
+      "enhancement": 3,
       "tag": "Daily",
       "text": "Standard Action. Use this power during a rest. At the end of the rest, you and each ally who remained within 20 squares of you during the rest are affected by this power. Until the end of each affected character's next short rest or extended rest, he or she gains a +2 power bonus to speed and can increase or decrease any forced movement by 1 square. (Song of Rest)."
     },
     {
-      "name": "Chainmail of Shared Health +3",
+      "id": "chainmail-of-shared-health",
+      "name": "Chainmail of Shared Health +6",
+      "slot": "armor",
+      "category": "heavy",
+      "armorType": "chainmail",
+      "equipped": true,
+      "enhancement": 6,
+      "bonuses": [
+        {
+          "target": "ac",
+          "type": "armor",
+          "value": 6
+        }
+      ],
       "tag": "Item",
       "text": "When you use a healing power that benefits an ally, you also regain hit points equal to one-half the hit points that ally regains."
     },
     {
+      "id": "healers-brooch",
       "name": "Healer's Brooch +3",
+      "slot": "neck",
+      "equipped": true,
+      "enhancement": 3,
       "tag": "Item",
       "text": "+3 Fortitude, Reflex, and Will When you use a power that enables you or an ally to regain hit points, add the brooch's enhancement bonus to the hit points gained."
     },
     {
+      "id": "headband-of-intellect",
       "name": "Headband of Intellect",
+      "slot": "head",
+      "equipped": true,
       "tag": "Daily",
       "text": "Gain a +2 item bonus to knowledge or monster knowledge checks, and a +1 item bonus to attack rolls on powers that have the psychic keyword. No applicable targets"
     },
     {
+      "id": "gloves-of-the-healer",
       "name": "Gloves of the Healer",
+      "slot": "hands",
+      "equipped": true,
       "tag": "Daily • Healing",
       "text": "When you use a power that lets one or more creatures spend a healing surge to regain hit points, one target regains an extra 1d6 hit points. Standard Action. Spend a healing surge. An adjacent ally regains hit points equal to the value of the healing surge you lost."
     },
     {
+      "id": "personal-force-field",
       "name": "Personal Force Field",
+      "slot": "waist",
+      "equipped": true,
       "tag": "Daily",
       "text": "Minor action. You gain 50 temporary hit points that last until the end of the encounter or until depleted. These temporary hit points are recorded separately from temporary hit points gained from other sources. Any damaged sustained is deducted from the temporary hit points provided by this item first."
     },
     {
+      "id": "boots-of-quickness",
       "name": "Boots of Quickness",
+      "slot": "feet",
+      "equipped": true,
+      "bonuses": [
+        {
+          "target": "reflex",
+          "type": "untyped",
+          "value": 2
+        }
+      ],
       "tag": "Item",
       "text": "Gain a +2 bonus to Reflex defense."
     }
@@ -928,6 +951,18 @@
     },
     {
       "name": "Superior Will",
+      "bonuses": [
+        {
+          "target": "will",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
       "text": "If you are dazed or stunned, you can make a saving throw at the start of your turn to end that effect, even if the effect doesn't normally end on a save."
     },
     {
@@ -944,10 +979,25 @@
     },
     {
       "name": "Improved Initiative",
+      "bonuses": [
+        { "target": "initiative", "type": "feat", "value": 4 }
+      ],
       "text": ""
     },
     {
       "name": "Superior Reflexes",
+      "bonuses": [
+        {
+          "target": "reflex",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
       "text": "You gain combat advantage against all enemies during your first turn in an encounter."
     },
     {
@@ -960,10 +1010,25 @@
     },
     {
       "name": "Superior Fortitude",
+      "bonuses": [
+        {
+          "target": "fortitude",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
       "text": "You gain resist 6 to ongoing damage."
     },
     {
       "name": "Danger Sense",
+      "notes": [
+        { "target": "initiative", "text": "Rolar 2× e usar o maior (Danger Sense)" }
+      ],
       "text": "When you make an initiative check, roll twice and take the higher of the two rolls."
     }
   ],
