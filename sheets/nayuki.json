@@ -859,6 +859,9 @@
       "id": "rhythmic-war-drums",
       "name": "Rhytmic War Drums +3",
       "slot": "off-hand",
+      "kind": "implement",
+      "isImplement": true,
+      "implementGroup": "instrument",
       "equipped": true,
       "enhancement": 3,
       "bonuses": [
@@ -869,6 +872,7 @@
         { "target": "sheet", "condition": "war-drums", "ignoreEquipped": true, "text": "War Drums: +2 speed e movimento forçado ±1 square." }
       ],
       "tag": "Daily",
+      "extras": "Bardic Implement (permite o uso de Bard e Bard Paragon Powers com o implemento); Power (Standard Action, durante um rest: você e aliados em 20 squares ganham +2 power bonus em speed e podem aumentar/diminuir movimento forçado em 1 square até o fim do próximo rest).",
       "text": "Standard Action. Use this power during a rest. At the end of the rest, you and each ally who remained within 20 squares of you during the rest are affected by this power. Until the end of each affected character's next short rest or extended rest, he or she gains a +2 power bonus to speed and can increase or decrease any forced movement by 1 square. (Song of Rest)."
     },
     {

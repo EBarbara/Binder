@@ -748,6 +748,10 @@
     };
   }
 
+  function getEquippedImplements(character, equippedState) {
+    return getEquippedItems(character, equippedState).filter((i) => i.isImplement === true);
+  }
+
   function computeBasicAttacks(character, activeConditions, equippedState) {
     const weapons = getEquippedItems(character, equippedState).filter((i) => i.kind === "weapon" && i.damageDice);
     return weapons.map((w) => computeBasicAttack(character, w, activeConditions, equippedState));
@@ -758,6 +762,7 @@
     getAbilityMod,
     isItemEquipped,
     getEquippedItems,
+    getEquippedImplements,
     hasArmorProficiency,
     getOriginNotesForTarget,
     getSharedConditions,
