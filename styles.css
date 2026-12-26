@@ -111,6 +111,13 @@ html, body {
   border-radius: 999px;
   padding: 3px;
   flex-shrink: 0;
+  max-width: 58vw;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.char-switcher::-webkit-scrollbar {
+  display: none;
 }
 
 .switch-btn {

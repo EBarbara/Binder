@@ -1,15 +1,12 @@
 (function () {
   const STORAGE_KEY = "binder4e_state_v1";
-  const SHEET_DEFS = [
-    { id: "lola", url: "./sheets/lola.json" },
-    { id: "nayuki", url: "./sheets/nayuki.json" }
-  ];
+  const INDEX_URL = "./sheets/index.json";
 
   let characters = [];
   let charMap = {};
 
   let state = loadState();
-  let activeCharId = state.activeCharId || SHEET_DEFS[0].id;
+  let activeCharId = state.activeCharId || "";
   let activeTab = "sheet";
   let powerFilter = "all";
   let powerQuery = "";
@@ -33,7 +30,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return JSON.parse(raw);
     } catch (_) {}
-    return { activeCharId: SHEET_DEFS[0].id, chars: {} };
+    return { activeCharId: "", chars: {} };
   }
 
   function saveState() {
@@ -133,9 +130,25 @@
     document.getElementById("charName").textContent = `${c.name} (${c.alias})`;
     document.getElementById("charSub").textContent = c.subtitle;
 
-    document.querySelectorAll(".switch-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.char === activeCharId);
-    });
+    const switcher = document.getElementById("charSwitcher");
+    if (switcher) {
+      switcher.innerHTML = characters
+        .map(
+          (ch) =>
+            `<button class="switch-btn ${ch.id === activeCharId ? "active" : ""}" data-char="${esc(ch.id)}" type="button">${esc(ch.name)}</button>`
+        )
+        .join("");
+      switcher.querySelectorAll(".switch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCharId = btn.dataset.char;
+          selectedDefenseIdx = null;
+          powerQuery = "";
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+      });
+    }
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === activeTab);
     });
@@ -312,7 +325,7 @@
             <div class="k">Perception / Insight${skillsCalc ? " ●" : ""}</div>
             <div class="v">${passivePerc} / ${passiveIns}</div>
           </button>
-          <div class="qstat"><div class="k">Visão</div><div class="v">${esc(c.stats.vision)}</div></div>
+          <div class="qstat"><div class="k">Visão</div><div class="v">${esc((c.race && typeof c.race === "object" && c.race.vision) || c.stats.vision || "Normal")}</div></div>
         </div>
         ${c.stats.resistances ? `<div class="def-detail" style="margin-top:8px"><strong>Resistência:</strong> ${esc(c.stats.resistances)}</div>` : ""}
         ${(window.calc4E ? window.calc4E.getOriginNotesForTarget(c, "sheet", cs.equipped, cs.conditions) : [])
@@ -1132,13 +1145,37 @@
       content.innerHTML = `<div class="empty">Carregando fichas...</div>`;
     }
     try {
+      const idxRes = await fetch(INDEX_URL, { cache: "no-store" });
+      if (!idxRes.ok) throw new Error(`Falha ao ler ${INDEX_URL} (${idxRes.status})`);
+      const files = await idxRes.json();
+      if (!Array.isArray(files) || files.length === 0) {
+        throw new Error("sheets/index.json está vazio.");
+      }
+
       const loaded = await Promise.all(
-        SHEET_DEFS.map(async (meta) => {
-          const res = await fetch(meta.url, { cache: "no-store" });
-          if (!res.ok) throw new Error(`Falha ao ler ${meta.url} (${res.status})`);
-          return res.json();
+        files.map(async (entry) => {
+          const fileName = typeof entry === "string" ? entry : entry.file;
+          const url = `./sheets/${encodeURIComponent(fileName)}`;
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error(`Falha ao ler ${url} (${res.status})`);
+          const data = await res.json();
+          if (!data.id) data.id = fileName.replace(/\.json$/i, "");
+          return data;
         })
       );
+
+      // Ensure unique ids even if a cloned JSON kept the original id
+      const seen = new Set();
+      for (const ch of loaded) {
+        let id = ch.id;
+        let n = 2;
+        while (seen.has(id)) {
+          id = `${ch.id}-${n++}`;
+        }
+        ch.id = id;
+        seen.add(id);
+      }
+
       characters = loaded;
       charMap = Object.fromEntries(characters.map((c) => [c.id, c]));
       if (!charMap[activeCharId]) activeCharId = characters[0].id;

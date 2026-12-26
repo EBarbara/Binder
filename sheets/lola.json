@@ -73,13 +73,7 @@
     "surgeValue": 26,
     "maxSurges": 13,
     "maxPowerPoints": 8,
-    "resistances": "Psychic Resistance 10 • Crystalline Mind: You have resist 10 psychic.",
-    "speed": "5 squares",
-    "vision": "Normal",
-    "passivePerception": 20,
-    "passiveInsight": 23,
-    "initiative": "+12",
-    "initiativeNote": "7 1 4"
+    "resistances": "Psychic Resistance 10 • Crystalline Mind: You have resist 10 psychic."
   },
   "abilities": [
     {
@@ -124,7 +118,7 @@
       "light shield",
       "heavy shield"
     ],
-    "implements": "Rods, wands HL\tDEX\tFEAT Initiative\t12\t= \t7\t1\t4"
+    "implements": "Rods, wands"
   },
   "triggers": [
     {
@@ -1216,10 +1210,16 @@
         },
         {
           "target": "attack:implement",
-          "implementGroups": ["rod"],
+          "implementGroups": [
+            "rod"
+          ],
           "type": "feat",
           "computed": "tierFeat",
-          "values": [1, 2, 3]
+          "values": [
+            1,
+            2,
+            3
+          ]
         }
       ],
       "text": "You gain a +1 feat bonus to implement attack rolls that you make with a rod. When you hold a rod, you gain a +1 shield bonus to AC and Reflex. The bonus to attack rolls increases to +2 at 11th level and +3 at 21st level."
@@ -1302,15 +1302,6 @@
             2,
             3
           ]
-        }
-      ],
-      "bonuses": [
-        {
-          "target": "damage:implement",
-          "implementGroups": ["rod"],
-          "type": "feat",
-          "computed": "tierFeat",
-          "values": [1, 2, 3]
         }
       ],
       "text": "You gain a +1 feat bonus to the damage rolls of implement attacks you make with a Rod. This bonus increases to +2 at 11th level and +3 at 21st level."

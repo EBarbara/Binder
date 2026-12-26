@@ -1,4 +1,4 @@
-const CACHE_NAME = "binder4e-v27";
+const CACHE_NAME = "binder4e-v29";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,8 +9,10 @@ const ASSETS = [
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
+  "./sheets/index.json",
   "./sheets/lola.json",
-  "./sheets/nayuki.json"
+  "./sheets/nayuki.json",
+  "./sheets/nayuki%20fey.json"
 ];
 
 self.addEventListener("install", (event) => {

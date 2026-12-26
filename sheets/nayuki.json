@@ -67,13 +67,7 @@
     "surgeValue": 25,
     "maxSurges": 9,
     "maxPowerPoints": 0,
-    "resistances": "",
-    "speed": "5 squares (7 if Rhytmic War Drums were used)",
-    "vision": "Normal",
-    "passivePerception": 23,
-    "passiveInsight": 23,
-    "initiative": "+14",
-    "initiativeNote": "8 +2 4 (Roll twice, uses better)"
+    "resistances": ""
   },
   "abilities": [
     {
@@ -116,7 +110,7 @@
       "chainmail",
       "light shield"
     ],
-    "implements": "Wands HL\tDEX\tFEAT Initiative\t14\t= \t8\t+2\t4\t\t(Roll twice, uses better)"
+    "implements": "Wands"
   },
   "triggers": [
     {
