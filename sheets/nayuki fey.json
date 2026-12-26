@@ -242,6 +242,15 @@
       "defense": "Fortitude",
       "noDamage": true,
       "extras": "Hit: The target becomes unconscious (save ends). When the target takes damage, it can make a saving throw against this effect. Miss: The target becomes dazed (save ends). Aftereffect (Hit or Miss): Each ally within 3 squares of the target can teleport to a square adjacent to the target as a free action."
+    },
+    {
+      "name": "Song of the High Court [I]",
+      "kind": "implement",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Will",
+      "damageDice": "3d10",
+      "extras": "Effect: The burst creates a zone of song that lasts until the end of your next turn. While within the zone, you and any ally gain resist 5 to all damage. Sustain Minor: The zone persists."
     }
   ],
   "powers": [
@@ -794,6 +803,38 @@
         {
           "label": "Sustain Minor",
           "text": "The zone persists, and each target within the zone regains hit points equal to 3 + 2x your Charisma modifier. (The Queen's Grace; Healer's Brooch)"
+        }
+      ]
+    },
+    {
+      "id": "song-of-the-high-court",
+      "name": "Song of the High Court",
+      "source": "Summer Rhymer Attack 20",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Implement",
+        "Radiant",
+        "Zone"
+      ],
+      "action": "Standard Action",
+      "range": "Close burst 5",
+      "quickAttack": "+21 vs Will • 3d10+10",
+      "flavor": "Bright leaves of radiant power flare around you and your allies as you sing an ode lauding the durability of nature.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "Each enemy in burst"
+        },
+        {
+          "label": "Effect",
+          "text": "The burst creates a zone of song that lasts until the end of your next turn. While within the zone, you and any ally gain resist 5 to all damage."
+        },
+        {
+          "label": "Sustain Minor",
+          "text": "The zone persists"
         }
       ]
     }
