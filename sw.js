@@ -1,4 +1,4 @@
-const CACHE_NAME = "binder4e-v22";
+const CACHE_NAME = "binder4e-v23";
 const ASSETS = [
   "./",
   "./index.html",

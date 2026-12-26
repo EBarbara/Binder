@@ -44,7 +44,7 @@ Will		32		10			8		6	     		1		1		3					3
 
 Basic Attacks
 												Total	level/2	attrib	proficiency	enhancement	feat	Damage total	weapon		attrib	enhancement	item	feat	Critical damage	Extras
-	Desert Eagle								14		8		2		2						2		2d12+2			2d12		2									MAX(26)			Semi-Auto (9 bullets); Brutal I;
+	Desert Eagle								18		8		2		2			4					2d12+6			2d12		2		4							MAX(30)			Semi-Auto (9 bullets); Brutal I;
 Power Attacks
 												Total	level/2	attrib	proficiency	enhancement	feat	Damage total	power		attrib	enhancement	item	feat	Critical damage	Extras
 	Staggering Note [I] 						19		8		6					3			2		9							6		3							3d6+MAX(9)		Push the target 3 squares;
@@ -52,11 +52,11 @@ Power Attacks
 	Vicious Mockery [I] 						19		8		6					3			2		1d6+10			1d6			6		3			1				3d6+MAX(16)		Target takes a –2 penalty to attack rolls until EONT.
 																																														Target takes a -2 penalty no next attack roll.
 																																															Both penalties are untyped = THEY STACK
-	Jynx Shot [W] 								18		8		6		2						2		2d12+6			2d12[W]		6									MAX(30)			First time the target misses with an attack before EONT, it falls prone.
-	Blunder [I] 								19		8		6					3			2		1d6+9			1d6			6		3							3d6+MAX(15)		Slide the target 3 squares; 
+	Jynx Shot [W] 								22		8		6		2			4			2		2d12+10			2d12[W]		6		4							MAX(34)			First time the target misses with an attack before EONT, it falls prone.
+	Blunder [I] 								19		8		6					3			2		1d6+9			1d6			6		3							4d6+MAX(15)		Slide the target 3 squares; 
 																																														During the slide, you or one of your allies can make a melee basic attack against the target as a free action, with a +4 (INT+1) power bonus to the attack roll.
-	Rhyme of the Blood-Seeking Blade [W] 		18		8		6		2						2		2d12+6			2d12[W]		6									MAX(30)			The target takes a –4 penalty to all defenses against the triggering ally’s attack.
-	Timeless Trek in Mithrendain [I]			19		8		6					3			2		2d8+10			2d8			6		3			1				3d6+MAX(26)		Target is removed from play (Save ends); 
+	Rhyme of the Blood-Seeking Blade [W] 		22		8		6		2			4			2		2d12+4			2d12[W]		6		4							MAX(34)			The target takes a –4 penalty to all defenses against the triggering ally’s attack.
+	Timeless Trek in Mithrendain [I]			19		8		6					3			2		2d8+10			2d8			6		3			1				4d6+MAX(26)		Target is removed from play (Save ends); 
 																																														Target takes a -2 penalty no next attack roll.
 	Counterpoint [I]							19		8		6					3			2		2d8+9			2d8			6		3							3d6+MAX(25)		Miss half; Whenever target misses an attack, it provokes OA from you and your allies (Save ends);
 	Song of Queen’s Protection [I]				19		8		6					3			2		2d10+10			2d10		6		3			1				3d6+MAX(30)		Until EONT any ally within 10 squares of you gains Concealment until the end of his next turn;

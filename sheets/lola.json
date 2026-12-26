@@ -991,9 +991,16 @@
       "id": "withering-warhammer",
       "name": "Withering Warhammer +3",
       "slot": "main-hand",
+      "kind": "weapon",
+      "attackType": "melee",
+      "weaponGroup": "hammer",
+      "proficiencyBonus": 2,
+      "damageDice": "1d10",
+      "versatile": true,
       "equipped": true,
       "enhancement": 3,
       "tag": "Item",
+      "extras": "Versatile (+1 dano se usada com as duas mãos, sem item off-hand); Withering Weapon (cada acerto melee reduz a AC do alvo em -1 cumulativo; save remove toda a penalidade, mas pode receber novamente).",
       "text": "Each time you hit with this weapon in melee, your target takes a cumulative –1 penalty to AC. The target can make a saving throw to end the entire penalty, but it can receive the penalty again with future attacks."
     },
     {
@@ -1081,6 +1088,9 @@
       "name": "Iron Armbands of Power",
       "slot": "arms",
       "equipped": true,
+      "bonuses": [
+        { "target": "damage:melee", "type": "item", "value": 2 }
+      ],
       "tag": "Item",
       "text": "Gain a +2 item bonus to melee damage rolls."
     },
@@ -1177,6 +1187,9 @@
     },
     {
       "name": "Bludgeon Expertise",
+      "bonuses": [
+        { "target": "attack:weapon", "weaponGroups": ["hammer", "mace"], "type": "feat", "computed": "tierFeat", "values": [1, 2, 3] }
+      ],
       "text": "You gain a +1 feat bonus to weapon attack rolls you make with a hammer or a mace. This bonus increases to +2 at 11th level and +3 at 21st level. You also gain a +1 feat bonus to the number of squares you push or slide creatures with weapon attacks you make with a hammer or a mace."
     },
     {
@@ -1192,6 +1205,7 @@
     },
     {
       "name": "Melee Training (Constitution)",
+      "attackAbilityOverride": { "attackType": "melee", "ability": "CON" },
       "text": "You can use Constitution in place of strength for the attack roll with melee basic attack, and its ability modifier in place of the strength modifier for the damage roll."
     },
     {

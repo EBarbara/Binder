@@ -844,9 +844,15 @@
       "id": "desert-eagle",
       "name": "Desert Eagle +4",
       "slot": "main-hand",
+      "kind": "weapon",
+      "attackType": "ranged",
+      "weaponGroup": "firearm",
+      "proficiencyBonus": 2,
+      "damageDice": "2d12",
       "equipped": true,
       "enhancement": 4,
       "tag": "Item",
+      "extras": "Semi-auto (permite múltiplos ataques no mesmo turno); Brutal 1 (dados de dano com resultado 1 são rerrolados).",
       "text": ""
     },
     {
@@ -1085,6 +1091,9 @@
     },
     {
       "name": "Bardic Virtue",
+      "bonuses": [
+        { "target": "attack", "type": "untyped", "value": 2, "condition": "virtue-cunning", "conditionLabel": "Virtue of Cunning (+2 hit)" }
+      ],
       "text": "Cunning - Once per round, when an enemy attack misses an ally within a number of squares of you equal to 8 (5+INT), you can slide that ally 2 squares as a free action, and an adjacent enemy to the vacated square (Advantage of Cunning; Improved Cunning). Judgment of the Summer Court: Whenever an enemy’s missed attack triggers your Virtue of Cunning class feature, you gain a +2 bonus to attack rolls against that enemy until the end of your next turn."
     },
     {

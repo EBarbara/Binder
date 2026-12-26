@@ -154,6 +154,7 @@
       bindPowerEvents(c);
     } else if (activeTab === "attacks") {
       content.innerHTML = renderAttacks(c);
+      bindAttackEvents(c);
       bindTriggerLinks(c);
     } else {
       content.innerHTML = renderMore(c);
@@ -766,27 +767,57 @@
   }
 
   function renderAttacks(c) {
+    const cs = getCharState(c);
+    if (!cs.conditions) cs.conditions = {};
+    if (!cs.equipped) cs.equipped = {};
+    const liveBasics = window.calc4E ? window.calc4E.computeBasicAttacks(c, cs.conditions, cs.equipped) : [];
+    const sharedConditions = window.calc4E ? window.calc4E.getSharedConditions(c, cs.conditions, cs.equipped) : [];
+
     return `
+      ${
+        sharedConditions.length > 0
+          ? `<section class="card">
+              <div class="card-title">Condições ativas</div>
+              <div class="cond-row" style="margin-top:0">
+                ${sharedConditions
+                  .map((cond) => {
+                    const classes = ["cond-chip"];
+                    if (cond.active) classes.push("active");
+                    if (cond.auto) classes.push("auto");
+                    const suffix = cond.auto ? " • auto" : "";
+                    const disabled = cond.auto || !cond.available ? "disabled" : "";
+                    return `<button class="${classes.join(" ")}" ${cond.auto ? "" : `data-atk-cond="${esc(cond.id)}"`} ${disabled} type="button" title="${esc(cond.source)}">${esc(cond.label)}${suffix}</button>`;
+                  })
+                  .join("")}
+              </div>
+            </section>`
+          : ""
+      }
       <section class="card">
-        <div class="card-title">Ataques Básicos</div>
-        ${c.basicAttacks
-          .map(
-            (a) => `
-          <div class="attack-card">
-            <div class="attack-head">
-              <span class="attack-name">${esc(a.name)}</span>
-              <span class="attack-hit">${esc(a.attack)}</span>
-            </div>
-            <div class="attack-nums">
-              <span>Dano: <strong>${esc(a.damage)}</strong></span>
-              <span>Crítico: <strong>${esc(a.crit)}</strong></span>
-            </div>
-            ${a.attackBreakdown ? `<div class="attack-extra">Acerto: ${esc(a.attackBreakdown)}</div>` : ""}
-            ${a.damageBreakdown ? `<div class="attack-extra">Dano: ${esc(a.damageBreakdown)}</div>` : ""}
-            ${a.extras ? `<div class="attack-extra">${esc(a.extras)}</div>` : ""}
-          </div>`
-          )
-          .join("")}
+        <div class="card-title">
+          <span>Ataques Básicos${liveBasics.length > 0 ? " ●" : ""}</span>
+          <span style="font-weight:500;text-transform:none">toque para detalhes</span>
+        </div>
+        ${
+          liveBasics.length > 0
+            ? liveBasics
+                .map(
+                  (a, i) => `
+                <button class="attack-card" data-basic-atk="${i}" type="button" style="width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer">
+                  <div class="attack-head">
+                    <span class="attack-name">${esc(a.name)}${a.twoHanded ? " (2 mãos)" : ""}</span>
+                    <span class="attack-hit">${esc(a.hitFormatted)}</span>
+                  </div>
+                  <div class="attack-nums">
+                    <span>Dano: <strong>${esc(a.damageFormatted)}</strong></span>
+                    <span>Crítico: <strong>${esc(a.critFormatted)}</strong></span>
+                  </div>
+                  ${a.extras ? `<div class="attack-extra">${esc(a.extras)}</div>` : ""}
+                </button>`
+                )
+                .join("")
+            : `<div class="empty">Nenhuma arma equipada em Main-hand.</div>`
+        }
       </section>
 
       <section class="card">
@@ -814,6 +845,46 @@
         ${renderTriggerButtons(c)}
       </section>
     `;
+  }
+
+  function bindAttackEvents(c) {
+    const cs = getCharState(c);
+    if (!cs.conditions) cs.conditions = {};
+    if (!cs.equipped) cs.equipped = {};
+
+    document.querySelectorAll("[data-atk-cond]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.atkCond;
+        cs.conditions[id] = !cs.conditions[id];
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-basic-atk]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!window.calc4E) return;
+        const idx = Number(btn.dataset.basicAtk);
+        const atk = window.calc4E.computeBasicAttacks(c, cs.conditions, cs.equipped)[idx];
+        if (!atk) return;
+        let html = `<div class="bd-section-label">Acerto (${esc(atk.hitFormatted)})</div>`;
+        html += renderBreakdownHtml(atk.hit, { includeBase: false, signed: true, totalLabel: "Total Acerto" });
+        html += `<div class="bd-section-label" style="margin-top:10px">Dano (${esc(atk.damageFormatted)})</div>`;
+        html += `<div class="bd-list"><div class="bd-row"><span class="bd-label">Base da arma</span><span class="bd-val">${esc(atk.damageDice)}</span></div></div>`;
+        html += renderBreakdownHtml(atk.damage, { includeBase: false, signed: true, totalLabel: "Bônus fixo" });
+        html += `<div class="bd-section-label" style="margin-top:10px">Crítico</div>`;
+        html += `<div class="bd-note"><strong>${esc(atk.critFormatted)}</strong> (máximo da arma + bônus fixo${atk.critDice ? ` + ${esc(atk.critDice)} de enhancement` : ""})</div>`;
+        if (atk.extras) {
+          html += `<div class="bd-section-label" style="margin-top:10px">Extras</div>`;
+          html += `<div class="bd-note">${esc(atk.extras)}</div>`;
+        }
+        openModal(
+          atk.name,
+          `Ataque Básico • ${atk.attackType === "ranged" ? "Ranged" : "Melee"}${atk.twoHanded ? " • 2 mãos" : ""}`,
+          html
+        );
+      });
+    });
   }
 
   function renderMore(c) {
