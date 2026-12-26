@@ -742,6 +742,7 @@
       critBase,
       critDice: enh > 0 ? `${enh}d6` : "",
       critFormatted,
+      versatile: Boolean(weapon.versatile),
       twoHanded: isTwoHanded,
       extras: weapon.extras || weapon.text || ""
     };

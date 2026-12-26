@@ -178,7 +178,9 @@
     const insightSkill = skillsCalc ? skillsCalc.find((s) => s.name.toLowerCase() === "insight") : null;
     const passivePerc = percSkill ? 10 + percSkill.total : c.stats.passivePerception;
     const passiveIns = insightSkill ? 10 + insightSkill.total : c.stats.passiveInsight;
-    const sharedConditions = liveAll ? liveAll.conditions : [];
+    const sharedConditions = liveAll
+      ? liveAll.conditions.filter((cond) => !cond.auto || cond.active)
+      : [];
     const DEFENSE_ORDER = ["AC", "Fortitude", "Reflex", "Will"];
     const legacyDefMap = Object.fromEntries((c.defenses || []).map((d) => [d.name, d]));
     const defensesToRender = DEFENSE_ORDER.map((name) => {
@@ -771,7 +773,9 @@
     if (!cs.conditions) cs.conditions = {};
     if (!cs.equipped) cs.equipped = {};
     const liveBasics = window.calc4E ? window.calc4E.computeBasicAttacks(c, cs.conditions, cs.equipped) : [];
-    const sharedConditions = window.calc4E ? window.calc4E.getSharedConditions(c, cs.conditions, cs.equipped) : [];
+    const sharedConditions = window.calc4E
+      ? window.calc4E.getSharedConditions(c, cs.conditions, cs.equipped).filter((cond) => !cond.auto || cond.active)
+      : [];
 
     return `
       ${
@@ -806,7 +810,14 @@
                 <button class="attack-card" data-basic-atk="${i}" type="button" style="width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer">
                   <div class="attack-head">
                     <span class="attack-name">${esc(a.name)}${a.twoHanded ? " (2 mãos)" : ""}</span>
-                    <span class="attack-hit">${esc(a.hitFormatted)}</span>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      ${
+                        a.versatile
+                          ? `<span class="equip-toggle ${a.twoHanded ? "equipped" : ""}" data-toggle-hands="${esc(a.id)}" role="button" tabindex="0">${a.twoHanded ? "2 mãos" : "1 mão"}</span>`
+                          : ""
+                      }
+                      <span class="attack-hit">${esc(a.hitFormatted)}</span>
+                    </div>
                   </div>
                   <div class="attack-nums">
                     <span>Dano: <strong>${esc(a.damageFormatted)}</strong></span>
@@ -856,6 +867,37 @@
       btn.addEventListener("click", () => {
         const id = btn.dataset.atkCond;
         cs.conditions[id] = !cs.conditions[id];
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-toggle-hands]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!cs.lastOffHand) cs.lastOffHand = {};
+        const weaponId = btn.dataset.toggleHands;
+        const equippedOffHand = (c.equipment || []).find(
+          (item) => item.slot === "off-hand" && window.calc4E && window.calc4E.isItemEquipped(item, cs.equipped)
+        );
+        if (equippedOffHand) {
+          const oid = equippedOffHand.id || equippedOffHand.name;
+          cs.lastOffHand[weaponId] = oid;
+          cs.equipped[oid] = false;
+          showToast("Empunhadura: 2 mãos (+1 dano Versatile)");
+        } else {
+          const prevId = cs.lastOffHand[weaponId];
+          const restore =
+            (prevId && (c.equipment || []).find((i) => (i.id || i.name) === prevId && i.slot === "off-hand")) ||
+            (c.equipment || []).find((i) => i.slot === "off-hand");
+          if (restore) {
+            const rid = restore.id || restore.name;
+            cs.equipped[rid] = true;
+            showToast(`Empunhadura: 1 mão (${restore.name})`);
+          } else {
+            return showToast("Nenhum item off-hand para equipar");
+          }
+        }
         saveState();
         render();
       });
