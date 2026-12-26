@@ -602,18 +602,21 @@
     };
   }
 
-  function collectMatchingOriginBonuses(character, targets, weapon, activeConditions, equippedState) {
+  function collectMatchingOriginBonuses(character, targets, context, activeConditions, equippedState) {
     const equippedKinds = getEquippedKinds(character, equippedState);
     const targetSet = new Set(targets.map((t) => String(t).toLowerCase()));
-    const wg = weapon && weapon.weaponGroup ? String(weapon.weaponGroup).toLowerCase() : "";
+    const wg = context && context.weaponGroup ? String(context.weaponGroup).toLowerCase() : "";
+    const ig = context && context.implementGroup ? String(context.implementGroup).toLowerCase() : "";
+    const kwSet = new Set(((context && context.keywords) || []).map((k) => String(k).toLowerCase()));
     const out = [];
 
     const checkList = (sourceName, list, requireEquipped, isEquipped) => {
       for (const b of list || []) {
         const t = String(b.target || "").toLowerCase();
         if (!targetSet.has(t)) continue;
-        if (Array.isArray(b.weaponGroups) && wg && !b.weaponGroups.map((g) => g.toLowerCase()).includes(wg)) continue;
-        if (Array.isArray(b.weaponGroups) && !wg) continue;
+        if (Array.isArray(b.weaponGroups) && (!wg || !b.weaponGroups.map((g) => g.toLowerCase()).includes(wg))) continue;
+        if (Array.isArray(b.implementGroups) && (!ig || !b.implementGroups.map((g) => g.toLowerCase()).includes(ig))) continue;
+        if (b.requiredKeyword && !kwSet.has(String(b.requiredKeyword).toLowerCase())) continue;
         if (!bonusAppliesNow(b, activeConditions, equippedKinds, !requireEquipped || isEquipped || Boolean(b.ignoreEquipped))) continue;
         out.push({
           id: `${sourceName}-${t}-${b.type || "bonus"}-${b.condition || "static"}`,
@@ -757,6 +760,133 @@
     return weapons.map((w) => computeBasicAttack(character, w, activeConditions, equippedState));
   }
 
+  function computePowerAttack(character, atk, activeConditions, equippedState) {
+    const kind = atk.kind === "implement" ? "implement" : "weapon";
+    const attackType = atk.attackType || (kind === "implement" ? "ranged" : "melee");
+    const abilityKey = String(atk.ability || (attackType === "ranged" ? "DEX" : "STR")).toUpperCase();
+    const abilityMod = getAbilityMod(character, abilityKey);
+
+    const equipped = getEquippedItems(character, equippedState);
+    const weapon = kind === "weapon" ? equipped.find((i) => i.kind === "weapon" && i.slot === "main-hand") || equipped.find((i) => i.kind === "weapon") : null;
+    const implement = kind === "implement" ? equipped.find((i) => i.isImplement === true) : null;
+    const gear = kind === "weapon" ? weapon : implement;
+
+    const enh = gear ? Number(gear.enhancement || 0) : 0;
+    const prof = kind === "weapon" && weapon ? Number(weapon.proficiencyBonus || 0) : 0;
+    const context = {
+      weaponGroup: weapon ? weapon.weaponGroup : "",
+      implementGroup: implement ? implement.implementGroup : "",
+      keywords: atk.keywords || []
+    };
+
+    const hitTargets = ["attack", `attack:${attackType}`, `attack:${kind}`];
+    const dmgTargets = ["damage", `damage:${attackType}`, `damage:${kind}`];
+
+    // Attack roll
+    const hitEntries = [
+      { id: "half-level", label: "Metade do nível", type: "untyped", computed: "halfLevel", source: "Level" },
+      { id: "ability", label: abilityKey, type: "untyped", value: abilityMod, source: abilityKey }
+    ];
+    if (prof !== 0) {
+      hitEntries.push({ id: "prof", label: `Proficiência (${weapon.name})`, type: "proficiency", value: prof, source: weapon.name });
+    }
+    if (enh !== 0) {
+      hitEntries.push({ id: "enh", label: `Enhancement (${gear.name})`, type: "enhancement", value: enh, source: gear.name });
+    }
+    hitEntries.push(...collectMatchingOriginBonuses(character, hitTargets, context, activeConditions, equippedState));
+
+    const equippedArmor = equipped.find((i) => i.slot === "armor");
+    if (equippedArmor && !hasArmorProficiency(character, equippedArmor)) {
+      hitEntries.push({
+        id: "armor-nonprof",
+        label: `Sem proficiência: ${equippedArmor.name}`,
+        source: "Armor Proficiency",
+        type: "untyped",
+        value: -2
+      });
+    }
+
+    const hitCalc = resolveBonuses(0, hitEntries, character);
+
+    // Damage roll
+    let damageDice = "";
+    let diceCount = 0;
+    let diceSides = 0;
+    let isTwoHanded = false;
+    let dmgCalc = null;
+    let damageFormatted = "—";
+    let critFormatted = "—";
+    let critDice = "";
+    let critBase = 0;
+
+    if (!atk.noDamage) {
+      if (kind === "weapon" && typeof atk.weaponDiceCount === "number") {
+        if (atk.weaponDiceCount > 0 && weapon && weapon.damageDice) {
+          const wd = parseDice(weapon.damageDice);
+          diceCount = wd.count * atk.weaponDiceCount;
+          diceSides = wd.sides;
+          damageDice = `${diceCount}d${diceSides}`;
+        }
+      } else if (atk.damageDice) {
+        const pd = parseDice(atk.damageDice);
+        diceCount = pd.count;
+        diceSides = pd.sides;
+        damageDice = atk.damageDice;
+      }
+
+      const dmgEntries = [
+        { id: "ability", label: abilityKey, type: "untyped", value: abilityMod, source: abilityKey }
+      ];
+      if (enh !== 0) {
+        dmgEntries.push({ id: "enh", label: `Enhancement (${gear.name})`, type: "enhancement", value: enh, source: gear.name });
+      }
+      const offHandEquipped = equipped.some((i) => i.slot === "off-hand");
+      if (kind === "weapon" && weapon && weapon.versatile && !offHandEquipped && diceCount > 0) {
+        isTwoHanded = true;
+        dmgEntries.push({ id: "versatile", label: "Versatile (2 mãos)", type: "untyped", value: 1, source: weapon.name });
+      }
+      dmgEntries.push(...collectMatchingOriginBonuses(character, dmgTargets, context, activeConditions, equippedState));
+
+      dmgCalc = resolveBonuses(0, dmgEntries, character);
+      if (damageDice) {
+        damageFormatted = dmgCalc.total >= 0 ? `${damageDice}+${dmgCalc.total}` : `${damageDice}${dmgCalc.total}`;
+      } else {
+        damageFormatted = String(dmgCalc.total);
+      }
+
+      critBase = diceCount * diceSides + dmgCalc.total;
+      critDice = enh > 0 ? `${enh}d6` : "";
+      critFormatted = critDice ? `${critDice} + MAX (${critBase})` : `MAX (${critBase})`;
+    }
+
+    return {
+      name: atk.name,
+      kind,
+      attackType,
+      ability: abilityKey,
+      defense: atk.defense || "",
+      gearName: gear ? gear.name : (kind === "implement" ? "Sem implemento equipado" : "Sem arma equipada"),
+      keywords: atk.keywords || [],
+      noDamage: Boolean(atk.noDamage),
+      hit: hitCalc,
+      hitFormatted: hitCalc.total >= 0 ? `+${hitCalc.total}` : String(hitCalc.total),
+      damageDice,
+      damage: dmgCalc,
+      damageFormatted,
+      critBase,
+      critDice,
+      critFormatted,
+      twoHanded: isTwoHanded,
+      extras: atk.extras || ""
+    };
+  }
+
+  function computePowerAttacks(character, activeConditions, equippedState) {
+    return (character.powerAttacks || [])
+      .filter((a) => a && a.kind)
+      .map((a) => computePowerAttack(character, a, activeConditions, equippedState));
+  }
+
   window.calc4E = {
     SLOT_LABELS,
     getAbilityMod,
@@ -774,6 +904,8 @@
     computeSkill,
     computeAllSkills,
     computeBasicAttack,
-    computeBasicAttacks
+    computeBasicAttacks,
+    computePowerAttack,
+    computePowerAttacks
   };
 })();

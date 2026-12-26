@@ -150,83 +150,91 @@
   "powerAttacks": [
     {
       "name": "Staggering Note [I]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "9",
-      "damageBreakdown": "",
-      "crit": "3d6+MAX (9)",
+      "kind": "implement",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Will",
       "extras": "Push the target 3 squares; As a free action, an ally of your choice can make a melee basic attack against the target before, after, or during this forced movement."
     },
     {
       "name": "Vicious Mockery [I]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "1d6+10",
-      "damageBreakdown": "",
-      "crit": "3d6+MAX (16)",
+      "kind": "implement",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Will",
+      "damageDice": "1d6",
+      "keywords": [
+        "Psychic"
+      ],
       "extras": "Target takes a –2 penalty to attack rolls until EONT. Target takes a -2 penalty no next attack roll. Both penalties are untyped = THEY STACK"
     },
     {
       "name": "Jynx Shot [W]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "2d12+6",
-      "damageBreakdown": "",
-      "crit": "MAX (30)",
+      "kind": "weapon",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "AC",
+      "weaponDiceCount": 1,
       "extras": "First time the target misses with an attack before EONT, it falls prone."
     },
     {
       "name": "Blunder [I]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "1d6+9",
-      "damageBreakdown": "",
-      "crit": "3d6+MAX (15)",
+      "kind": "implement",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Will",
+      "damageDice": "1d6",
       "extras": "Slide the target 3 squares; During the slide, you or one of your allies can make a melee basic attack against the target as a free action, with a +4 (INT+1) power bonus to the attack roll."
     },
     {
       "name": "Rhyme of the Blood-Seeking Blade [W]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "2d12+6",
-      "damageBreakdown": "",
-      "crit": "MAX (30)",
+      "kind": "weapon",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Reflex",
+      "weaponDiceCount": 1,
       "extras": "The target takes a –4 penalty to all defenses against the triggering ally’s attack."
     },
     {
       "name": "Timeless Trek in Mithrendain [I]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "2d8+10",
-      "damageBreakdown": "",
-      "crit": "3d6+MAX (26)",
+      "kind": "implement",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Will",
+      "damageDice": "2d8",
+      "keywords": [
+        "Psychic"
+      ],
       "extras": "Target is removed from play (Save ends); Target takes a -2 penalty no next attack roll."
     },
     {
       "name": "Counterpoint [I]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "2d8+9",
-      "damageBreakdown": "",
-      "crit": "3d6+MAX (25)",
+      "kind": "implement",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Will",
+      "damageDice": "2d8",
       "extras": "Miss half; Whenever target misses an attack, it provokes OA from you and your allies (Save ends);"
     },
     {
       "name": "Song of Queen’s Protection [I]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "2d10+10",
-      "damageBreakdown": "",
-      "crit": "3d6+MAX (30)",
+      "kind": "implement",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Will",
+      "damageDice": "2d10",
+      "keywords": [
+        "Psychic"
+      ],
       "extras": "Until EONT any ally within 10 squares of you gains Concealment until the end of his next turn; Target takes a -2 penalty no next attack roll."
     },
     {
       "name": "Whispers of the Dream King [I]",
-      "attack": "+19",
-      "attackBreakdown": "",
-      "damage": "—",
-      "damageBreakdown": "",
-      "crit": "—",
+      "kind": "implement",
+      "attackType": "ranged",
+      "ability": "CHA",
+      "defense": "Fortitude",
+      "noDamage": true,
       "extras": "Hit: The target becomes unconscious (save ends). When the target takes damage, it can make a saving throw against this effect. Miss: The target becomes dazed (save ends). Aftereffect (Hit or Miss): Each ally within 3 squares of the target can teleport to a square adjacent to the target as a free action."
     }
   ],
@@ -865,11 +873,28 @@
       "equipped": true,
       "enhancement": 3,
       "bonuses": [
-        { "target": "speed", "type": "power", "value": 2, "condition": "war-drums", "conditionLabel": "War Drums", "ignoreEquipped": true }
+        {
+          "target": "speed",
+          "type": "power",
+          "value": 2,
+          "condition": "war-drums",
+          "conditionLabel": "War Drums",
+          "ignoreEquipped": true
+        }
       ],
       "notes": [
-        { "target": "speed", "condition": "war-drums", "ignoreEquipped": true, "text": "Movimento forçado pode aumentar ou diminuir em 1 square (Rhytmic War Drums)." },
-        { "target": "sheet", "condition": "war-drums", "ignoreEquipped": true, "text": "War Drums: +2 speed e movimento forçado ±1 square." }
+        {
+          "target": "speed",
+          "condition": "war-drums",
+          "ignoreEquipped": true,
+          "text": "Movimento forçado pode aumentar ou diminuir em 1 square (Rhytmic War Drums)."
+        },
+        {
+          "target": "sheet",
+          "condition": "war-drums",
+          "ignoreEquipped": true,
+          "text": "War Drums: +2 speed e movimento forçado ±1 square."
+        }
       ],
       "tag": "Daily",
       "extras": "Bardic Implement (permite o uso de Bard e Bard Paragon Powers com o implemento); Power (Standard Action, durante um rest: você e aliados em 20 squares ganham +2 power bonus em speed e podem aumentar/diminuir movimento forçado em 1 square até o fim do próximo rest).",
@@ -932,13 +957,13 @@
           "target": "skill:religion",
           "type": "item",
           "value": 2
+        },
+        {
+          "target": "attack",
+          "requiredKeyword": "psychic",
+          "type": "item",
+          "value": 1
         }
-      ],
-      "bonuses": [
-        { "target": "skill:arcana", "type": "item", "value": 2 },
-        { "target": "skill:history", "type": "item", "value": 2 },
-        { "target": "skill:nature", "type": "item", "value": 2 },
-        { "target": "skill:religion", "type": "item", "value": 2 }
       ],
       "tag": "Daily",
       "text": "Gain a +2 item bonus to knowledge or monster knowledge checks, and a +1 item bonus to attack rolls on powers that have the psychic keyword. No applicable targets"
@@ -1006,6 +1031,28 @@
     },
     {
       "name": "Battle Song Expertise",
+      "bonuses": [
+        {
+          "target": "attack:implement",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "target": "attack:weapon",
+          "type": "feat",
+          "computed": "tierFeat",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
       "text": ""
     },
     {
@@ -1020,9 +1067,6 @@
           "type": "feat",
           "value": 3
         }
-      ],
-      "bonuses": [
-        { "target": "skill:untrained", "type": "feat", "value": 3 }
       ],
       "text": ""
     },
@@ -1096,7 +1140,13 @@
     {
       "name": "Bardic Virtue",
       "bonuses": [
-        { "target": "attack", "type": "untyped", "value": 2, "condition": "virtue-cunning", "conditionLabel": "Virtue of Cunning (+2 hit)" }
+        {
+          "target": "attack",
+          "type": "untyped",
+          "value": 2,
+          "condition": "virtue-cunning",
+          "conditionLabel": "Virtue of Cunning (+2 hit)"
+        }
       ],
       "text": "Cunning - Once per round, when an enemy attack misses an ally within a number of squares of you equal to 8 (5+INT), you can slide that ally 2 squares as a free action, and an adjacent enemy to the vacated square (Advantage of Cunning; Improved Cunning). Judgment of the Summer Court: Whenever an enemy’s missed attack triggers your Virtue of Cunning class feature, you gain a +2 bonus to attack rolls against that enemy until the end of your next turn."
     },

@@ -832,21 +832,24 @@
       </section>
 
       <section class="card">
-        <div class="card-title">Power Attacks</div>
-        ${c.powerAttacks
+        <div class="card-title">
+          <span>Power Attacks${window.calc4E ? " ●" : ""}</span>
+          <span style="font-weight:500;text-transform:none">toque para detalhes</span>
+        </div>
+        ${(window.calc4E ? window.calc4E.computePowerAttacks(c, cs.conditions, cs.equipped) : [])
           .map(
-            (a) => `
-          <div class="attack-card">
+            (a, i) => `
+          <button class="attack-card" data-power-atk="${i}" type="button" style="width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer">
             <div class="attack-head">
-              <span class="attack-name">${esc(a.name)}</span>
-              <span class="attack-hit">${esc(a.attack)}</span>
+              <span class="attack-name">${esc(a.name)}${a.twoHanded ? " (2 mãos)" : ""}</span>
+              <span class="attack-hit">${esc(a.hitFormatted)}${a.defense ? ` <small style="font-weight:600;color:var(--text-muted)">vs ${esc(a.defense)}</small>` : ""}</span>
             </div>
             <div class="attack-nums">
-              <span>Dano: <strong>${esc(a.damage)}</strong></span>
-              <span>Crítico: <strong>${esc(a.crit)}</strong></span>
+              <span>Dano: <strong>${esc(a.damageFormatted)}</strong></span>
+              <span>Crítico: <strong>${esc(a.critFormatted)}</strong></span>
             </div>
             ${a.extras ? `<div class="attack-extra">${esc(a.extras)}</div>` : ""}
-          </div>`
+          </button>`
           )
           .join("")}
       </section>
@@ -925,6 +928,31 @@
           `Ataque Básico • ${atk.attackType === "ranged" ? "Ranged" : "Melee"}${atk.twoHanded ? " • 2 mãos" : ""}`,
           html
         );
+      });
+    });
+    document.querySelectorAll("[data-power-atk]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!window.calc4E) return;
+        const idx = Number(btn.dataset.powerAtk);
+        const atk = window.calc4E.computePowerAttacks(c, cs.conditions, cs.equipped)[idx];
+        if (!atk) return;
+        let html = `<div class="bd-section-label">Acerto (${esc(atk.hitFormatted)}${atk.defense ? ` vs ${esc(atk.defense)}` : ""})</div>`;
+        html += renderBreakdownHtml(atk.hit, { includeBase: false, signed: true, totalLabel: "Total Acerto" });
+        if (!atk.noDamage && atk.damage) {
+          html += `<div class="bd-section-label" style="margin-top:10px">Dano (${esc(atk.damageFormatted)})</div>`;
+          if (atk.damageDice) {
+            html += `<div class="bd-list"><div class="bd-row"><span class="bd-label">Dados do poder</span><span class="bd-val">${esc(atk.damageDice)}</span></div></div>`;
+          }
+          html += renderBreakdownHtml(atk.damage, { includeBase: false, signed: true, totalLabel: "Bônus fixo" });
+          html += `<div class="bd-section-label" style="margin-top:10px">Crítico</div>`;
+          html += `<div class="bd-note"><strong>${esc(atk.critFormatted)}</strong></div>`;
+        }
+        if (atk.extras) {
+          html += `<div class="bd-section-label" style="margin-top:10px">Extras</div>`;
+          html += `<div class="bd-note">${esc(atk.extras)}</div>`;
+        }
+        const sub = `${atk.kind === "implement" ? "Implement" : "Weapon"} • ${atk.gearName}${atk.keywords.length ? ` • ${atk.keywords.join(", ")}` : ""}`;
+        openModal(atk.name, sub, html);
       });
     });
   }
