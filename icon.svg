@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f131a"/>
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="#171d27" stroke="#7c5cff" stroke-width="14"/>
+  <polygon points="256,88 398,170 398,342 256,424 114,342 114,170" fill="none" stroke="#eef2f7" stroke-width="16" stroke-linejoin="round"/>
+  <text x="256" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="112" font-weight="800" fill="#eef2f7">4E</text>
+</svg>

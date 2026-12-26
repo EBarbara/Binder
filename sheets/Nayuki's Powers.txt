@@ -1,0 +1,137 @@
+Majestic Word - Bard Feature
+You utter words laden with preternatural inspiration, restoring your ally’s stamina and making wounds seem insignificant.
+Encounter (Special) ✦ Arcane, Healing
+Minor Action Close burst 10 (Level 11)
+Target: You or one ally in burst
+Effect: The target can spend a healing surge and regain additional hit points equal to 4d6 + 3 + 2x your Charisma modifier. (Level 16; The Queen's Grace; Healer's Brooch; Healer's Gloves)
+You also slide the target 2 squares. (Battle Song Expertise)
+The target also gains temporary hit points equal to your Charisma modifier. (Improved Majestic Word)
+Special: You can use this power three times per encounter, but only once per round. (Level 16)
+
+Words of Friendship - Bard Feature
+You infuse your words with arcane power, transforming even the simplest speech into compelling oratory.
+Encounter ✦ Arcane
+Minor Action Personal
+Effect: You gain a +5 power bonus to the next Diplomacy check you make before the end of your next turn.
+
+Staggering Note - Bard Attack 1
+The sharp sound you create causes your opponent to recoil clumsily.
+At-Will ✦ Arcane, Implement, Thunder
+Standard Action Ranged 10
+Target: One creature
+Attack: Charisma vs. Will
+Hit: Charisma modifier thunder damage, and you push the target 3 squares. As a free action, an ally of your choice can make a melee basic attack against the target before, after, or during this forced movement. (Battle Song Expertise)
+
+Vicious Mockery - Bard Attack 1
+You unleash a string of insults at your foe, weaving them with bardic magic to send the creature into a blind rage.
+At-Will ✦ Arcane, Charm, Implement, Psychic
+Standard Action Ranged 10
+Target: One creature
+Attack: Charisma vs. Will
+Hit: 1d6 + Charisma modifier psychic damage, and the target takes a –2 penalty to attack rolls until the end of your next turn. Target also suffers -2 penalty on next attack roll. (Psychic Lock)
+
+Jinx Shot - Bard Attack 1
+Your expert shot renders your foe unaccountably clumsy.
+At-Will ✦ Arcane, Weapon
+Standard Action Ranged weapon
+Target: One creature
+Attack: Charisma vs. AC
+Hit: 1[W] + Charisma modifier damage. The first time the target misses with an attack before the end of your next turn, it falls prone.
+
+Blunder - Bard Attack 1
+You fog your foe’s mind, causing it to stumble past your allies.
+Encounter ✦ Arcane, Charm, Implement
+Standard Action Ranged 5
+Target: One creature
+Attack: Charisma vs. Will
+Hit: 1d6 + Charisma modifier damage, and you slide the target 3 squares. During the slide, you or one of your allies can make a melee basic attack against the target as a free action, with a INT modifier +1 power bonus to the attack roll. (Virtue of Cunning; Battle Song Expertise)
+	
+Moment of Escape - Bard Utility 2
+You distract your enemies with a quick refrain, giving your embattled ally a chance to get away.
+Encounter ✦ Arcane
+Move Action Ranged 10
+Target: One ally
+Effect: You slide the target 5 squares. (Battle Song Expertise)
+
+Rhyme of the Blood-Seeking Blade - Bard Attack 3
+You swiftly loose a shot while chanting of sundered metal, and your foe’s armor no longer withstands your friend’s strike.
+Encounter ✦ Arcane, Weapon
+Immediate Interrupt Ranged weapon
+Trigger: An ally misses with a melee attack
+Target: The target of the triggering ally’s attack
+Attack: Charisma vs. Reflex
+Hit: 1[W] + Charisma modifier damage. The target takes a –4 penalty to all defenses against the triggering ally’s attack.
+
+Timeless Trek in Mithrendain - Bard Attack 5
+You tear your foe away from the world and send it on a journey like that of Dourlion, who spent untold days in the timeless Autumn City of the eladrin.
+Daily ✦ Arcane, Implement, Psychic, Teleportation
+Standard Action Ranged 5
+Target: One creature
+Attack: Charisma vs. Will
+Hit: 2d8 + Charisma modifier psychic damage. 
+Effect: The target is banished to the Feywild (save ends). While banished, it is removed from play. When the effect ends, the target reappears in the space it last occupied or in the nearest unoccupied space of its choice. Target also suffers -2 penalty on next attack roll. (Psychic Lock)
+
+Revitalizing Incantation - Bard Utility 6
+You whisper a few phrases in a secret language, urging your ally’s body to mend itself.
+Encounter ✦ Arcane, Healing
+Minor Action Ranged 5
+Target: You or one ally
+Effect: The target can spend a healing surge and regain additional hit points equal to 1d6 + 3 + your Charisma modifier. Additionally, the target gains temporary hit points equal to his or her healing surge value. (The Queen's Grace; Healer's Brooch; Healer's Gloves)
+
+Counterpoint - Bard Attack 9
+Your song mimics the beat of your foe’s attacks, so that your allies match them strike for strike.
+Daily ✦ Arcane, Implement
+Standard Action Ranged 10
+Target: One creature
+Attack: Charisma vs. Will
+Hit: 2d8 + Charisma modifier damage.
+Miss: Half damage.
+Effect: Whenever the target misses with an attack, it provokes opportunity attacks from you and your allies (save ends).
+
+Illusory Erasure - Bard Utility 10
+Your magic song makes an ally abruptly disappear, giving him or her a chance to sneak up on foes.
+Encounter ✦ Arcane, Illusion
+Minor Action Ranged 10
+Target: One ally
+Effect: The target becomes invisible until the end of your next turn, and you slide the target 3 squares. (Battle Song Expertise)
+
+Song of the Queen’s Protection - Summer Rhymer Attack 11
+You sing a melody of eldritch quality that assaults your foe’s senses while causing wisps of light to blur the outlines of your allies.
+Encounter ✦ Arcane, Implement, Psychic
+Standard Action Ranged 10
+Target: One creature
+Attack: Charisma vs. Will
+Hit: 2d10 + Charisma modifier psychic damage, and until the end of your next turn, any ally within 10 squares of you gains concealment until the end of his or her next turn. Target also suffers -2 penalty on next attack roll. (Psychic Lock)
+
+Song of Spiral Paths - Summer Rhymer Utility 12
+This song weaves qualities of the Feywild into the air, causing space to bend around you and your allies.
+Daily ✦ Arcane, Teleportation, Zone
+Minor Action Close burst 10
+Effect: The burst creates a zone of fey magic that lasts until the end of your next turn. While within the zone, you and any ally can teleport 2 squares as a move action.
+Sustain Minor: The zone persists.
+
+Dimensional Step - Bard Attack 13
+You warp the fabric of the world around you, transporting you and your ally instantaneously into positions from which your comrade can strike.
+Encounter ✦ Arcane, Teleportation
+No Action Close burst 5
+Trigger: You hit an enemy within 5 squares of you with a basic attack using a weapon.
+Effect: The attack deals 1[W] extra damage to the enemy you hit, and you and one ally in the burst can teleport to squares adjacent to that enemy. The ally can then make a basic attack against the enemy as a free action.
+
+Whispers of the Dream King - Bard Attack 15
+Your friend takes on the role of the archfey Dream King as you retell a folktale in which a mortal protected the king and was repaid in kind.
+Daily ✦ Arcane, Charm, Implement, Sleep, Teleportation
+Standard Action Ranged 5
+Target: One creature
+Attack: Charisma vs. Fortitude
+Hit: The target becomes unconscious (save ends). When the target takes damage, it can make a saving throw against this effect.
+	Aftereffect: Each ally within 3 squares of the target can teleport to a square adjacent to the target as a free action.
+Miss: The target becomes dazed (save ends).
+	Aftereffect: Each ally within 3 squares of the target can teleport to a square adjacent to the target as a free action.
+	
+Song of Sublime Snowfall - Bard Utility 16
+Your song causes gleaming white motes to fall from above, healing your allies and pulling at your foes as they try to move in the area.
+Daily ✦ Arcane, Healing, Zone
+Standard Action Area burst 2 within 10 squares
+Target: Each ally in burst
+Effect: Each target regains hit points equal to 3 + 2x your Charisma modifier. The burst creates a zone of difficult terrain for enemies that lasts until the end of your next turn. This difficult terrain also affects flying enemies. (The Queen's Grace; Healer's Brooch)
+Sustain Minor: The zone persists, and each target within the zone regains hit points equal to 3 + 2x your Charisma modifier. (The Queen's Grace; Healer's Brooch)

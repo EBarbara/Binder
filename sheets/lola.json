@@ -1,0 +1,1195 @@
+{
+  "id": "lola",
+  "name": "Lola",
+  "alias": "Louisa",
+  "subtitle": "Level 15 Shardmind • Hybrid (Battlemind/Warlock)",
+  "level": 15,
+  "race": "Shardmind",
+  "size": "Medium",
+  "gender": "female",
+  "alignment": "Unaligned/Chaotic Neutral",
+  "className": "Hybrid (Battlemind/Warlock)",
+  "paragonPath": "Shard Disciple",
+  "epicDestiny": "???",
+  "accent": "#7c5cff",
+  "stats": {
+    "maxHp": 105,
+    "bloodied": 52,
+    "surgeValue": 26,
+    "maxSurges": 13,
+    "maxPowerPoints": 8,
+    "resistances": "Psychic Resistance 10 • Crystalline Mind: You have resist 10 psychic.",
+    "speed": "5 squares",
+    "vision": "Normal",
+    "passivePerception": 20,
+    "passiveInsight": 23,
+    "initiative": "+12",
+    "initiativeNote": "7 1 4"
+  },
+  "abilities": [
+    {
+      "key": "STR",
+      "score": 11,
+      "mod": "+0"
+    },
+    {
+      "key": "CON",
+      "score": 22,
+      "mod": "+6"
+    },
+    {
+      "key": "DEX",
+      "score": 12,
+      "mod": "+1"
+    },
+    {
+      "key": "INT",
+      "score": 16,
+      "mod": "+3"
+    },
+    {
+      "key": "WIS",
+      "score": 12,
+      "mod": "+1"
+    },
+    {
+      "key": "CHA",
+      "score": 15,
+      "mod": "+2"
+    }
+  ],
+  "calculations": {
+    "conditions": [
+      {
+        "id": "shifted",
+        "label": "Shift (EONT)",
+        "type": "item",
+        "value": 1,
+        "source": "Boots of the Fencing Master",
+        "appliesTo": ["ac", "reflex"],
+        "default": false
+      },
+      {
+        "id": "teleported",
+        "label": "Teleporte (EONT)",
+        "type": "untyped",
+        "value": 2,
+        "source": "Cloak of Translocation",
+        "appliesTo": ["ac", "reflex"],
+        "default": false
+      },
+      {
+        "id": "holding-rod",
+        "label": "Rod equipado",
+        "type": "shield",
+        "value": 1,
+        "source": "Rod Expertise",
+        "appliesTo": ["ac", "reflex"],
+        "default": false
+      }
+    ],
+    "ac": {
+      "base": 10,
+      "bonuses": [
+        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
+        { "id": "armor-base", "label": "Dilatory Scale Armor", "type": "armor", "value": 7, "source": "Dilatory Scale Armor +3" },
+        { "id": "armor-enh", "label": "Dilatory Scale Armor", "type": "enhancement", "value": 3, "source": "Dilatory Scale Armor +3" }
+      ]
+    },
+    "fortitude": {
+      "base": 10,
+      "bonuses": [
+        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
+        { "id": "ability", "label": "STR/CON", "type": "untyped", "computed": "bestAbility", "abilities": ["STR", "CON"], "source": "Ability Mod" },
+        { "id": "neck-enh", "label": "Cloak of Translocation", "type": "enhancement", "value": 3, "source": "Cloak of Translocation +3" },
+        { "id": "improved-defenses", "label": "Improved Defenses", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3], "source": "Improved Defenses" },
+        { "id": "diamond-cincture", "label": "Diamond Cincture", "type": "item", "value": 1, "source": "Diamond Cincture" }
+      ]
+    },
+    "reflex": {
+      "base": 10,
+      "bonuses": [
+        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
+        { "id": "ability", "label": "DEX/INT", "type": "untyped", "computed": "bestAbility", "abilities": ["DEX", "INT"], "source": "Ability Mod" },
+        { "id": "class-warlock", "label": "Hybrid Warlock", "type": "class", "value": 1, "source": "Hybrid Warlock" },
+        { "id": "neck-enh", "label": "Cloak of Translocation", "type": "enhancement", "value": 3, "source": "Cloak of Translocation +3" },
+        { "id": "improved-defenses", "label": "Improved Defenses", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3], "source": "Improved Defenses" }
+      ]
+    },
+    "will": {
+      "base": 10,
+      "bonuses": [
+        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
+        { "id": "ability", "label": "WIS/CHA", "type": "untyped", "computed": "bestAbility", "abilities": ["WIS", "CHA"], "source": "Ability Mod" },
+        { "id": "class-battlemind", "label": "Hybrid Battlemind", "type": "class", "value": 1, "source": "Hybrid Battlemind" },
+        { "id": "neck-enh", "label": "Cloak of Translocation", "type": "enhancement", "value": 3, "source": "Cloak of Translocation +3" },
+        { "id": "improved-defenses", "label": "Improved Defenses", "type": "feat", "computed": "tierFeat", "values": [1, 2, 3], "source": "Improved Defenses" },
+        { "id": "superior-will", "label": "Superior Will", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4], "source": "Superior Will" }
+      ]
+    }
+  },
+  "defenses": [
+    {
+      "name": "AC",
+      "total": 27,
+      "breakdown": "10 + 7 + 7 + 3",
+      "note": "+1 Item until EONT when shifts; +2 Item until EONT when teleports; +1 Shield when holding a rod;"
+    },
+    {
+      "name": "Fortitude",
+      "total": 29,
+      "breakdown": "10 + 7 + 6 + 3 + 2 + 1",
+      "note": ""
+    },
+    {
+      "name": "Reflex",
+      "total": 26,
+      "breakdown": "10 + 7 + 3 + 1 + 3 + 2",
+      "note": "+1 Item until EONT when shifts; +2 Item until EONT when teleports; +1 Shield when holding a rod;"
+    },
+    {
+      "name": "Will",
+      "total": 26,
+      "breakdown": "10 + 7 + 2 + 1 + 3 + 3",
+      "note": ""
+    }
+  ],
+  "proficiencies": {
+    "weapons": "Simple melee, military melee, simple ranged",
+    "armor": "Cloth, leather, hide armor, chainmail, scale armor, light shields, and heavy shields.",
+    "implements": "Rods, wands HL\tDEX\tFEAT Initiative\t12\t= \t7\t1\t4"
+  },
+  "triggers": [
+    {
+      "when": "An adjacent enemy marked by you deals damage to your ally with an attack that doesn’t include you as a target",
+      "power": "Mind Spike"
+    },
+    {
+      "when": "An enemy hits or misses you with an attack for the first time during an encounter",
+      "power": "Persistent Harrier"
+    },
+    {
+      "when": "An attack hits or misses you.",
+      "power": "Dilatory Armor"
+    },
+    {
+      "when": "An enemy within 5 squares of you targets an ally with an attack",
+      "power": "Lightning Rush"
+    },
+    {
+      "when": "An enemy inside Shattered Time zone makes an attack that doesn't includes you as a target",
+      "power": "Shattered Time secondary"
+    },
+    {
+      "when": "You drop to 0 hit points or fewer",
+      "power": "Recrystallize"
+    }
+  ],
+  "basicAttacks": [
+    {
+      "name": "Withering Warhammer",
+      "attack": "+20",
+      "attackBreakdown": "7 + 6 + 2 + 3 + 2",
+      "damage": "1d10+11",
+      "damageBreakdown": "1d10 + 6 + 3 + 2",
+      "crit": "3d6+MAX (21)",
+      "extras": "Versatile: +1 Dmg if held with both hands; Each time you hit with this weapon in melee, your target takes a cumulative –1 penalty to AC (Save ends whole penalty)."
+    }
+  ],
+  "powerAttacks": [
+    {
+      "name": "Persistent Harrier [W]",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "1d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (21)",
+      "extras": ""
+    },
+    {
+      "name": "Eldritch Strike [W]",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "1d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (21)",
+      "extras": "Can be used as basic attack; +2d6 psychic damage on Cursed opponents; Slide the target 2 square;"
+    },
+    {
+      "name": "Lightning Rush [W]",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "1d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (21)",
+      "extras": "Loses the standard action next turn;"
+    },
+    {
+      "name": "Lightning Rush [W] Augment 1",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "1d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (21)",
+      "extras": "Loses the standard action next turn; Target takes -2 (CHA) penalty to the triggering attack;"
+    },
+    {
+      "name": "Lightning Rush [W] Augment 2",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "2d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (31)",
+      "extras": "Becomes the target of the triggering attack; DOESN'T lose the standard action next turn;"
+    },
+    {
+      "name": "Intellect Snap [W]",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (11)",
+      "extras": "Target is dazed until SONT;"
+    },
+    {
+      "name": "Intellect Snap [W] Augment 1",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (11)",
+      "extras": "Target is dazed until SONT; Remove daze condition and all Marks from you;"
+    },
+    {
+      "name": "Intellect Snap [W] Augment 4",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "2d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (31)",
+      "extras": "Target is dazed until SONT; You or one ally within 5 squares can save against daze or stun."
+    },
+    {
+      "name": "Frigid Darkness [I]",
+      "attack": "+18",
+      "attackBreakdown": "",
+      "damage": "2d8+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (27)",
+      "extras": "Target grants combat advantage to you and your allies until EONT; Target takes -3 (INT) penalty to AC until EONT;"
+    },
+    {
+      "name": "Tyrannical Threat [I]",
+      "attack": "+18",
+      "attackBreakdown": "",
+      "damage": "1d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (21)",
+      "extras": "Miss half; Target gets Warlock's Curse if hit; Enemies cursed by you take 3 (INT) Psychic Damage if attacks you until EOE;"
+    },
+    {
+      "name": "Shattered Time [W]",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "2d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (31)",
+      "extras": "Close Burst 2 Zone until EONT - Sustain minor;"
+    },
+    {
+      "name": "Shattered Time sec.[W]",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "1d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (21)",
+      "extras": "Target is Marked until EONT;"
+    },
+    {
+      "name": "Irruption of the Living Gate [I]",
+      "attack": "+15",
+      "attackBreakdown": "",
+      "damage": "2d10+8",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (28)",
+      "extras": "Area is difficult terrain Zone until EONT;"
+    },
+    {
+      "name": "Irruption of the Living Gate [I] Augment 2",
+      "attack": "+15",
+      "attackBreakdown": "",
+      "damage": "2d10+8",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (28)",
+      "extras": "Area is difficult terrain Zone until EONT; Can teleport to a square inside the Zone as a move action;"
+    },
+    {
+      "name": "Aspect of the Desert Storm [W]",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "2d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (31)",
+      "extras": "Miss half; push the target 6 squares and knock it prone; You and the target teleport, swapping positions. If you teleport, you then make a secondary attack that is a close burst 1."
+    },
+    {
+      "name": "Aspect of the Desert Storm sec.[W]",
+      "attack": "+20",
+      "attackBreakdown": "",
+      "damage": "2d10+11",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (31)",
+      "extras": "Target is dazed until EONT;"
+    }
+  ],
+  "powers": [
+    {
+      "id": "shard-swarm",
+      "name": "Shard Swarm",
+      "source": "Shardmind Racial Power",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 2,
+      "keywords": [
+        "Teleportation"
+      ],
+      "action": "Move Action",
+      "range": "Close burst 2 (Perfect Shard Swarm)",
+      "quickAttack": "",
+      "flavor": "You loosen your mental grip on your physical form, distracting your foes with a swarm of shards. You then re-form elsewhere.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "Each enemy in burst"
+        },
+        {
+          "label": "Effect",
+          "text": "Each target grants combat advantage to you until the end of your next turn. You then teleport your speed. (Perfect Shard Swarm)"
+        },
+        {
+          "label": "Obs.",
+          "text": "Can be used twice per encounter (Constant Swarm)"
+        }
+      ]
+    },
+    {
+      "id": "battleminds-demand",
+      "name": "Battlemind’s Demand",
+      "source": "Battlemind Feature",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Augmentable",
+        "Psionic"
+      ],
+      "action": "Minor Action",
+      "range": "Close burst 3",
+      "quickAttack": "",
+      "flavor": "You draw your foe’s concentration, taunting the foe to strike at you.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature in burst"
+        },
+        {
+          "label": "Effect",
+          "text": "You mark the target until you use this power again or until the end of the encounter."
+        }
+      ],
+      "augments": [
+        {
+          "cost": 1,
+          "text": "Target: One or two creatures in burst"
+        }
+      ]
+    },
+    {
+      "id": "mind-spike",
+      "name": "Mind Spike",
+      "source": "Battlemind Feature",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Force",
+        "Psionic",
+        "Psychic"
+      ],
+      "action": "Immediate Reaction",
+      "range": "Melee 1",
+      "quickAttack": "",
+      "flavor": "You force your enemy to feel the pain that it inflicts on your friend.",
+      "lines": [
+        {
+          "label": "Trigger",
+          "text": "An adjacent enemy marked by you deals damage to your ally with an attack that doesn’t include you as a target"
+        },
+        {
+          "label": "Target",
+          "text": "The triggering enemy"
+        },
+        {
+          "label": "Effect",
+          "text": "The target takes force and psychic damage equal to the damage that its attack dealt to your ally."
+        }
+      ]
+    },
+    {
+      "id": "persistent-harrier",
+      "name": "Persistent Harrier",
+      "source": "Battlemind Feature",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Psionic",
+        "Teleportation",
+        "Weapon"
+      ],
+      "action": "Immediate Reaction",
+      "range": "Melee weapon",
+      "quickAttack": "+20 vs AC • 1d10+11",
+      "flavor": "You slip the bonds of space to strike back at even a distant opponent.",
+      "lines": [
+        {
+          "label": "Trigger",
+          "text": "An enemy hits or misses you with an attack for the first time during an encounter"
+        },
+        {
+          "label": "Target",
+          "text": "The triggering enemy"
+        },
+        {
+          "label": "Special",
+          "text": "You can attack the target with this melee attack even if the target is outside your melee reach."
+        },
+        {
+          "label": "Attack",
+          "text": "Constitution vs. AC"
+        },
+        {
+          "label": "Hit",
+          "text": "1[W] + Constitution modifier damage, and you teleport to a square adjacent to the enemy."
+        }
+      ]
+    },
+    {
+      "id": "eldritch-strike",
+      "name": "Eldritch Strike",
+      "source": "Warlock Attack 1",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Arcane",
+        "Weapon"
+      ],
+      "action": "Standard action",
+      "range": "Melee weapon",
+      "quickAttack": "+20 vs AC • 1d10+11",
+      "flavor": "The dire power of your attack drives your enemy before you.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Con vs. AC"
+        },
+        {
+          "label": "Hit",
+          "text": "1[W] + Constitution modifier, and you slide the target 1 square."
+        },
+        {
+          "label": "Special",
+          "text": "When you take this power, you determine whether you use Charisma or Constitution for the power's attack roll and damage roll. This choice remains throughout the character's life. This power counts as a melee basic attack. You can choose this power instead of eldritch blast as the power associated with your Eldritch Blast class feature."
+        }
+      ]
+    },
+    {
+      "id": "ethereal-stride",
+      "name": "Ethereal Stride",
+      "source": "Warlock (Star) Utility 2",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Teleportation"
+      ],
+      "action": "Move Action",
+      "range": "Personal",
+      "quickAttack": "",
+      "flavor": "You shift your body out of phase with the world for an instant, teleporting a short distance. When you reappear, you are still somewhat out of phase and difficult to harm or hinder for a short time.",
+      "lines": [
+        {
+          "label": "Effect",
+          "text": "You can teleport 3 squares, and you gain a +3 power bonus to all defenses until the end of your next turn. (Mark of Warding)"
+        }
+      ]
+    },
+    {
+      "id": "frigid-darkness",
+      "name": "Frigid Darkness",
+      "source": "Warlock (Star) Attack 3",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Cold",
+        "Fear",
+        "Implement"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged 10",
+      "quickAttack": "+18 vs Fort • 2d8+11",
+      "flavor": "You create a freezing black shadow around your foe, a small taste of the icy darkness in the depths of the night sky. He is unable to see well enough to defend himself while the shadows cling to him.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Constitution vs. Fortitude"
+        },
+        {
+          "label": "Hit",
+          "text": "2d8 + Constitution modifier cold damage, and the target grants combat advantage to all of your enemies until the end of your next turn."
+        },
+        {
+          "label": "Star Pact",
+          "text": "The target takes a penalty to AC equal to your Intelligence modifier."
+        }
+      ]
+    },
+    {
+      "id": "tyrannical-threat",
+      "name": "Tyrannical Threat",
+      "source": "Warlock Attack 5",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Fear",
+        "Implement",
+        "Psychic"
+      ],
+      "action": "Standard Action",
+      "range": "Close burst 3",
+      "quickAttack": "+18 vs Will • 1d10+11",
+      "flavor": "You speak, and each syllable is a deadly insinuation; each utterance a dangerous threat; each sentence, a dire curse.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "Each enemy in burst"
+        },
+        {
+          "label": "Attack",
+          "text": "Constitution vs. Will"
+        },
+        {
+          "label": "Hit",
+          "text": "1d10 + Constitution modifier psychic damage, and you place your Warlock’s Curse on the target."
+        },
+        {
+          "label": "Miss",
+          "text": "Half damage."
+        },
+        {
+          "label": "Effect",
+          "text": "Until the end of the encounter, whenever a creature cursed by you attacks you, it takes psychic damage equal to your Intelligence modifier."
+        }
+      ]
+    },
+    {
+      "id": "psionic-ambush",
+      "name": "Psionic Ambush",
+      "source": "Battlemind Utility 6",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Psionic",
+        "Teleportation"
+      ],
+      "action": "Move Action",
+      "range": "Ranged 10",
+      "quickAttack": "",
+      "flavor": "You forge a mental link with your enemy and travel through a fold in space, appearing suddenly next to that enemy.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature marked by you"
+        },
+        {
+          "label": "Effect",
+          "text": "You teleport to a square adjacent to the target. The target grants combat advantage to you until the end of your turn."
+        }
+      ]
+    },
+    {
+      "id": "lightning-rush",
+      "name": "Lightning Rush",
+      "source": "Battlemind Attack 7",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Augmentable",
+        "Psionic",
+        "Weapon"
+      ],
+      "action": "Immediate Interrupt",
+      "range": "Melee 1",
+      "quickAttack": "+20 vs AC • 1d10+11",
+      "flavor": "Like a lightning strike, you rush across the battlefield and launch a counterattack to help a friend. If you choose, you can draw the enemy’s attack to yourself.",
+      "lines": [
+        {
+          "label": "Trigger",
+          "text": "An enemy within 5 squares of you targets an ally with an attack"
+        },
+        {
+          "label": "Effect",
+          "text": "Before the attack, you move your speed to a square adjacent to the triggering enemy."
+        },
+        {
+          "label": "Target",
+          "text": "The triggering enemy"
+        },
+        {
+          "label": "Attack",
+          "text": "Constitution vs. AC"
+        },
+        {
+          "label": "Hit",
+          "text": "1[W] + Constitution modifier damage."
+        },
+        {
+          "label": "Effect",
+          "text": "You don’t get your normal standard action on your next turn."
+        }
+      ],
+      "augments": [
+        {
+          "cost": 1,
+          "text": "Hit: As above, and the target takes a penalty to the triggering attack roll equal to your Charisma modifier."
+        },
+        {
+          "cost": 2,
+          "text": "Hit: 2[W] + Constitution modifier damage, and you become the target of the triggering attack. Effect: You get your normal standard action on your next turn."
+        }
+      ]
+    },
+    {
+      "id": "shattered-time",
+      "name": "Shattered Time",
+      "source": "Battlemind Attack 9",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Psionic",
+        "Weapon",
+        "Zone"
+      ],
+      "action": "Standard Action",
+      "range": "Melee weapon",
+      "quickAttack": "+20 vs AC • 2d10+11",
+      "flavor": "Your weapon attack disrupts the flow of time around you, allowing you to harry your foes’ attempts to attack your allies.",
+      "lines": [
+        {
+          "label": "Primary Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Primary Attack",
+          "text": "Constitution vs. AC"
+        },
+        {
+          "label": "Hit",
+          "text": "2[W] + Constitution modifier damage."
+        },
+        {
+          "label": "Miss",
+          "text": "Half damage."
+        },
+        {
+          "label": "Effect",
+          "text": "You create a zone in a close burst 2 that lasts until the end of your next turn. While you are within the zone, you can make the following secondary attack. Opportunity Action Melee weapon"
+        },
+        {
+          "label": "Trigger",
+          "text": "An enemy within the zone makes an attack that does not include you as a target"
+        },
+        {
+          "label": "Effect",
+          "text": "Before the attack, you shift to any unoccupied square adjacent to the triggering enemy that is within the zone."
+        },
+        {
+          "label": "Secondary Target",
+          "text": "The triggering enemy"
+        },
+        {
+          "label": "Secondary Attack",
+          "text": "Constitution vs. AC"
+        },
+        {
+          "label": "Hit",
+          "text": "1[W] + Constitution modifier damage, and you mark the secondary target until the end of your next turn."
+        },
+        {
+          "label": "Sustain Minor",
+          "text": "The zone persists."
+        }
+      ]
+    },
+    {
+      "id": "ethereal-sidestep",
+      "name": "Ethereal Sidestep",
+      "source": "Warlock Utility 10",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Arcane",
+        "Teleportation"
+      ],
+      "action": "Move Action",
+      "range": "Personal",
+      "quickAttack": "",
+      "flavor": "You slip through a rift in reality and appear a few feet away.",
+      "lines": [
+        {
+          "label": "Effect",
+          "text": "You teleport 1 square."
+        }
+      ]
+    },
+    {
+      "id": "irruption-of-the-living-gate",
+      "name": "Irruption of the Living Gate",
+      "source": "Shard Disciple Attack 11",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Implement",
+        "Psionic",
+        "Zone"
+      ],
+      "action": "Standard Action",
+      "range": "Area burst 1 within 10 squares",
+      "quickAttack": "+15 vs Ref • 2d10+8",
+      "flavor": "Ruby shards explode around your foes. With the expenditure of psionic energy, you can transport yourself into the middle of the storm.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "Each creature in burst"
+        },
+        {
+          "label": "Attack",
+          "text": "Intelligence vs. Reflex"
+        },
+        {
+          "label": "Hit",
+          "text": "2d10 + Intelligence modifier damage."
+        },
+        {
+          "label": "Effect",
+          "text": "The burst creates a zone that lasts until the end of your next turn. The zone is difficult terrain for your enemies."
+        }
+      ],
+      "augments": [
+        {
+          "cost": 2,
+          "text": "(Teleportation) Area burst 2 within 10 squares Effect: As above, and while the zone persists, you can teleport to a square within it as a move action."
+        }
+      ]
+    },
+    {
+      "id": "recrystallize",
+      "name": "Recrystallize",
+      "source": "Shard Disciple Utility 12",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Healing",
+        "Psionic",
+        "Teleportation"
+      ],
+      "action": "No Action",
+      "range": "Personal",
+      "quickAttack": "",
+      "flavor": "Your wounds have broken your mental hold on your physical form, but a flicker of psionic energy within you lets you reconstitute your body elsewhere.",
+      "lines": [
+        {
+          "label": "Trigger",
+          "text": "You drop to 0 hit points or fewer"
+        },
+        {
+          "label": "Effect",
+          "text": "You spend a healing surge and then teleport 10 squares."
+        }
+      ]
+    },
+    {
+      "id": "intellect-snap",
+      "name": "Intellect Snap",
+      "source": "Battlemind Attack 13",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Augmentable",
+        "Psionic",
+        "Psychic",
+        "Weapon"
+      ],
+      "action": "Standard Action",
+      "range": "Melee weapon",
+      "quickAttack": "+20 vs Will • 11",
+      "flavor": "Your weapon channels your psychic fury to distract and hinder your foe.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Constitution vs. Will"
+        },
+        {
+          "label": "Hit",
+          "text": "Constitution modifier psychic damage, and the target is dazed until the start of your next turn."
+        }
+      ],
+      "augments": [
+        {
+          "cost": 1,
+          "text": "Hit: As above, and you are no longer dazed or marked."
+        },
+        {
+          "cost": 4,
+          "text": "Hit: 2[W] + Constitution modifier psychic damage, and the target is dazed until the end of your next turn. In addition, you or one ally within 5 squares of you can make a saving throw against an effect that dazes or stuns."
+        }
+      ]
+    },
+    {
+      "id": "aspect-of-the-desert-storm",
+      "name": "Aspect of the Desert Storm",
+      "source": "Battlemind Attack 15",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Psionic",
+        "Teleportation",
+        "Weapon"
+      ],
+      "action": "Standard Action",
+      "range": "Melee weapon",
+      "quickAttack": "+20 vs AC • 2d10+11",
+      "flavor": "Your enemy flies back from your attack, and before it lands, you exchange positions so you can lash out against other foes.",
+      "lines": [
+        {
+          "label": "Primary Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Primary Attack",
+          "text": "Constitution vs. AC"
+        },
+        {
+          "label": "Hit",
+          "text": "2[W] + Constitution modifier damage."
+        },
+        {
+          "label": "Miss",
+          "text": "Half damage."
+        },
+        {
+          "label": "Effect",
+          "text": "You push the primary target 5 squares and knock it prone. In addition, you and the primary target teleport, swapping positions. If you teleport, you then make a secondary attack that is a close burst 1."
+        },
+        {
+          "label": "Secondary Target",
+          "text": "Each enemy you can see in burst other than the primary target"
+        },
+        {
+          "label": "Secondary Attack",
+          "text": "Constitution vs. AC."
+        },
+        {
+          "label": "Hit",
+          "text": "2[W] + Constitution modifier damage, and the secondary target is dazed until the end of your next turn."
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Acrobatics",
+      "ability": "Dex",
+      "total": 8,
+      "trained": false
+    },
+    {
+      "name": "Arcana",
+      "ability": "Int",
+      "total": 17,
+      "trained": true
+    },
+    {
+      "name": "Athletics",
+      "ability": "Str",
+      "total": 7,
+      "trained": false
+    },
+    {
+      "name": "Bluff",
+      "ability": "Cha",
+      "total": 9,
+      "trained": false
+    },
+    {
+      "name": "Diplomacy",
+      "ability": "Cha",
+      "total": 9,
+      "trained": false
+    },
+    {
+      "name": "Dungeoneering",
+      "ability": "Wis",
+      "total": 8,
+      "trained": false
+    },
+    {
+      "name": "Endurance",
+      "ability": "Con",
+      "total": 15,
+      "trained": false
+    },
+    {
+      "name": "Heal",
+      "ability": "Wis",
+      "total": 8,
+      "trained": false
+    },
+    {
+      "name": "History",
+      "ability": "Int",
+      "total": 15,
+      "trained": true
+    },
+    {
+      "name": "Insight",
+      "ability": "Wis",
+      "total": 13,
+      "trained": true
+    },
+    {
+      "name": "Intimidate",
+      "ability": "Cha",
+      "total": 9,
+      "trained": false
+    },
+    {
+      "name": "Nature",
+      "ability": "Wis",
+      "total": 8,
+      "trained": false
+    },
+    {
+      "name": "Perception",
+      "ability": "Wis",
+      "total": 10,
+      "trained": false
+    },
+    {
+      "name": "Religion",
+      "ability": "Int",
+      "total": 10,
+      "trained": false
+    },
+    {
+      "name": "Stealth",
+      "ability": "Dex",
+      "total": 8,
+      "trained": false
+    },
+    {
+      "name": "Streetwise",
+      "ability": "Cha",
+      "total": 9,
+      "trained": false
+    },
+    {
+      "name": "Thievery",
+      "ability": "Dex",
+      "total": 8,
+      "trained": false
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Withering Warhammer +3",
+      "tag": "Item",
+      "text": "Each time you hit with this weapon in melee, your target takes a cumulative –1 penalty to AC. The target can make a saving throw to end the entire penalty, but it can receive the penalty again with future attacks."
+    },
+    {
+      "name": "Accurate Rod of Mindbending +3",
+      "tag": "Item",
+      "text": "When you place your Warlock's Curse on a target, it gains vulnerability to psychic damage equal to the rod's enhancement bonus until the end of your next turn"
+    },
+    {
+      "name": "Dilatory Scale Armor +3",
+      "tag": "Item",
+      "text": "Utility Power (Encounter) No Action. Trigger: An attack hits or misses you. Effect: You delay all effects of the attack on you (save ends). You can choose to fail this saving throw."
+    },
+    {
+      "name": "Boots of the Fencing Master",
+      "tag": "Item",
+      "text": "Utility Power (Encounter) Minor Action. Shift 2 squares."
+    },
+    {
+      "name": "Diamond Cincture",
+      "tag": "Item",
+      "text": "Utility Power (At-Will * Healing) Minor Action. Effect: You spend a healing surge. One diamond on the belt cracks and darkens, becoming worthless. Each time a diamond is expended in this way, the belt's item bonus is reduced by 1 (to a minimum of 0). If there are no unexpended diamonds on the belt, you can't use this power. After an extended rest, each expended diamond is restored."
+    },
+    {
+      "name": "Antipathy Gloves",
+      "tag": "Daily",
+      "text": "An enemy must spend 1 extra square of movement to enter a square adjacent to you. An enemy that is pulled, pushed, or slid moves through those squares as normal. Standard Action. Make an attack: Ranged 10; +13 vs. Reflex; on a hit, the target is restrained (save ends)."
+    },
+    {
+      "name": "Iron Armbands of Power",
+      "tag": "Item",
+      "text": "Gain a +2 item bonus to melee damage rolls."
+    },
+    {
+      "name": "Cloak of Translocation +3",
+      "tag": "Daily",
+      "text": "When you use a teleportation power, you gain a +2 bonus to AC and Reflex until the end of your next turn. Minor Action. You regain the use of an encounter teleportation power that you have already used during this encounter."
+    }
+  ],
+  "feats": [
+    {
+      "name": "Hybrid Talent (Battlemind",
+      "text": "Psionic Study)"
+    },
+    {
+      "name": "Hybrid Talent (Warlock",
+      "text": "Shadow Walk)"
+    },
+    {
+      "name": "Improved Defenses",
+      "text": "You gain a +1 feat bonus to Fortitude, Reflex, and Will. This bonus increases to +2 at 11th level and +3 at 21st level."
+    },
+    {
+      "name": "Rod Expertise",
+      "text": "You gain a +1 feat bonus to implement attack rolls that you make with a rod. When you hold a rod, you gain a +1 shield bonus to AC and Reflex. The bonus to attack rolls increases to +2 at 11th level and +3 at 21st level."
+    },
+    {
+      "name": "Bludgeon Expertise",
+      "text": "You gain a +1 feat bonus to weapon attack rolls you make with a hammer or a mace. This bonus increases to +2 at 11th level and +3 at 21st level. You also gain a +1 feat bonus to the number of squares you push or slide creatures with weapon attacks you make with a hammer or a mace."
+    },
+    {
+      "name": "Improved Initiative",
+      "text": "You gain a +4 feat bonus to initiative."
+    },
+    {
+      "name": "Melee Training (Constitution)",
+      "text": "You can use Constitution in place of strength for the attack roll with melee basic attack, and its ability modifier in place of the strength modifier for the damage roll."
+    },
+    {
+      "name": "Mark of Warding",
+      "text": "Whenever one of your powers grants a bonus to a defense, increase that bonus by 1. Whenever you mark an enemy, that enemy takes a -3 penalty to attack rolls for attacks that don't target you instead of the normal -2 penalty."
+    },
+    {
+      "name": "Superior Will",
+      "text": "You gain a +2 feat bonus to Will. This bonus increases to +3 at 11th level and +4 at 21st level. In addition, if you are dazed or stunned, you can make a saving throw at the start of your turn to end that effect, even if the effect doesn't normally end on a save."
+    },
+    {
+      "name": "Paragon Hybrid Talent (Battlemind",
+      "text": "Battlemind Armor Proficiency)"
+    },
+    {
+      "name": "Implement Focus (Rod)",
+      "text": "You gain a +1 feat bonus to the damage rolls of implement attacks you make with a Rod. This bonus increases to +2 at 11th level and +3 at 21st level."
+    }
+  ],
+  "extras": [
+    {
+      "name": "Telepathy",
+      "text": "can communicate telepathically with any creature within 5 squares that has a language."
+    },
+    {
+      "name": "Crystalline Mind",
+      "text": "You have resist 10 psychic."
+    },
+    {
+      "name": "Living Construct",
+      "text": "Don’t need to eat, drink, breathe, or sleep. Never have to make Endurance checks to resist the effects of starvation, thirst, or suffocation."
+    },
+    {
+      "name": "Immortal Origin",
+      "text": "Considered an immortal creature for the purpose of effects that relate to creature origin."
+    },
+    {
+      "name": "Psionic Augmentation (Hybrid)",
+      "text": "Power point total varies depending on your selection of powers."
+    },
+    {
+      "name": "Psionic Defense (Hybrid)",
+      "text": "Battlemind's Demand and Mind Spike."
+    },
+    {
+      "name": "Eldritch Pact (Hybrid)",
+      "text": "Star Pact"
+    },
+    {
+      "name": "Warlock’s Curse (Hybrid)",
+      "text": "Once per turn as a minor action, you can place a Warlock’s Curse on the enemy nearest to you that you can see. If you damage a cursed enemy, you deal extra damage. You decide whether to apply the extra damage after making the damage roll. You can deal this extra damage once per round. A Warlock’s Curse remains in effect until the end of the encounter or until the cursed enemy drops to 0 hit points or fewer. You can place a Warlock’s Curse on multiple targets over the course of an encounter; each curse requires the use of a minor action. You can’t place a Warlock’s Curse on a creature that is already affected by your or another character’s Warlock’s Curse. Only can deal the extra +2d6 damage only when you hit a cursed enemy with a warlock power or a warlock paragon path power."
+    },
+    {
+      "name": "Hybrid Talent (Battlemind",
+      "text": "Psionic Study): Persistent Harrier."
+    },
+    {
+      "name": "Hybrid Talent (Battlemind",
+      "text": "Shadow Walk): On your turn, if you move at least 3 squares away from where you started your turn, you gain concealment until the end of your next turn."
+    },
+    {
+      "name": "Perfect Shard Swarm",
+      "text": "Your shard swarm racial power becomes a close burst 2, instead of a close burst 1. In addition, you can use shard swarm to teleport your speed, instead of half your speed."
+    },
+    {
+      "name": "Paragon Power Points",
+      "text": "You gain 2 additional power points."
+    },
+    {
+      "name": "Swarm Action",
+      "text": "When you spend an action point to take an extra action, you take half damage from melee attacks and ranged attacks until the end of your next turn."
+    },
+    {
+      "name": "Constant Swarm",
+      "text": "You can use your shard swarm racial power one additional time during each encounter."
+    },
+    {
+      "name": "Antipathy Gloves",
+      "text": "An enemy must spend 1 extra square of movement to enter a square adjacent to you. An enemy that is pulled, pushed, or slid moves through those squares as normal."
+    }
+  ],
+  "rituals": [],
+  "algorithm": [
+    "1) Marcar o inimigo mais perigoso; Abusar de Mind Spike contra ele; Deslocar para ter ele como alvo do Warlock's Curse;",
+    "2) Warlock's Curse no inimigo mais próximo; Eldritch Strike (se possível com investida);",
+    "3) Focar em reposicionar os inimigos para garantir as porradas do Nino e da Ariene; Manter personagens feridos longe de perigo;"
+  ]
+}

@@ -1,0 +1,159 @@
+Shard Swarm - Shardmind Racial Power
+You loosen your mental grip on your physical form, distracting your foes with a swarm of shards. You then re-form elsewhere.
+Encounter ✦ Teleportation
+Move Action Close burst 2 (Perfect Shard Swarm)
+Target: Each enemy in burst
+Effect: Each target grants combat advantage to you until the end of your next turn. You then teleport your speed. (Perfect Shard Swarm)
+Obs.: Can be used twice per encounter (Constant Swarm)
+
+Battlemind’s Demand - Battlemind Feature
+You draw your foe’s concentration, taunting the foe to strike at you.
+At-Will ✦ Augmentable, Psionic
+Minor Action Close burst 3
+Target: One creature in burst
+Effect: You mark the target until you use this power again or until the end of the encounter.
+Augment 1
+	Target: One or two creatures in burst
+
+Mind Spike - Battlemind Feature
+You force your enemy to feel the pain that it inflicts on your friend.
+At-Will ✦ Force, Psionic, Psychic
+Immediate Reaction Melee 1
+Trigger: An adjacent enemy marked by you deals damage to your ally with an attack that doesn’t include you as a target
+Target: The triggering enemy
+Effect: The target takes force and psychic damage equal to the damage that its attack dealt to your ally.
+
+Persistent Harrier - Battlemind Feature
+You slip the bonds of space to strike back at even a distant opponent.
+Encounter ✦ Psionic, Teleportation, Weapon
+Immediate Reaction Melee weapon
+Trigger: An enemy hits or misses you with an attack for the first time during an encounter
+Target: The triggering enemy
+Special: You can attack the target with this melee attack even if the target is outside your melee reach.
+Attack: Constitution vs. AC
+Hit: 1[W] + Constitution modifier damage, and you teleport to a square adjacent to the enemy.
+
+Eldritch Strike - Warlock Attack 1
+The dire power of your attack drives your enemy before you.
+At-Will ✦ Arcane, Weapon
+Standard action	Melee weapon
+Target:One creature
+Attack: Con vs. AC
+Hit: 1[W] + Constitution modifier, and you slide the target 1 square.
+Special: When you take this power, you determine whether you use Charisma or Constitution for the power's attack roll and damage roll. This choice remains throughout the character's life. This power counts as a melee basic attack. You can choose this power instead of eldritch blast as the power associated with your Eldritch Blast class feature.
+
+Ethereal Stride - Warlock (Star) Utility 2
+You shift your body out of phase with the world for an instant, teleporting a short distance. When you reappear, you are still somewhat out of phase and difficult to harm or hinder for a short time.
+Encounter ✦ Arcane, Teleportation
+Move Action Personal
+Effect: You can teleport 3 squares, and you gain a +3 power bonus to all defenses until the end of your next turn. (Mark of Warding)
+
+Frigid Darkness - Warlock (Star) Attack 3
+You create a freezing black shadow around your foe, a small taste of the icy darkness in the depths of the night sky. He is unable to see well enough to defend himself while the shadows cling to him.
+Encounter ✦ Arcane, Cold, Fear, Implement
+Standard Action Ranged 10
+Target: One creature
+Attack: Constitution vs. Fortitude
+Hit: 2d8 + Constitution modifier cold damage, and the target grants combat advantage to all of your enemies until the end of your next turn.
+Star Pact: The target takes a penalty to AC equal to your Intelligence modifier.
+
+Tyrannical Threat - Warlock Attack 5
+You speak, and each syllable is a deadly insinuation; each utterance a dangerous threat; each sentence, a dire curse.
+Daily ✦ Arcane, Fear, Implement, Psychic
+Standard Action Close burst 3
+Target: Each enemy in burst
+Attack: Constitution vs. Will
+Hit: 1d10 + Constitution modifier psychic damage, and you place your Warlock’s Curse on the target.
+Miss: Half damage.
+Effect: Until the end of the encounter, whenever a creature cursed by you attacks you, it takes psychic damage equal to your Intelligence modifier.
+
+Psionic Ambush - Battlemind Utility 6
+You forge a mental link with your enemy and travel through a fold in space, appearing suddenly next to that enemy.
+Encounter ✦ Psionic, Teleportation
+Move Action Ranged 10
+Target: One creature marked by you
+Effect: You teleport to a square adjacent to the target. The target grants combat advantage to you until the end of your turn.
+
+Lightning Rush - Battlemind Attack 7
+Like a lightning strike, you rush across the battlefield and launch a counterattack to help a friend. If you choose, you can draw the enemy’s attack to yourself.
+At-Will ✦ Augmentable, Psionic, Weapon
+Immediate Interrupt Melee 1
+Trigger: An enemy within 5 squares of you targets an ally with an attack
+Effect: Before the attack, you move your speed to a square adjacent to the triggering enemy.
+Target: The triggering enemy
+Attack: Constitution vs. AC
+Hit: 1[W] + Constitution modifier damage.
+Effect: You don’t get your normal standard action on your next turn.
+Augment 1
+	Hit: As above, and the target takes a penalty to the triggering attack roll equal to your Charisma modifier.
+Augment 2
+	Hit: 2[W] + Constitution modifier damage, and you become the target of the triggering attack.
+	Effect: You get your normal standard action on your next turn.
+
+Shattered Time - Battlemind Attack 9
+Your weapon attack disrupts the flow of time around you, allowing you to harry your foes’ attempts to attack your allies.
+Daily ✦ Psionic, Weapon, Zone
+Standard Action Melee weapon
+Primary Target: One creature
+Primary Attack: Constitution vs. AC
+Hit: 2[W] + Constitution modifier damage.
+Miss: Half damage.
+Effect: You create a zone in a close burst 2 that lasts until the end of your next turn. While you are within the zone, you can make the following secondary attack.
+	Opportunity Action Melee weapon
+	Trigger: An enemy within the zone makes an attack that does not include you as a target
+	Effect: Before the attack, you shift to any unoccupied square adjacent to the triggering enemy that is within the zone.
+	Secondary Target: The triggering enemy
+	Secondary Attack: Constitution vs. AC
+	Hit: 1[W] + Constitution modifier damage, and you mark the secondary target until the end of your next turn.
+Sustain Minor: The zone persists.
+
+Ethereal Sidestep - Warlock Utility 10
+You slip through a rift in reality and appear a few feet away.
+At-Will ✦ Arcane, Teleportation
+Move Action	Personal
+Effect: You teleport 1 square.
+
+Irruption of the Living Gate - Shard Disciple Attack 11
+Ruby shards explode around your foes. With the expenditure of psionic energy, you can transport yourself into the middle of the storm.
+Encounter ✦ Implement, Psionic, Zone
+Standard Action Area burst 1 within 10 squares
+Target: Each creature in burst
+Attack: Intelligence vs. Reflex
+Hit: 2d10 + Intelligence modifier damage.
+Effect: The burst creates a zone that lasts until the end of your next turn. The zone is difficult terrain for your enemies.
+Augment 2 (Teleportation)
+	Area burst 2 within 10 squares
+	Effect: As above, and while the zone persists, you can teleport to a square within it as a move action.
+
+Recrystallize - Shard Disciple Utility 12
+Your wounds have broken your mental hold on your physical form, but a flicker of psionic energy within you lets you reconstitute your body elsewhere.
+Daily ✦ Healing, Psionic, Teleportation
+No Action Personal
+Trigger: You drop to 0 hit points or fewer
+Effect: You spend a healing surge and then teleport 10 squares.
+	
+Intellect Snap - Battlemind Attack 13
+Your weapon channels your psychic fury to distract and hinder your foe.
+At-Will ✦ Augmentable, Psionic, Psychic, Weapon
+Standard Action Melee weapon
+Target: One creature
+Attack: Constitution vs. Will
+Hit: Constitution modifier psychic damage, and the target is dazed until the start of your next turn.
+Augment 1
+	Hit: As above, and you are no longer dazed or marked.
+Augment 4
+	Hit: 2[W] + Constitution modifier psychic damage, and the target is dazed until the end of your next turn. 
+		In addition, you or one ally within 5 squares of you can make a saving throw against an effect that dazes or stuns.
+		
+Aspect of the Desert Storm - Battlemind Attack 15
+Your enemy flies back from your attack, and before it lands, you exchange positions so you can lash out against other foes.
+Daily ✦ Psionic, Teleportation, Weapon
+Standard Action Melee weapon
+Primary Target: One creature
+Primary Attack: Constitution vs. AC
+Hit: 2[W] + Constitution modifier damage.
+Miss: Half damage.
+Effect: You push the primary target 5 squares and knock it prone. In addition, you and the primary target teleport, swapping positions. If you teleport, you then make a secondary attack that is a close burst 1.
+	Secondary Target: Each enemy you can see in burst other than the primary target
+	Secondary Attack: Constitution vs. AC.
+	Hit: 2[W] + Constitution modifier damage, and the secondary target is dazed until the end of your next turn.

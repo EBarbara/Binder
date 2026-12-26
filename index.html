@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f131a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="4E Binder">
+  <title>4E Binder — Lola & Nayuki</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="brandDot"></span>
+        <div>
+          <div class="brand-title" id="charName">Lola</div>
+          <div class="brand-sub" id="charSub">Level 15 Shardmind</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="reloadBtn" class="icon-btn" type="button" title="Recarregar fichas (.json)" aria-label="Recarregar fichas">↻</button>
+        <div class="char-switcher" role="tablist" aria-label="Personagens">
+          <button class="switch-btn active" data-char="lola" type="button">Lola</button>
+          <button class="switch-btn" data-char="nayuki" type="button">Nayuki</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="content" class="content"></main>
+
+    <nav class="bottom-nav" aria-label="Navegação">
+      <button class="nav-btn active" data-tab="sheet" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 18.92c-3.44-1.02-6-4.74-6-8.83V6.3l6-2.25 6 2.25v5.79c0 4.09-2.56 7.81-6 8.83z"/></svg>
+        <span>Ficha</span>
+      </button>
+      <button class="nav-btn" data-tab="powers" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <span>Powers</span>
+      </button>
+      <button class="nav-btn" data-tab="attacks" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.92 5H5l9 9 1-.94m4.96 6.06-.84.84a.996.996 0 0 1-1.41 0l-3.12-3.12-2.68 2.66-1.41-1.41 1.42-1.42L3 7.75V3h4.75l8.92 8.92 1.42-1.42 1.41 1.41-2.67 2.67 3.12 3.12c.4.4.4 1.03.01 1.42z"/></svg>
+        <span>Ataques</span>
+      </button>
+      <button class="nav-btn" data-tab="more" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+        <span>Mais</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

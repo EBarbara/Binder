@@ -1,0 +1,167 @@
+Nayuki (Lieyasu-chan)
+Level 16
+Medium female Human
+Unaligned/True Neutral
+
+Class: Bard
+Paragon Path: Summer Rhymer
+Epic Destiny: Fatesinger
+
+		MOD	
+STR	 9	-1	
+CON	15	+2	
+DEX	15	+2	
+INT	17	+3	
+WIS	11	+0		
+CHA	22	+6
+
+HP - 102
+	Bloodied at - 51
+	Healing Surge - 25
+	Surges per day - 9
+	
+Speed - 5 squares (7 if Rhytmic War Drums were used)
+Vision - Normal
+	Passive Perception - 23
+	Passive Insight - 23
+	
+Weapon Proficiency
+	Simple melee, longsword, scimitar, short sword, simple ranged, military ranged
+Armor Proficiency
+	Cloth, leather, hide, chainmail; light shield.
+Implements
+	Wands
+	
+					HL	DEX	FEAT
+Initiative	14	= 	8	+2	4		(Roll twice, uses better)
+	
+Defenses
+			Total =	10 + Half-level + Ability/Armor + Race + Class + Enhancement + Item + Feat
+AC			30		10			8		6								6
+Fortitude	27		10			8		2				1				3					3
+Reflexes	31		10			8		3				1		1		3			2		3
+Will		32		10			8		6	     		1		1		3					3
+
+Basic Attacks
+												Total	level/2	attrib	proficiency	enhancement	feat	Damage total	weapon		attrib	enhancement	item	feat	Critical damage	Extras
+	Desert Eagle								14		8		2		2						2		2d12+2			2d12		2									MAX(26)			Semi-Auto (9 bullets); Brutal I;
+Power Attacks
+												Total	level/2	attrib	proficiency	enhancement	feat	Damage total	power		attrib	enhancement	item	feat	Critical damage	Extras
+	Staggering Note [I] 						19		8		6					3			2		9							6		3							3d6+MAX(9)		Push the target 3 squares;
+																																														As a free action, an ally of your choice can make a melee basic attack against the target before, after, or during this forced movement.
+	Vicious Mockery [I] 						19		8		6					3			2		1d6+10			1d6			6		3			1				3d6+MAX(16)		Target takes a –2 penalty to attack rolls until EONT.
+																																														Target takes a -2 penalty no next attack roll.
+																																															Both penalties are untyped = THEY STACK
+	Jynx Shot [W] 								18		8		6		2						2		2d12+6			2d12[W]		6									MAX(30)			First time the target misses with an attack before EONT, it falls prone.
+	Blunder [I] 								19		8		6					3			2		1d6+9			1d6			6		3							3d6+MAX(15)		Slide the target 3 squares; 
+																																														During the slide, you or one of your allies can make a melee basic attack against the target as a free action, with a +4 (INT+1) power bonus to the attack roll.
+	Rhyme of the Blood-Seeking Blade [W] 		18		8		6		2						2		2d12+6			2d12[W]		6									MAX(30)			The target takes a –4 penalty to all defenses against the triggering ally’s attack.
+	Timeless Trek in Mithrendain [I]			19		8		6					3			2		2d8+10			2d8			6		3			1				3d6+MAX(26)		Target is removed from play (Save ends); 
+																																														Target takes a -2 penalty no next attack roll.
+	Counterpoint [I]							19		8		6					3			2		2d8+9			2d8			6		3							3d6+MAX(25)		Miss half; Whenever target misses an attack, it provokes OA from you and your allies (Save ends);
+	Song of Queen’s Protection [I]				19		8		6					3			2		2d10+10			2d10		6		3			1				3d6+MAX(30)		Until EONT any ally within 10 squares of you gains Concealment until the end of his next turn;
+																																														Target takes a -2 penalty no next attack roll.
+	Whispers of the Dream King [I]				19		8		6					3			2		Hit: The target becomes unconscious (save ends). When the target takes damage, it can make a saving throw against this effect.
+																										Miss: The target becomes dazed (save ends).
+																											Aftereffect (Hit or Miss): Each ally within 3 squares of the target can teleport to a square adjacent to the target as a free action.
+	
+
+Power Triggers
+	An enemy misses an ally within 8 squares - Virtue of Cunning
+	An ally misses with a melee attack - Rhyme of the Blood-Seeking Blade
+	You hit an enemy within 5 squares of you with a basic attack using a weapon - Dimensional Step
+	You use a power that heals an ally - Chainmail of Shared Health
+	
+Extras
+	Bardic Training
+	Bardic Virtue: Cunning - Once per round, when an enemy attack misses an ally within a number of squares of you equal to 8 (5+INT), you can slide that ally 2 squares as a free action, and an adjacent enemy to the vacated square (Advantage of Cunning; Improved Cunning).
+		Judgment of the Summer Court: Whenever an enemy’s missed attack triggers your Virtue of Cunning class feature, you gain a +2 bonus to attack rolls against that enemy until the end of your next turn.
+	Multiclass Versatility - You can choose class-specific multiclass feats from more than one class.
+	Skill Versatility - You gain a +1 bonus to untrained skill checks.
+	Song of Rest - When you play an instrument or sing during a short rest, you and each ally who can hear you are affected by your Song of Rest. When an affected character spends healing surges at the end of the rest, that character regains 6 (CHA) additional hit points with each healing surge.
+					A character can be affected by only one Song of Rest at a time.
+	Feypath: When you spend an action point to take an extra action, you teleport yourself or an ally adjacent to you 5 squares as a free action before or after the extra action.
+	The Queen’s Grace: Whenever you grant healing with a bard healing power, add your Charisma modifier to the hit points regained by each target.
+	Destiny Fulfilled: You can spend an action point to allow an ally within 20 squares of you to make an attack as a free action, instead of taking an extra action yourself. If the ally’s attack hits, you regain the action point.
+	Fate’s Clarity: Whenever you use your majestic word power, the target can roll twice on all attack rolls, saving throws, skill checks, and ability checks and use the result he or she prefers until the start of your next turn.
+	Heroic Inspiration: Whenever an ally within 5 squares of you spends an action point to make an attack, you and all allies can spend a healing surge as a free action.
+	
+Feats
+	Multiclass bonus feat (not chosen)
+	Ritual Caster (bonus feat)
+	Advantage of Cunning
+	Superior Will - If you are dazed or stunned, you can make a saving throw at the start of your turn to end that effect, even if the effect doesn't normally end on a save.
+	Battle Song Expertise
+	Improved Majestic Word
+	Bard of All Trades
+	Improved Initiative
+	Superior Reflexes - You gain combat advantage against all enemies during your first turn in an encounter.
+	Improved Cunning
+	Psychic Lock - Any target you hit with a power that has the psychic keyword takes a -2 penalty to its next attack roll;
+	Superior Fortitude - You gain resist 6 to ongoing damage.
+	Danger Sense - When you make an initiative check, roll twice and take the higher of the two rolls.
+	
+Skills
+				Total =	Half-level + Ability + Trained + Bonus
+	Acrobatics (Dex)	13	8		2			3
+	Arcana (Int) 		18	8		3			5			2
+	Athletics (Str) 	10	8		-1			3
+	Bluff (Cha) 		19	8		6			5
+	Diplomacy (Cha) 	19	8		6			5
+	Dungeoneering (Wis)	11	8		0			3
+	Endurance (Con) 	13	8		2			3
+	Heal (Wis)			11	8		0			3
+	History (Int) 		16	8		3			3			2
+	Insight (Wis) 		13	8		0			5
+	Intimidate (Cha) 	17	8		6			3
+	Nature (Wis) 		13	8		0			3			2
+	Perception (Wis) 	13	8		0			5
+	Religion (Int) 		16	8		3			3			2
+	Stealth (Dex) 		13	8		2			3
+	Streetwise (Cha) 	19	8		6			5
+	Thievery (Dex) 		13	8		2			3
+	
+Equipment:
+	Desert Eagle +4 
+	Rhytmic War Drums +3 
+		Power (Daily)
+			Standard Action. 
+			Use this power during a rest. At the end of the rest, you and each ally who remained within 20 squares of you during the rest are affected by this power. 
+			Until the end of each affected character's next short rest or extended rest, he or she gains a +2 power bonus to speed and can increase or decrease any forced movement by 1 square. (Song of Rest).
+	Chainmail of Shared Health +3 
+		When you use a healing power that benefits an ally, you also regain hit points equal to one-half the hit points that ally regains.
+	Healer's Brooch +3
+		+3 Fortitude, Reflex, and Will
+		When you use a power that enables you or an ally to regain hit points, add the brooch's enhancement bonus to the hit points gained.
+	Headband of Intellect
+		Gain a +2 item bonus to knowledge or monster knowledge checks, and a +1 item bonus to attack rolls on powers that have the psychic keyword.
+		Power (Daily) - No applicable targets
+	Gloves of the Healer
+		When you use a power that lets one or more creatures spend a healing surge to regain hit points, one target regains an extra 1d6 hit points.
+		Power (Daily • Healing)
+			Standard Action. 
+			Spend a healing surge. An adjacent ally regains hit points equal to the value of the healing surge you lost.
+	Personal Force Field
+		Power (Daily)
+			Minor action. 
+			You gain 50 temporary hit points that last until the end of the encounter or until depleted.
+			These temporary hit points are recorded separately from temporary hit points gained from other sources. Any damaged sustained is deducted from the temporary hit points provided by this item first.
+	Boots of Quickness
+		Gain a +2 bonus to Reflex defense.
+		
+Rituals Known
+	Comprehend Language
+	Lullaby
+	Song of Restfulness
+	Song of Sustenance
+	Unseen Servant
+			
+Algoritmo
+	0) USE SONG OF REST + RHYTMIC WAR DRUMS EM PREPARAÇÂO A QQ BATALHA GRANDE - lembre-se e aos colegas que 1) +2 na speed e 2) QUALQUER movimento forçado pode aumentar ou diminuir em 1 quadrado; (Que eles causem ou que eles sofram? O texto é ambíguo, o narrador decide);
+	1) Curar quem estiver muito ferido; Revitalizing Incantation para casos simples; Em casos graves, Majestic Word pode ser usado 2x por combate; Se precisar em área, Song of Sublime Snowfall;
+	2) Preste atenção nos triggers - em particular lembre de melhorar os posicionamentos assim que um inimigo errar um ataque, usando Virtue of Cunning;
+	3) LEMBRE QUE VOCÊ TEM VANTAGEM EM COMBATE CONTRA TUDO NO PRIMEIRO TURNO!
+	4) Usar Staggering Note para reposicionar inimigos, e Vicious Mockery para debufar; Ataque padrão - usar Jynx Shot para abusar da arma;
+	5) Inimigos que funcionem bem em conjunto - Timeless Trek in Mithrendain no de menor Will ou Whispers of the Dream King no de menor Fortitude;
+	6) O amiguinho errou aquela daily por pouco? Rhyme of the Blood-Seeking Blade (evite usar em inimigos de Reflexos altos);
+	7) Muita gente focando num inimigo só? Counterpoint nele; Se necessário use Illusory Erasure e Moment of Escape pra levar os amiguinhos de melee pra perto; Lembre-se que Majestic Word também movimenta o alvo;

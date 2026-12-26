@@ -1,0 +1,1029 @@
+{
+  "id": "nayuki",
+  "name": "Nayuki",
+  "alias": "Lieyasu-chan",
+  "subtitle": "Level 16 Human • Bard",
+  "level": 16,
+  "race": "Human",
+  "size": "Medium",
+  "gender": "female",
+  "alignment": "Unaligned/True Neutral",
+  "className": "Bard",
+  "paragonPath": "Summer Rhymer",
+  "epicDestiny": "Fatesinger",
+  "accent": "#d97706",
+  "stats": {
+    "maxHp": 102,
+    "bloodied": 51,
+    "surgeValue": 25,
+    "maxSurges": 9,
+    "maxPowerPoints": 0,
+    "resistances": "",
+    "speed": "5 squares (7 if Rhytmic War Drums were used)",
+    "vision": "Normal",
+    "passivePerception": 23,
+    "passiveInsight": 23,
+    "initiative": "+14",
+    "initiativeNote": "8 +2 4 (Roll twice, uses better)"
+  },
+  "abilities": [
+    {
+      "key": "STR",
+      "score": 9,
+      "mod": "-1"
+    },
+    {
+      "key": "CON",
+      "score": 15,
+      "mod": "+2"
+    },
+    {
+      "key": "DEX",
+      "score": 15,
+      "mod": "+2"
+    },
+    {
+      "key": "INT",
+      "score": 17,
+      "mod": "+3"
+    },
+    {
+      "key": "WIS",
+      "score": 11,
+      "mod": "+0"
+    },
+    {
+      "key": "CHA",
+      "score": 22,
+      "mod": "+6"
+    }
+  ],
+  "calculations": {
+    "conditions": [],
+    "ac": {
+      "base": 10,
+      "bonuses": [
+        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
+        { "id": "armor-base", "label": "Chainmail of Shared Health", "type": "armor", "value": 6, "source": "Chainmail of Shared Health +3" },
+        { "id": "armor-enh", "label": "Chainmail of Shared Health", "type": "enhancement", "value": 3, "source": "Chainmail of Shared Health +3" }
+      ]
+    },
+    "fortitude": {
+      "base": 10,
+      "bonuses": [
+        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
+        { "id": "ability", "label": "STR/CON", "type": "untyped", "computed": "bestAbility", "abilities": ["STR", "CON"], "source": "Ability Mod" },
+        { "id": "racial-human", "label": "Human", "type": "racial", "value": 1, "source": "Human" },
+        { "id": "neck-enh", "label": "Healer's Brooch", "type": "enhancement", "value": 3, "source": "Healer's Brooch +3" },
+        { "id": "superior-fortitude", "label": "Superior Fortitude", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4], "source": "Superior Fortitude" }
+      ]
+    },
+    "reflex": {
+      "base": 10,
+      "bonuses": [
+        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
+        { "id": "ability", "label": "DEX/INT", "type": "untyped", "computed": "bestAbility", "abilities": ["DEX", "INT"], "source": "Ability Mod" },
+        { "id": "racial-human", "label": "Human", "type": "racial", "value": 1, "source": "Human" },
+        { "id": "class-bard", "label": "Bard", "type": "class", "value": 1, "source": "Bard" },
+        { "id": "neck-enh", "label": "Healer's Brooch", "type": "enhancement", "value": 3, "source": "Healer's Brooch +3" },
+        { "id": "superior-reflexes", "label": "Superior Reflexes", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4], "source": "Superior Reflexes" },
+        { "id": "boots-quickness", "label": "Boots of Quickness", "type": "untyped", "value": 2, "source": "Boots of Quickness" }
+      ]
+    },
+    "will": {
+      "base": 10,
+      "bonuses": [
+        { "id": "half-level", "label": "Metade do nível", "type": "untyped", "computed": "halfLevel", "source": "Level" },
+        { "id": "ability", "label": "WIS/CHA", "type": "untyped", "computed": "bestAbility", "abilities": ["WIS", "CHA"], "source": "Ability Mod" },
+        { "id": "racial-human", "label": "Human", "type": "racial", "value": 1, "source": "Human" },
+        { "id": "class-bard", "label": "Bard", "type": "class", "value": 1, "source": "Bard" },
+        { "id": "neck-enh", "label": "Healer's Brooch", "type": "enhancement", "value": 3, "source": "Healer's Brooch +3" },
+        { "id": "superior-will", "label": "Superior Will", "type": "feat", "computed": "tierFeat", "values": [2, 3, 4], "source": "Superior Will" }
+      ]
+    }
+  },
+  "defenses": [
+    {
+      "name": "AC",
+      "total": 30,
+      "breakdown": "10 + 8 + 6 + 6",
+      "note": ""
+    },
+    {
+      "name": "Fortitude",
+      "total": 27,
+      "breakdown": "10 + 8 + 2 + 1 + 3 + 3",
+      "note": ""
+    },
+    {
+      "name": "Reflex",
+      "total": 31,
+      "breakdown": "10 + 8 + 3 + 1 + 1 + 3 + 2 + 3",
+      "note": ""
+    },
+    {
+      "name": "Will",
+      "total": 32,
+      "breakdown": "10 + 8 + 6 + 1 + 1 + 3 + 3",
+      "note": ""
+    }
+  ],
+  "proficiencies": {
+    "weapons": "Simple melee, longsword, scimitar, short sword, simple ranged, military ranged",
+    "armor": "Cloth, leather, hide, chainmail; light shield.",
+    "implements": "Wands HL\tDEX\tFEAT Initiative\t14\t= \t8\t+2\t4\t\t(Roll twice, uses better)"
+  },
+  "triggers": [
+    {
+      "when": "An enemy misses an ally within 8 squares",
+      "power": "Virtue of Cunning"
+    },
+    {
+      "when": "An ally misses with a melee attack",
+      "power": "Rhyme of the Blood-Seeking Blade"
+    },
+    {
+      "when": "You hit an enemy within 5 squares of you with a basic attack using a weapon",
+      "power": "Dimensional Step"
+    },
+    {
+      "when": "You use a power that heals an ally",
+      "power": "Chainmail of Shared Health"
+    }
+  ],
+  "basicAttacks": [
+    {
+      "name": "Desert Eagle",
+      "attack": "+15",
+      "attackBreakdown": "8 + 2 + 2 + 1 + 2",
+      "damage": "2d12+2",
+      "damageBreakdown": "2d12 + 2",
+      "crit": "MAX (26)",
+      "extras": "Semi-Auto (9 bullets); Brutal I;"
+    }
+  ],
+  "powerAttacks": [
+    {
+      "name": "Staggering Note [I]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "9",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (9)",
+      "extras": "Push the target 3 squares; As a free action, an ally of your choice can make a melee basic attack against the target before, after, or during this forced movement."
+    },
+    {
+      "name": "Vicious Mockery [I]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "1d6+10",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (16)",
+      "extras": "Target takes a –2 penalty to attack rolls until EONT. Target takes a -2 penalty no next attack roll. Both penalties are untyped = THEY STACK"
+    },
+    {
+      "name": "Jynx Shot [W]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "2d12+6",
+      "damageBreakdown": "",
+      "crit": "MAX (30)",
+      "extras": "First time the target misses with an attack before EONT, it falls prone."
+    },
+    {
+      "name": "Blunder [I]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "1d6+9",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (15)",
+      "extras": "Slide the target 3 squares; During the slide, you or one of your allies can make a melee basic attack against the target as a free action, with a +4 (INT+1) power bonus to the attack roll."
+    },
+    {
+      "name": "Rhyme of the Blood-Seeking Blade [W]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "2d12+6",
+      "damageBreakdown": "",
+      "crit": "MAX (30)",
+      "extras": "The target takes a –4 penalty to all defenses against the triggering ally’s attack."
+    },
+    {
+      "name": "Timeless Trek in Mithrendain [I]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "2d8+10",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (26)",
+      "extras": "Target is removed from play (Save ends); Target takes a -2 penalty no next attack roll."
+    },
+    {
+      "name": "Counterpoint [I]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "2d8+9",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (25)",
+      "extras": "Miss half; Whenever target misses an attack, it provokes OA from you and your allies (Save ends);"
+    },
+    {
+      "name": "Song of Queen’s Protection [I]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "2d10+10",
+      "damageBreakdown": "",
+      "crit": "3d6+MAX (30)",
+      "extras": "Until EONT any ally within 10 squares of you gains Concealment until the end of his next turn; Target takes a -2 penalty no next attack roll."
+    },
+    {
+      "name": "Whispers of the Dream King [I]",
+      "attack": "+19",
+      "attackBreakdown": "",
+      "damage": "—",
+      "damageBreakdown": "",
+      "crit": "—",
+      "extras": "Hit: The target becomes unconscious (save ends). When the target takes damage, it can make a saving throw against this effect. Miss: The target becomes dazed (save ends). Aftereffect (Hit or Miss): Each ally within 3 squares of the target can teleport to a square adjacent to the target as a free action."
+    }
+  ],
+  "powers": [
+    {
+      "id": "majestic-word",
+      "name": "Majestic Word",
+      "source": "Bard Feature",
+      "usage": "encounter",
+      "usageLabel": "Encounter (Special)",
+      "maxUses": 3,
+      "keywords": [
+        "Arcane",
+        "Healing"
+      ],
+      "action": "Minor Action",
+      "range": "Close burst 10 (Level 11)",
+      "quickAttack": "",
+      "flavor": "You utter words laden with preternatural inspiration, restoring your ally’s stamina and making wounds seem insignificant.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "You or one ally in burst"
+        },
+        {
+          "label": "Effect",
+          "text": "The target can spend a healing surge and regain additional hit points equal to 4d6 + 3 + 2x your Charisma modifier. (Level 16; The Queen's Grace; Healer's Brooch; Healer's Gloves) You also slide the target 2 squares. (Battle Song Expertise) The target also gains temporary hit points equal to your Charisma modifier. (Improved Majestic Word)"
+        },
+        {
+          "label": "Special",
+          "text": "You can use this power three times per encounter, but only once per round. (Level 16)"
+        }
+      ]
+    },
+    {
+      "id": "words-of-friendship",
+      "name": "Words of Friendship",
+      "source": "Bard Feature",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane"
+      ],
+      "action": "Minor Action",
+      "range": "Personal",
+      "quickAttack": "",
+      "flavor": "You infuse your words with arcane power, transforming even the simplest speech into compelling oratory.",
+      "lines": [
+        {
+          "label": "Effect",
+          "text": "You gain a +5 power bonus to the next Diplomacy check you make before the end of your next turn."
+        }
+      ]
+    },
+    {
+      "id": "staggering-note",
+      "name": "Staggering Note",
+      "source": "Bard Attack 1",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Arcane",
+        "Implement",
+        "Thunder"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged 10",
+      "quickAttack": "+19 vs Will • 9",
+      "flavor": "The sharp sound you create causes your opponent to recoil clumsily.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. Will"
+        },
+        {
+          "label": "Hit",
+          "text": "Charisma modifier thunder damage, and you push the target 3 squares. As a free action, an ally of your choice can make a melee basic attack against the target before, after, or during this forced movement. (Battle Song Expertise)"
+        }
+      ]
+    },
+    {
+      "id": "vicious-mockery",
+      "name": "Vicious Mockery",
+      "source": "Bard Attack 1",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Arcane",
+        "Charm",
+        "Implement",
+        "Psychic"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged 10",
+      "quickAttack": "+19 vs Will • 1d6+10",
+      "flavor": "You unleash a string of insults at your foe, weaving them with bardic magic to send the creature into a blind rage.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. Will"
+        },
+        {
+          "label": "Hit",
+          "text": "1d6 + Charisma modifier psychic damage, and the target takes a –2 penalty to attack rolls until the end of your next turn. Target also suffers -2 penalty on next attack roll. (Psychic Lock)"
+        }
+      ]
+    },
+    {
+      "id": "jinx-shot",
+      "name": "Jinx Shot",
+      "source": "Bard Attack 1",
+      "usage": "at-will",
+      "usageLabel": "At-Will",
+      "maxUses": 0,
+      "keywords": [
+        "Arcane",
+        "Weapon"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged weapon",
+      "quickAttack": "+19 vs AC • 2d12+6",
+      "flavor": "Your expert shot renders your foe unaccountably clumsy.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. AC"
+        },
+        {
+          "label": "Hit",
+          "text": "1[W] + Charisma modifier damage. The first time the target misses with an attack before the end of your next turn, it falls prone."
+        }
+      ]
+    },
+    {
+      "id": "blunder",
+      "name": "Blunder",
+      "source": "Bard Attack 1",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Charm",
+        "Implement"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged 5",
+      "quickAttack": "+19 vs Will • 1d6+9",
+      "flavor": "You fog your foe’s mind, causing it to stumble past your allies.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. Will"
+        },
+        {
+          "label": "Hit",
+          "text": "1d6 + Charisma modifier damage, and you slide the target 3 squares. During the slide, you or one of your allies can make a melee basic attack against the target as a free action, with a INT modifier +1 power bonus to the attack roll. (Virtue of Cunning; Battle Song Expertise)"
+        }
+      ]
+    },
+    {
+      "id": "moment-of-escape",
+      "name": "Moment of Escape",
+      "source": "Bard Utility 2",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane"
+      ],
+      "action": "Move Action",
+      "range": "Ranged 10",
+      "quickAttack": "",
+      "flavor": "You distract your enemies with a quick refrain, giving your embattled ally a chance to get away.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One ally"
+        },
+        {
+          "label": "Effect",
+          "text": "You slide the target 5 squares. (Battle Song Expertise)"
+        }
+      ]
+    },
+    {
+      "id": "rhyme-of-the-blood-seeking-blade",
+      "name": "Rhyme of the Blood-Seeking Blade",
+      "source": "Bard Attack 3",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Weapon"
+      ],
+      "action": "Immediate Interrupt",
+      "range": "Ranged weapon",
+      "quickAttack": "+19 vs Ref • 2d12+6",
+      "flavor": "You swiftly loose a shot while chanting of sundered metal, and your foe’s armor no longer withstands your friend’s strike.",
+      "lines": [
+        {
+          "label": "Trigger",
+          "text": "An ally misses with a melee attack"
+        },
+        {
+          "label": "Target",
+          "text": "The target of the triggering ally’s attack"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. Reflex"
+        },
+        {
+          "label": "Hit",
+          "text": "1[W] + Charisma modifier damage. The target takes a –4 penalty to all defenses against the triggering ally’s attack."
+        }
+      ]
+    },
+    {
+      "id": "timeless-trek-in-mithrendain",
+      "name": "Timeless Trek in Mithrendain",
+      "source": "Bard Attack 5",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Implement",
+        "Psychic",
+        "Teleportation"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged 5",
+      "quickAttack": "+19 vs Will • 2d8+10",
+      "flavor": "You tear your foe away from the world and send it on a journey like that of Dourlion, who spent untold days in the timeless Autumn City of the eladrin.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. Will"
+        },
+        {
+          "label": "Hit",
+          "text": "2d8 + Charisma modifier psychic damage."
+        },
+        {
+          "label": "Effect",
+          "text": "The target is banished to the Feywild (save ends). While banished, it is removed from play. When the effect ends, the target reappears in the space it last occupied or in the nearest unoccupied space of its choice. Target also suffers -2 penalty on next attack roll. (Psychic Lock)"
+        }
+      ]
+    },
+    {
+      "id": "revitalizing-incantation",
+      "name": "Revitalizing Incantation",
+      "source": "Bard Utility 6",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Healing"
+      ],
+      "action": "Minor Action",
+      "range": "Ranged 5",
+      "quickAttack": "",
+      "flavor": "You whisper a few phrases in a secret language, urging your ally’s body to mend itself.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "You or one ally"
+        },
+        {
+          "label": "Effect",
+          "text": "The target can spend a healing surge and regain additional hit points equal to 1d6 + 3 + your Charisma modifier. Additionally, the target gains temporary hit points equal to his or her healing surge value. (The Queen's Grace; Healer's Brooch; Healer's Gloves)"
+        }
+      ]
+    },
+    {
+      "id": "counterpoint",
+      "name": "Counterpoint",
+      "source": "Bard Attack 9",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Implement"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged 10",
+      "quickAttack": "+19 vs Will • 2d8+9",
+      "flavor": "Your song mimics the beat of your foe’s attacks, so that your allies match them strike for strike.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. Will"
+        },
+        {
+          "label": "Hit",
+          "text": "2d8 + Charisma modifier damage."
+        },
+        {
+          "label": "Miss",
+          "text": "Half damage."
+        },
+        {
+          "label": "Effect",
+          "text": "Whenever the target misses with an attack, it provokes opportunity attacks from you and your allies (save ends)."
+        }
+      ]
+    },
+    {
+      "id": "illusory-erasure",
+      "name": "Illusory Erasure",
+      "source": "Bard Utility 10",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Illusion"
+      ],
+      "action": "Minor Action",
+      "range": "Ranged 10",
+      "quickAttack": "",
+      "flavor": "Your magic song makes an ally abruptly disappear, giving him or her a chance to sneak up on foes.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One ally"
+        },
+        {
+          "label": "Effect",
+          "text": "The target becomes invisible until the end of your next turn, and you slide the target 3 squares. (Battle Song Expertise)"
+        }
+      ]
+    },
+    {
+      "id": "song-of-the-queens-protection",
+      "name": "Song of the Queen’s Protection",
+      "source": "Summer Rhymer Attack 11",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Implement",
+        "Psychic"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged 10",
+      "quickAttack": "+19 vs Will • 2d10+10",
+      "flavor": "You sing a melody of eldritch quality that assaults your foe’s senses while causing wisps of light to blur the outlines of your allies.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. Will"
+        },
+        {
+          "label": "Hit",
+          "text": "2d10 + Charisma modifier psychic damage, and until the end of your next turn, any ally within 10 squares of you gains concealment until the end of his or her next turn. Target also suffers -2 penalty on next attack roll. (Psychic Lock)"
+        }
+      ]
+    },
+    {
+      "id": "song-of-spiral-paths",
+      "name": "Song of Spiral Paths",
+      "source": "Summer Rhymer Utility 12",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Teleportation",
+        "Zone"
+      ],
+      "action": "Minor Action",
+      "range": "Close burst 10",
+      "quickAttack": "",
+      "flavor": "This song weaves qualities of the Feywild into the air, causing space to bend around you and your allies.",
+      "lines": [
+        {
+          "label": "Effect",
+          "text": "The burst creates a zone of fey magic that lasts until the end of your next turn. While within the zone, you and any ally can teleport 2 squares as a move action."
+        },
+        {
+          "label": "Sustain Minor",
+          "text": "The zone persists."
+        }
+      ]
+    },
+    {
+      "id": "dimensional-step",
+      "name": "Dimensional Step",
+      "source": "Bard Attack 13",
+      "usage": "encounter",
+      "usageLabel": "Encounter",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Teleportation"
+      ],
+      "action": "No Action",
+      "range": "Close burst 5",
+      "quickAttack": "",
+      "flavor": "You warp the fabric of the world around you, transporting you and your ally instantaneously into positions from which your comrade can strike.",
+      "lines": [
+        {
+          "label": "Trigger",
+          "text": "You hit an enemy within 5 squares of you with a basic attack using a weapon."
+        },
+        {
+          "label": "Effect",
+          "text": "The attack deals 1[W] extra damage to the enemy you hit, and you and one ally in the burst can teleport to squares adjacent to that enemy. The ally can then make a basic attack against the enemy as a free action."
+        }
+      ]
+    },
+    {
+      "id": "whispers-of-the-dream-king",
+      "name": "Whispers of the Dream King",
+      "source": "Bard Attack 15",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Charm",
+        "Implement",
+        "Sleep",
+        "Teleportation"
+      ],
+      "action": "Standard Action",
+      "range": "Ranged 5",
+      "quickAttack": "+19 vs Fort",
+      "flavor": "Your friend takes on the role of the archfey Dream King as you retell a folktale in which a mortal protected the king and was repaid in kind.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "One creature"
+        },
+        {
+          "label": "Attack",
+          "text": "Charisma vs. Fortitude"
+        },
+        {
+          "label": "Hit",
+          "text": "The target becomes unconscious (save ends). When the target takes damage, it can make a saving throw against this effect."
+        },
+        {
+          "label": "Aftereffect",
+          "text": "Each ally within 3 squares of the target can teleport to a square adjacent to the target as a free action."
+        },
+        {
+          "label": "Miss",
+          "text": "The target becomes dazed (save ends)."
+        },
+        {
+          "label": "Aftereffect",
+          "text": "Each ally within 3 squares of the target can teleport to a square adjacent to the target as a free action."
+        }
+      ]
+    },
+    {
+      "id": "song-of-sublime-snowfall",
+      "name": "Song of Sublime Snowfall",
+      "source": "Bard Utility 16",
+      "usage": "daily",
+      "usageLabel": "Daily",
+      "maxUses": 1,
+      "keywords": [
+        "Arcane",
+        "Healing",
+        "Zone"
+      ],
+      "action": "Standard Action",
+      "range": "Area burst 2 within 10 squares",
+      "quickAttack": "",
+      "flavor": "Your song causes gleaming white motes to fall from above, healing your allies and pulling at your foes as they try to move in the area.",
+      "lines": [
+        {
+          "label": "Target",
+          "text": "Each ally in burst"
+        },
+        {
+          "label": "Effect",
+          "text": "Each target regains hit points equal to 3 + 2x your Charisma modifier. The burst creates a zone of difficult terrain for enemies that lasts until the end of your next turn. This difficult terrain also affects flying enemies. (The Queen's Grace; Healer's Brooch)"
+        },
+        {
+          "label": "Sustain Minor",
+          "text": "The zone persists, and each target within the zone regains hit points equal to 3 + 2x your Charisma modifier. (The Queen's Grace; Healer's Brooch)"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Acrobatics",
+      "ability": "Dex",
+      "total": 13,
+      "trained": false
+    },
+    {
+      "name": "Arcana",
+      "ability": "Int",
+      "total": 18,
+      "trained": true
+    },
+    {
+      "name": "Athletics",
+      "ability": "Str",
+      "total": 10,
+      "trained": false
+    },
+    {
+      "name": "Bluff",
+      "ability": "Cha",
+      "total": 19,
+      "trained": true
+    },
+    {
+      "name": "Diplomacy",
+      "ability": "Cha",
+      "total": 19,
+      "trained": true
+    },
+    {
+      "name": "Dungeoneering",
+      "ability": "Wis",
+      "total": 11,
+      "trained": false
+    },
+    {
+      "name": "Endurance",
+      "ability": "Con",
+      "total": 13,
+      "trained": false
+    },
+    {
+      "name": "Heal",
+      "ability": "Wis",
+      "total": 11,
+      "trained": false
+    },
+    {
+      "name": "History",
+      "ability": "Int",
+      "total": 16,
+      "trained": false
+    },
+    {
+      "name": "Insight",
+      "ability": "Wis",
+      "total": 13,
+      "trained": true
+    },
+    {
+      "name": "Intimidate",
+      "ability": "Cha",
+      "total": 17,
+      "trained": false
+    },
+    {
+      "name": "Nature",
+      "ability": "Wis",
+      "total": 13,
+      "trained": false
+    },
+    {
+      "name": "Perception",
+      "ability": "Wis",
+      "total": 13,
+      "trained": true
+    },
+    {
+      "name": "Religion",
+      "ability": "Int",
+      "total": 16,
+      "trained": false
+    },
+    {
+      "name": "Stealth",
+      "ability": "Dex",
+      "total": 13,
+      "trained": false
+    },
+    {
+      "name": "Streetwise",
+      "ability": "Cha",
+      "total": 19,
+      "trained": true
+    },
+    {
+      "name": "Thievery",
+      "ability": "Dex",
+      "total": 13,
+      "trained": false
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Desert Eagle +4",
+      "tag": "Item",
+      "text": ""
+    },
+    {
+      "name": "Rhytmic War Drums +3",
+      "tag": "Daily",
+      "text": "Standard Action. Use this power during a rest. At the end of the rest, you and each ally who remained within 20 squares of you during the rest are affected by this power. Until the end of each affected character's next short rest or extended rest, he or she gains a +2 power bonus to speed and can increase or decrease any forced movement by 1 square. (Song of Rest)."
+    },
+    {
+      "name": "Chainmail of Shared Health +3",
+      "tag": "Item",
+      "text": "When you use a healing power that benefits an ally, you also regain hit points equal to one-half the hit points that ally regains."
+    },
+    {
+      "name": "Healer's Brooch +3",
+      "tag": "Item",
+      "text": "+3 Fortitude, Reflex, and Will When you use a power that enables you or an ally to regain hit points, add the brooch's enhancement bonus to the hit points gained."
+    },
+    {
+      "name": "Headband of Intellect",
+      "tag": "Daily",
+      "text": "Gain a +2 item bonus to knowledge or monster knowledge checks, and a +1 item bonus to attack rolls on powers that have the psychic keyword. No applicable targets"
+    },
+    {
+      "name": "Gloves of the Healer",
+      "tag": "Daily • Healing",
+      "text": "When you use a power that lets one or more creatures spend a healing surge to regain hit points, one target regains an extra 1d6 hit points. Standard Action. Spend a healing surge. An adjacent ally regains hit points equal to the value of the healing surge you lost."
+    },
+    {
+      "name": "Personal Force Field",
+      "tag": "Daily",
+      "text": "Minor action. You gain 50 temporary hit points that last until the end of the encounter or until depleted. These temporary hit points are recorded separately from temporary hit points gained from other sources. Any damaged sustained is deducted from the temporary hit points provided by this item first."
+    },
+    {
+      "name": "Boots of Quickness",
+      "tag": "Item",
+      "text": "Gain a +2 bonus to Reflex defense."
+    }
+  ],
+  "feats": [
+    {
+      "name": "Multiclass bonus feat (not chosen)",
+      "text": ""
+    },
+    {
+      "name": "Ritual Caster (bonus feat)",
+      "text": ""
+    },
+    {
+      "name": "Advantage of Cunning",
+      "text": ""
+    },
+    {
+      "name": "Superior Will",
+      "text": "If you are dazed or stunned, you can make a saving throw at the start of your turn to end that effect, even if the effect doesn't normally end on a save."
+    },
+    {
+      "name": "Battle Song Expertise",
+      "text": ""
+    },
+    {
+      "name": "Improved Majestic Word",
+      "text": ""
+    },
+    {
+      "name": "Bard of All Trades",
+      "text": ""
+    },
+    {
+      "name": "Improved Initiative",
+      "text": ""
+    },
+    {
+      "name": "Superior Reflexes",
+      "text": "You gain combat advantage against all enemies during your first turn in an encounter."
+    },
+    {
+      "name": "Improved Cunning",
+      "text": ""
+    },
+    {
+      "name": "Psychic Lock",
+      "text": "Any target you hit with a power that has the psychic keyword takes a -2 penalty to its next attack roll;"
+    },
+    {
+      "name": "Superior Fortitude",
+      "text": "You gain resist 6 to ongoing damage."
+    },
+    {
+      "name": "Danger Sense",
+      "text": "When you make an initiative check, roll twice and take the higher of the two rolls."
+    }
+  ],
+  "extras": [
+    {
+      "name": "Bardic Training",
+      "text": ""
+    },
+    {
+      "name": "Bardic Virtue",
+      "text": "Cunning - Once per round, when an enemy attack misses an ally within a number of squares of you equal to 8 (5+INT), you can slide that ally 2 squares as a free action, and an adjacent enemy to the vacated square (Advantage of Cunning; Improved Cunning). Judgment of the Summer Court: Whenever an enemy’s missed attack triggers your Virtue of Cunning class feature, you gain a +2 bonus to attack rolls against that enemy until the end of your next turn."
+    },
+    {
+      "name": "Multiclass Versatility",
+      "text": "You can choose class-specific multiclass feats from more than one class."
+    },
+    {
+      "name": "Skill Versatility",
+      "text": "You gain a +1 bonus to untrained skill checks."
+    },
+    {
+      "name": "Song of Rest",
+      "text": "When you play an instrument or sing during a short rest, you and each ally who can hear you are affected by your Song of Rest. When an affected character spends healing surges at the end of the rest, that character regains 6 (CHA) additional hit points with each healing surge. A character can be affected by only one Song of Rest at a time."
+    },
+    {
+      "name": "Feypath",
+      "text": "When you spend an action point to take an extra action, you teleport yourself or an ally adjacent to you 5 squares as a free action before or after the extra action."
+    },
+    {
+      "name": "The Queen’s Grace",
+      "text": "Whenever you grant healing with a bard healing power, add your Charisma modifier to the hit points regained by each target."
+    },
+    {
+      "name": "Destiny Fulfilled",
+      "text": "You can spend an action point to allow an ally within 20 squares of you to make an attack as a free action, instead of taking an extra action yourself. If the ally’s attack hits, you regain the action point."
+    },
+    {
+      "name": "Fate’s Clarity",
+      "text": "Whenever you use your majestic word power, the target can roll twice on all attack rolls, saving throws, skill checks, and ability checks and use the result he or she prefers until the start of your next turn."
+    },
+    {
+      "name": "Heroic Inspiration",
+      "text": "Whenever an ally within 5 squares of you spends an action point to make an attack, you and all allies can spend a healing surge as a free action."
+    }
+  ],
+  "rituals": [
+    "Comprehend Language",
+    "Lullaby",
+    "Song of Restfulness",
+    "Song of Sustenance",
+    "Unseen Servant"
+  ],
+  "algorithm": [
+    "0) USE SONG OF REST + RHYTMIC WAR DRUMS EM PREPARAÇÂO A QQ BATALHA GRANDE - lembre-se e aos colegas que 1) +2 na speed e 2) QUALQUER movimento forçado pode aumentar ou diminuir em 1 quadrado; (Que eles causem ou que eles sofram? O texto é ambíguo, o narrador decide);",
+    "1) Curar quem estiver muito ferido; Revitalizing Incantation para casos simples; Em casos graves, Majestic Word pode ser usado 2x por combate; Se precisar em área, Song of Sublime Snowfall;",
+    "2) Preste atenção nos triggers - em particular lembre de melhorar os posicionamentos assim que um inimigo errar um ataque, usando Virtue of Cunning;",
+    "3) LEMBRE QUE VOCÊ TEM VANTAGEM EM COMBATE CONTRA TUDO NO PRIMEIRO TURNO!",
+    "4) Usar Staggering Note para reposicionar inimigos, e Vicious Mockery para debufar; Ataque padrão - usar Jynx Shot para abusar da arma;",
+    "5) Inimigos que funcionem bem em conjunto - Timeless Trek in Mithrendain no de menor Will ou Whispers of the Dream King no de menor Fortitude;",
+    "6) O amiguinho errou aquela daily por pouco? Rhyme of the Blood-Seeking Blade (evite usar em inimigos de Reflexos altos);",
+    "7) Muita gente focando num inimigo só? Counterpoint nele; Se necessário use Illusory Erasure e Moment of Escape pra levar os amiguinhos de melee pra perto; Lembre-se que Majestic Word também movimenta o alvo;"
+  ]
+}
